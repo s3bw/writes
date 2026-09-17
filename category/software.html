@@ -54,6 +54,81 @@
 
         <div class="fullbody">
             <div class="datebody">
+                <h2 class="date">Thu 17 September 2026</h2>
+            </div>
+            <div class="blogbodytop"></div>
+            <div class="blogbody">
+                <div class="titlebody">
+                    <h3 class="title">
+                        <font style="vertical-align: inherit;">Gauging Talent</font>
+                    </h3>
+                </div>
+
+
+                <div class="main">
+                    <p>Gauging talent is tricky. Solving how to separate the lemons from the peaches is a problem every company has to face when hiring new engineers. There are some common strategies used to navigate this problem and some lesser known ones. Having faced many of these exercises and even constructed them myself, here are a few things I’ve learnt.</p>
+<p>There is a long lived debate in the industry about the best methods to assess technical candidates and consistency can differ between companies. </p>
+<h3>How it's done</h3>
+<p>The most common style of interview is a coding assessment where a candidate is given a simple problem and is asked to write the solution live or timed and then have their submission judged. This could be as simple as sorting a batch of blue and red balls to something tricker like finding the <a href="https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/">shortest sub array where the sum is k</a></p>
+<p>Some companies try to be more pragmatic with their style of problems and attempt to reflect a task you’ll face on the job, and some just need to make sure you can actually solve something before moving on to a later stage. Another style of assessment is a code review exercise where there are some obvious flaws or bugs and they wish to see how you reason through a codebase to find these issues.</p>
+<p>As the candidate becomes more senior the exercises tend to focus on higher level problems with a wider surface and several areas of ambiguity. System design interviews are common here and ask questions like; how would you design the twitter “for you” page, followed by questions of scale and reliability. A senior candidate can also face questions around soft skills such as dealing with a challenging colleague and covering topics such as failure and how you’d approach things if you had to do them again.</p>
+<p>Finally an engineering candidate may face a take home project or home tasks that are to be submitted the following week.</p>
+<p>There is on going debate about the merits of live coding vs take home task. Where those that face the take home say that without a concrete time limit this can be invasive to their personal time as these tasks can often involve more than an hours worth of work and these days claude can complete these tasks with little effort. Critics of live coding sessions say they are not a good emulation of a real day at work as you’re not watched like a hawk in the office and there can be a high degree of luck if you have been given a problem that you have faced in practice.</p>
+<p>My opinion is that those that have strengths in one and not the other will always favour and make arguments for the thing they’re good at. In the past I’ve had a colleague complain an interview was too easy despite the metrics telling us that we were turning down 98% of applicants due to them failing to complete the task to our standard.</p>
+<p>There are business realities and having the hardest exercise can filter good enough candidates and if you’re wanting to hire the top ten competitive programmers you will be paying a premium for their dedication when there’s a chance that their skill doesn’t lend itself to dealing with problems outside of their domain. You might benefit and afford having one of these engineers but probably not ten. You also need to reflect on some of the other biases that are affecting your pool of participants if you’re favouring the niches of competitive programmers.</p>
+<h3>Creating a task</h3>
+<p>Having done a fair share of take home tasks which cover developing a card processor, aggregating data from a zip file that doesn’t fit in memory, developing an api that aggregating exchange rates and providing analysis on US visa applicants I found the variety of problems and skills required with take home tasks to be exciting and more relevant to the role than most leetcode challenges.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>I have also had the opportunity of writing a take home tasks for candidates which revealed two important lessons: learn how to provide feedback and assess how a candidate responds to feedback.</p>
+<p>I learnt early on that feedback has to be very clear and unambiguous - especially in the case of turning down candidates.</p>
+<p>On the list of assessment criteria I stated that if a candidate misinterprets rule A that this was fine to ignore as we are not assessing them on that rule but on how it combines with other rules. In a submission a candidate had made a mistake on unrelated rule B and I marked them down for not following instructions. Unfortunately I did not make it clear that I was referring to rule B and they attacked me with a long written email about rule A; the rule we were not fussed about interpretation.</p>
+<p>In order to avoid this from happening again I made sure the notes for the assessment had the reminder to avoid being vague in feedback, try to be as clear as possible. When feedback is vague a candidate will always take the option that shows them in better light so be abundantly clear on the reason.</p>
+<p>This is probably what leads companies to provide generic rejection emails as it allows them to avoid confrontation with a candidate, it also allows rejection that are purely a vibe check. Perfectly acceptable for the soulless business.</p>
+<p>The other lesson I learnt from home tasks was how it can be used to assess the candidates reaction to feedback. After reviewing their task I’d bring it up in the subsequent interview discussing the pros and cons.</p>
+<p>One candidate even pressed me on the validity on my feedback which allowed me to go into more detail and find a point of consensus with them. The reaction to the feedback by the candidate led us to a positive signal and we made sure we assessed all candidates on their reaction going forward.</p>
+<h3>The future</h3>
+<p>With Ai disrupting how much an engineer is able to achieve it doesnt undermine the value of the home task, I believe we can still use it to assess how a candidate responds to feedback and suggestion.</p>
+<p>It is still a valuable signal if the applicant understands the system they have created and how their system might evolve, which can be tested by asking them simple questions about their submission. I might even go as far as suggesting something bad to see if they simply agree or push back. Similar to suggestions that might come from authority day to day. It seems with the adoption of ai engineers are happier than ever to accept changes than they used to be as these issues are dealt with a single prompt. We should still be able to recognise when an issue is not an issue and avoid codifying edge cases that are hallucinations by people.</p>
+<p>There are some other styles of tasks that are slightly more experimental that I believe would lead to positive signals.</p>
+<p>I remember being taught in school to read the entire test before starting. A teacher did this by providing a bunch of problems on a single two sided page where the last problem said “ignore all previous problems, sit quietly and you’ll pass with full marks”.</p>
+<p>One day it would be interesting to provide a code base for a home task and specify a requirement for a feature. I’d like that requirement to already be implemented to understand if a candidate would blindly continue to implement something or submit the existing code base as task complete. Bonus points if they implement a test.
+Partial knowledge comes from many sources, one such source can be a PM or Sales, the basis of blindly following authority can lead to redundant work and more maintenance in the future. A candidate that closes the gap can be valuable.</p>
+<p>A friend of mine qualified as a doctor and informed me of some of the tests they are faced with. There was one i found to be interesting and would consider giving software engineers. Have them walk into a room and sit at a table across from someone, instruct them that they need to convince that person to organise the shapes on their table to match the shapes on the candidate’s table. As soon as the candidate says “put the triangle in the top left” they should respond with “what’s a triangle”.</p>
+<p>Not only do I believe that it can be a valuable assessment of how the candidate is able to walk through different levels of reasoning to find common ground it also captures the realities of working in cross functional teams with team mates of varying experience where questions like “we need to offer SS on the API” get met with “what’s SS?”</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>which hasn’t stopped me from grinding through 300 problems on leetcode.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+                </div>
+                <div class="posted">
+                    <font style="vertical-align: inherit;">S Williams-Wynn at 17:30 | </font>
+                    <a href="gauging-talent.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
+                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
+                    <a href="#" class="subscribe-link show-subscribe-form">
+                        Subscribe
+                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
+                        </svg></font>
+                    </a>
+                    <div class="article-subscribe-form inline-subscribe-form">
+                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
+                            <input type="text" id="subscribeName" placeholder="Name" required>
+                            <input type="email" id="subscribeEmail" placeholder="Email" required>
+                            <button type="submit" class="mailinglist">
+                                submit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="fullbody">
+            <div class="datebody">
                 <h2 class="date">Mon 07 September 2026</h2>
             </div>
             <div class="blogbodytop"></div>
@@ -759,201 +834,6 @@ structures are set up to solve the given problems.</p>
             </div>
         </div>
 
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 13 April 2026</h2>
-            </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Setting up success</font>
-                    </h3>
-                </div>
-
-
-                <div class="main">
-                    <p>I have a frightening memory of joining a company and my
-first Pull Request required me to SSH into a
-compute instance and do a <code>git pull</code> in order to release my
-change into production. On that occasion I found that I
-was also deploying more than just my change as the branch
-was not entirely up to date.</p>
-<p>There's a battle of trade-offs in software where
-things that sound good on paper are often placed in the
-backlog and forgotten about. Something about the process
-being good enough or being the way things have always been done
-that kicks valid improvements down the priority list.
-It is
-with luck that some are granted the privileged to determine what
-they get to work on and companies will give that chance to
-people that have agency and a strong conviction that
-they know better.</p>
-<h3>How it began</h3>
-<p>The other pattern I noticed at that company was a lack of dev and prod
-environments. Everyone with access to the project had access
-to everything. At this stage the company was on-boarding
-more engineers and data scientists and each of them were
-being granted full access to this monolithic environment.</p>
-<p>It was even more exciting to find legacy projects without
-owners and services being deployed into
-production using the developer's container orchestrator of choice.
-Docker-compose, Mesos, self-hosted kubernetes or GKS.</p>
-<p>The company was growing quickly and it felt like with every
-new developer there was a new way to release changes into
-production. Every fire I was pulled into appeared to
-be running on it's own tech stack and required learning how
-things operated from the ground up. Nothing seemed
-transferable from one project to the next.</p>
-<p>These were the problems I had determined to solve.</p>
-<h3>Taking on the problem</h3>
-<p>Over a week I mustered together a team to tackle this
-complexity. The first thing was a meeting with
-the CTO to propose setting up two new project environments;
-one for dev and one for prod.
-This was an easy request as the CTO was horrified to learn
-that things were being deployed straight to production.</p>
-<p>The next thing to setup was a CI/CD pipeline that is
-generic enough to be used across any service. This meant
-that if you wanted to use our new dev/prod environments your
-servers had to be deployed through our automated pipelines.
-To help the other teams we wrote a service template and helm
-chart that would play nice with CI/CD. This also meant that
-we restricted the deployments to a single hosted container
-orchestrator and allowed us to consolidate all the
-different styles of deployment. As a consequence we were able
-to help across more teams as they ran into issues due to us
-becoming more familiar with kubernetes and not having to
-understand an entirely new workflow or orchestrator.</p>
-<h3>The Fun Didn't Stop</h3>
-<p>We had an outage
-at around 2pm in the afternoon when the company
-lost connection to all the servers in the production
-environment. At this point we had around 5 teams deploying
-code on our stack. An urgent message in one of the
-slack channel asking if anyone had changed something
-revealed that someone had assigned their service a new IP
-range which masked our network bridge to the rest of the
-company.</p>
-<p>This is when we introduced terraform. Any network changes or
-changes to the infrastructure could now be reviewed, reverted
-and audited since it was defined in code.
-If something went wrong we could investigate the changes as
-well as having our infra committed to version control.
-We saw the introduction of terraform improve the adoption of
-our stack as new engineers were frightened to work in the
-other cow-boy projects that had existed on infra configured
-by hand through the web UI.</p>
-<p>We started to notice that other teams were adopting our tech
-stack as they no longer needed to spend time on defining the
-release process as we had a template that they could clone
-and get started almost immediately. Now they could tackle
-business problems instead of weighing up the trade-offs of
-each container orchestrator.</p>
-<p>Our helm chart also helped, we got rid of the mountains
-of bespoke yaml used for several k8s deployments.
-We could also serve engineers with features such as
-specifying cron jobs with very little
-configuration in their service spec.
-Most teams were data intensive and relied on scheduled batch
-processes, so in some cases they had only adopted these cronjobs.</p>
-<p>We also developed a library for new services that
-setup logging, sentry integration, trace IDs and database connections
-and introduced a standard for running database migrations in
-the service template. At this point is was
-quite important to encourage shared ownership of these
-codebases. The more open we were to changes from other teams
-the more likely they were to use it and benefit other
-teams from these changes. This broke down the silos that had
-existed previously, as improvements were no longer isolated to
-a single service but could now be utilised across the company.
-It also meant these libraries were improving without needing
-someone on my team working on it full-time.</p>
-<h3>Clear Sailing</h3>
-<p>My team of 5 was serving 80 engineers and
-data scientists across 12 teams. Upon reflection not everything
-went smoothly. There were people that wanted to
-maintain control over their entire stack, perhaps we were a
-bit stretched and couldn't focus on features they required
-at the time. They might have also had disagreements with
-choices we had made in the service template.</p>
-<p>There were also features we developed that didn't get adopted, which
-makes sense to me now. These were things that
-generally slowed people down for very little benefit.
-Contract testing is an example of
-this. On paper having clear contracts between services and
-having a means to define and test these contracts sounds like
-a great idea. The nature of the services at the time, being
-cronjobs or at most two endpoints meant that their interfaces
-weren't growing in complexity and introducing this step in
-the build process wasn't a big enough bang for their buck.</p>
-<p>Service to service authentication was another feature that
-we didn't need at that time. Our services were internal and in a VPC.
-Obviously if we were compromised not being able to send
-requests to the servers in that network would be a great
-thing to have, but I think it would have been better to sink
-time into features that would speed up the adoption of our
-workflow instead of features that added friction. Not to say
-we didn't need this auth layer but we could have potentially
-address this at a later point.</p>
-<h3>Improvements</h3>
-<p>There are improvements to the workflows that I
-would have enjoyed introducing. For example; using a
-CI/CD server that didn't rely on defining our workflows in
-Kotlin. I feel that Kotlin added a barrier to
-contributions and we didn't need this. There
-are other CI/CD tools like gocd.org and concourse-ci.org
-which have an easier way of defining workflows. Although
-now-a-days we can get a lot done with github workflows and
-reduce the reliance on having a CI server.</p>
-<p>We attempted introducing Istio, however, at the time this was an
-aspirational feature but if we had succeeded we would have
-allowed our teams to run canary deployments, which would
-allow them to divert a small amount of traffic to a new
-version of their service and if anything goes wrong, it
-avoids rolling out the broken version to all customers.</p>
-<p>I still seem to come across companies that only give
-leadership the ability to deploy to production and changes
-go out once mid week. When this is the practice many changes
-tend to accumulate and when they're released everything goes
-out as a big-bang deployment. When something breaks in these
-scenarios it's often harder to pinpoint what went wrong.
-Smaller frequent deployments grants autonomy and shortens
-the feedback loop which speeds up a developer finding out what
-went wrong, releases also tend to be less
-disruptive and engineer's have a higher confidence in the changes
-they release into the world.</p>
-<p>The biggest take away from my experience in leading an infra
-team is that we learn by making mistakes, so we shouldn't try
-reduce the number of mistakes we make. We must focus on
-reducing the cost of the mistake through incremental change,
-rollbacks and observability. Many companies and teams try to
-make no mistake at all and in doing so they cost themselves growth.</p>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:00 | </font>
-                    <a href="setting-up-success.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     <div class="pagination">
             <a href="https://s3bw.github.io/writes/category/software2.html" class="next-page">⬅ Older</a>
     </div>
@@ -1081,6 +961,11 @@ document.addEventListener('DOMContentLoaded', function() {
                   <div class="sidetitle">Previous</div>
                 </div>
                 <div class="side">
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/gauging-talent.html">
+                        <span>Gauging Talent</span>
+                      </a>
+                    </div>
                     <div class="sidebody category-parent">
                       <a href="https://s3bw.github.io/writes/solve-the-right-problem.html">
                         <span>Solve the Right Problem</span>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<script>
+    // Immediate theme detection and application
+    (function() {
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+
+        // Only set the data-theme attribute, let CSS handle the styling
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+</script>
+<html lang="en" style="padding-bottom: 80px;">
+<head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <title>s3bw : Gauging Talent</title>
+        <link rel="icon" type="image/png" href="https://s3bw.github.io/writes/theme/images/favicon.png" />
+        <meta property='og:title' content="s3bw : Gauging Talent"/>
+                <meta property='og:image' content='https://s3bw.github.io/writes/theme/images/sebastien-at-laptop.jpeg'/>
+        <meta property='og:description' content=" : <p>Gauging talent is tricky. Solving how to separate the lemons from the peaches is a problem every company has to face when hiring new engineers. There are some common strategies used to navigate this problem and some lesser known ones. Having faced many of these exercises and even constructed them myself, here are a few things I’ve learnt.</p>"/>
+        <meta property='og:url' content="https://s3bw.github.io/writes : gauging-talent.html"/>
+        <link rel="stylesheet" href="https://s3bw.github.io/writes/theme/css/main.css" type="text/css" />
+        <link rel="stylesheet" href="https://s3bw.github.io/writes/theme/css/dark-mode.css" type="text/css" />
+        <link rel="stylesheet" href="https://s3bw.github.io/writes/theme/css/pygment.css" type="text/css" />
+        <script src="https://s3bw.github.io/writes/theme/js/theme-toggle.js"></script>
+        <script src="https://s3bw.github.io/writes/theme/js/mobile-nav.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <script src="https://cdn.cosoft.uk/comet.js"></script>
+        <script src="https://cdn.cosoft.uk/mailinglist.js"></script>
+        <script defer src="https://cloud.umami.is/script.js" data-website-id="ba181fe2-ebff-4d3a-a223-3a5451b511ac"></script>
+</head>
+
+
+<body>
+    <div id="container">
+      <div id="banner">
+
+        <div class="blogtitle">
+          <a href="https://s3bw.github.io/writes/" title="title">s3bw</a>
+        </div>
+        <div class="description">
+            <span>An exploration of quirk and detail in software engineering and the internet, and sometimes trains. </span>
+        </div>
+
+      </div>
+	    <div id="blogcontainer">
+        <div id="wrapper">
+
+          <div id="content">
+            <div id="blog">
+<meta property='og:image' content='https://s3bw.github.io/writes/theme/images/sebastien-at-laptop.jpeg'/>
+
+<article>
+
+<div class="fullbody">
+    <div class="datebody">
+        <h2 class="date">Thu 17 September 2026</h2>
+    </div>
+    <div class="blogbodytop"></div>
+    <div class="blogbody">
+        <div class="titlebody">
+            <h3 class="title">
+                <font style="vertical-align: inherit;">Gauging Talent</font>
+            </h3>
+        </div>
+        <div class="main">
+            <p>Gauging talent is tricky. Solving how to separate the lemons from the peaches is a problem every company has to face when hiring new engineers. There are some common strategies used to navigate this problem and some lesser known ones. Having faced many of these exercises and even constructed them myself, here are a few things I’ve learnt.</p>
+<p>There is a long lived debate in the industry about the best methods to assess technical candidates and consistency can differ between companies. </p>
+<h3>How it's done</h3>
+<p>The most common style of interview is a coding assessment where a candidate is given a simple problem and is asked to write the solution live or timed and then have their submission judged. This could be as simple as sorting a batch of blue and red balls to something tricker like finding the <a href="https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/">shortest sub array where the sum is k</a></p>
+<p>Some companies try to be more pragmatic with their style of problems and attempt to reflect a task you’ll face on the job, and some just need to make sure you can actually solve something before moving on to a later stage. Another style of assessment is a code review exercise where there are some obvious flaws or bugs and they wish to see how you reason through a codebase to find these issues.</p>
+<p>As the candidate becomes more senior the exercises tend to focus on higher level problems with a wider surface and several areas of ambiguity. System design interviews are common here and ask questions like; how would you design the twitter “for you” page, followed by questions of scale and reliability. A senior candidate can also face questions around soft skills such as dealing with a challenging colleague and covering topics such as failure and how you’d approach things if you had to do them again.</p>
+<p>Finally an engineering candidate may face a take home project or home tasks that are to be submitted the following week.</p>
+<p>There is on going debate about the merits of live coding vs take home task. Where those that face the take home say that without a concrete time limit this can be invasive to their personal time as these tasks can often involve more than an hours worth of work and these days claude can complete these tasks with little effort. Critics of live coding sessions say they are not a good emulation of a real day at work as you’re not watched like a hawk in the office and there can be a high degree of luck if you have been given a problem that you have faced in practice.</p>
+<p>My opinion is that those that have strengths in one and not the other will always favour and make arguments for the thing they’re good at. In the past I’ve had a colleague complain an interview was too easy despite the metrics telling us that we were turning down 98% of applicants due to them failing to complete the task to our standard.</p>
+<p>There are business realities and having the hardest exercise can filter good enough candidates and if you’re wanting to hire the top ten competitive programmers you will be paying a premium for their dedication when there’s a chance that their skill doesn’t lend itself to dealing with problems outside of their domain. You might benefit and afford having one of these engineers but probably not ten. You also need to reflect on some of the other biases that are affecting your pool of participants if you’re favouring the niches of competitive programmers.</p>
+<h3>Creating a task</h3>
+<p>Having done a fair share of take home tasks which cover developing a card processor, aggregating data from a zip file that doesn’t fit in memory, developing an api that aggregating exchange rates and providing analysis on US visa applicants I found the variety of problems and skills required with take home tasks to be exciting and more relevant to the role than most leetcode challenges.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>I have also had the opportunity of writing a take home tasks for candidates which revealed two important lessons: learn how to provide feedback and assess how a candidate responds to feedback.</p>
+<p>I learnt early on that feedback has to be very clear and unambiguous - especially in the case of turning down candidates.</p>
+<p>On the list of assessment criteria I stated that if a candidate misinterprets rule A that this was fine to ignore as we are not assessing them on that rule but on how it combines with other rules. In a submission a candidate had made a mistake on unrelated rule B and I marked them down for not following instructions. Unfortunately I did not make it clear that I was referring to rule B and they attacked me with a long written email about rule A; the rule we were not fussed about interpretation.</p>
+<p>In order to avoid this from happening again I made sure the notes for the assessment had the reminder to avoid being vague in feedback, try to be as clear as possible. When feedback is vague a candidate will always take the option that shows them in better light so be abundantly clear on the reason.</p>
+<p>This is probably what leads companies to provide generic rejection emails as it allows them to avoid confrontation with a candidate, it also allows rejection that are purely a vibe check. Perfectly acceptable for the soulless business.</p>
+<p>The other lesson I learnt from home tasks was how it can be used to assess the candidates reaction to feedback. After reviewing their task I’d bring it up in the subsequent interview discussing the pros and cons.</p>
+<p>One candidate even pressed me on the validity on my feedback which allowed me to go into more detail and find a point of consensus with them. The reaction to the feedback by the candidate led us to a positive signal and we made sure we assessed all candidates on their reaction going forward.</p>
+<h3>The future</h3>
+<p>With Ai disrupting how much an engineer is able to achieve it doesnt undermine the value of the home task, I believe we can still use it to assess how a candidate responds to feedback and suggestion.</p>
+<p>It is still a valuable signal if the applicant understands the system they have created and how their system might evolve, which can be tested by asking them simple questions about their submission. I might even go as far as suggesting something bad to see if they simply agree or push back. Similar to suggestions that might come from authority day to day. It seems with the adoption of ai engineers are happier than ever to accept changes than they used to be as these issues are dealt with a single prompt. We should still be able to recognise when an issue is not an issue and avoid codifying edge cases that are hallucinations by people.</p>
+<p>There are some other styles of tasks that are slightly more experimental that I believe would lead to positive signals.</p>
+<p>I remember being taught in school to read the entire test before starting. A teacher did this by providing a bunch of problems on a single two sided page where the last problem said “ignore all previous problems, sit quietly and you’ll pass with full marks”.</p>
+<p>One day it would be interesting to provide a code base for a home task and specify a requirement for a feature. I’d like that requirement to already be implemented to understand if a candidate would blindly continue to implement something or submit the existing code base as task complete. Bonus points if they implement a test.
+Partial knowledge comes from many sources, one such source can be a PM or Sales, the basis of blindly following authority can lead to redundant work and more maintenance in the future. A candidate that closes the gap can be valuable.</p>
+<p>A friend of mine qualified as a doctor and informed me of some of the tests they are faced with. There was one i found to be interesting and would consider giving software engineers. Have them walk into a room and sit at a table across from someone, instruct them that they need to convince that person to organise the shapes on their table to match the shapes on the candidate’s table. As soon as the candidate says “put the triangle in the top left” they should respond with “what’s a triangle”.</p>
+<p>Not only do I believe that it can be a valuable assessment of how the candidate is able to walk through different levels of reasoning to find common ground it also captures the realities of working in cross functional teams with team mates of varying experience where questions like “we need to offer SS on the API” get met with “what’s SS?”</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>which hasn’t stopped me from grinding through 300 problems on leetcode.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+        </div>
+
+    </div>
+
+    <div id="comments"></div>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    loadComments('client_fBaxnE6w', '#comments', 'gauging-talent.html');
+  });
+</script>
+
+
+</div>
+
+
+</article>
+            </div>
+          </div>
+
+          <div id="left">
+            <div id="leftbody">
+
+              <div class="sidetitlebody">
+                <div class="sidetitle">Socials</div>
+              </div>
+              <div class="side">
+                  <div class="sidebody">
+                    <a href="https://github.com/s3bw" target="_blank">Github</a>
+                  </div>
+                  <div class="sidebody">
+                    <a href="https://stackoverflow.com/users/3407256/s3bw" target="_blank">Stackoverflow</a>
+                  </div>
+                  <div class="sidebody">
+                    <a href="https://www.linkedin.com/in/williams-wynn/" target="_blank">Linkedin</a>
+                  </div>
+                  <div class="sidebody">
+                    <a href="https://www.goodreads.com/user/show/7725390-sebastien-williams-wynn" target="_blank">Goodreads</a>
+                  </div>
+                  <div class="sidebody">
+                    <a href="https://s3bw.github.io/writes//pdfs/vitae.pdf" target="_blank">Curriculum Vitae</a>
+                  </div>
+              </div>
+
+              <div class="sidetitlebody">
+                <div class="sidetitle">Friends</div>
+              </div>
+              <div class="side">
+                  <div class="sidebody">
+                    <a href="https://skailasa.github.io/" target="_blank">Skailasa</a>
+                  </div>
+                  <div class="sidebody">
+                    <a href="https://joseantunes.tech/" target="_blank">J. Antunes</a>
+                  </div>
+              </div>
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Subscribe</div>
+                </div>
+                <div class="side">
+
+                  <div class="sidebody category-parent">
+                    <a href="https://s3bw.github.io/writes/feeds/all.rss.xml" title="RSS Feed" style="display: flex; align-items: end; gap: 4px;">
+                      <svg class="rss-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/>
+                      </svg>
+                      RSS Feed
+                    </a>
+                  </div>
+
+                  <div class="sidebody category-parent">
+                    <button type="button" id="showFormButton" class="mailinglist">
+                      <svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
+                      </svg>
+                      Mailing List
+                    </button>
+                  </div>
+
+                <div class="side">
+                    <div id="subscribeForm" class="inline-subscribe-form">
+                      <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
+                          <input type="text" id="subscribeName" placeholder="Name" required>
+                          <input type="email" id="subscribeEmail" placeholder="Email" required>
+                          <button type="submit" class="mailinglist">
+                            submit
+                          </button>
+                      </form>
+                    </div>
+                  <script>
+                    const showFormButton = document.getElementById('showFormButton');
+                    const form = document.getElementById('subscribeForm');
+                    form.style.display = 'none';
+                    showFormButton.addEventListener('click', function() {
+                        // Toggle form visibility
+                        if (form.style.display === 'block') {
+                            form.style.display = 'none';
+                        } else {
+                            form.style.display = 'block';
+                        }
+                    });
+                  </script>
+                </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+      <div id="right">
+        <div id="rightbody">
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Previous</div>
+                </div>
+                <div class="side">
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/gauging-talent.html">
+                        <span>Gauging Talent</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/solve-the-right-problem.html">
+                        <span>Solve the Right Problem</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/random.html">
+                        <span>Random</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/python-under-pressure.html">
+                        <span>Python Under Pressure</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/release-sooner-learn-faster.html">
+                        <span>Release sooner, Learn faster</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/accountability.html">
+                        <span>Accountability</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/software-design-playbook.html">
+                        <span>Software Design Playbook</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/probabilistic-data-structures.html">
+                        <span>Probabilistic Data Structures</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/setting-up-success.html">
+                        <span>Setting up success</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/learning-from-sales.html">
+                        <span>Learning from Sales</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/the-moderate-take.html">
+                        <span>The Moderate Take</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/get-more-out-of-11s.html">
+                        <span>Get more out of 1:1s</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/review-a-philosophy-of-software-design.html">
+                        <span>Review: A Philosophy of Software Design</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/chess-programming-moving.html">
+                        <span>Chess Programming - Moving</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/seating-charts.html">
+                        <span>Seating Charts</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/leadership-offloading.html">
+                        <span>Leadership Offloading</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/power-users.html">
+                        <span>Power Users</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/style.html">
+                        <span>Style</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/heuristic-addiction.html">
+                        <span>Heuristic Addiction</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/motivation.html">
+                        <span>Motivation</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/feedback.html">
+                        <span>Feedback</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/the-bleeding-edge.html">
+                        <span>The Bleeding Edge</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/how-the-blog-works.html">
+                        <span>How the Blog Works</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/software-is-planning.html">
+                        <span>Software Is Planning</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/strategic-testing.html">
+                        <span>Strategic Testing</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/assert.html">
+                        <span>Assert</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/database-indexes.html">
+                        <span>Database Indexes</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/low-latency-computation.html">
+                        <span>Low Latency Computation</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/leadership-patterns.html">
+                        <span>Leadership Patterns</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/reframe-binary-search.html">
+                        <span>Reframe Binary Search</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/understanding-time-and-space.html">
+                        <span>Understanding Time and Space</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/conventional-wisdom.html">
+                        <span>Conventional Wisdom</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/scaling-teams-with-cap-theorem.html">
+                        <span>Scaling teams with CAP theorem</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/software-localisation.html">
+                        <span>Software Localisation</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/a-piecemeal-approach.html">
+                        <span>A Piecemeal Approach</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/engineering-vibe.html">
+                        <span>Engineering Vibe</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/gray-code.html">
+                        <span>Gray Code</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/engineering-for-resilience.html">
+                        <span>Engineering for Resilience</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/assisted-development.html">
+                        <span>Assisted Development</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/being-a-lurker.html">
+                        <span>Being A Lurker</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/travel-planning.html">
+                        <span>Travel Planning</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/chess-programming-bitboards.html">
+                        <span>Chess Programming - Bitboards</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/flash-cards.html">
+                        <span>Flash Cards</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/configuring-traefik-with-redis.html">
+                        <span>Configuring Traefik with Redis</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/python-deque.html">
+                        <span>Python Deque</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/module-not-found-heroku.html">
+                        <span>Module not found Heroku</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/chain-of-responsibility.html">
+                        <span>Chain of Responsibility</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/iterator-design-pattern.html">
+                        <span>Iterator Design Pattern</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/random-vm-name.html">
+                        <span>Random VM Name</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/foolscap-list-ordering.html">
+                        <span>Foolscap List Ordering</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/procedural-villages.html">
+                        <span>Procedural Villages</span>
+                      </a>
+                    </div>
+                </div>
+              </div>
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Categories</div>
+                </div>
+                <div class="side">
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/bookreview.html">bookreview</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/chess-software.html">chess, software</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/debugging.html">debugging</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/design.html">design</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/fashion.html">fashion</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/interviews-python-tips.html">interviews, python, tips</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/leading.html">leading</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/miscellaneous.html">miscellaneous</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/organisation.html">organisation</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/practice.html">practice</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/puzzles.html">puzzles</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/software.html">software</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/teams.html">teams</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/testing.html">testing</a>
+                    </div>
+                </div>
+              </div>
+
+            <!--
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Tags</div>
+                </div>
+                <div class="side">
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/ai.html">ai</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/algorithms.html">algorithms</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/binary.html">binary</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/books.html">books</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/chess.html">chess</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/cicd.html">cicd</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/cli.html">cli</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/clothing.html">clothing</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/code.html">code</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/coding.html">coding</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/constraints.html">constraints</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/cpu.html">cpu</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/creation.html">creation</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/data-structures.html">data-structures</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/datastructures.html">datastructures</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/design.html">design</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/designpatterns.html">DesignPatterns</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/development.html">development</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/docker.html">docker</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/dress.html">dress</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/efficiency.html">efficiency</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/engineering.html">engineering</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/game.html">game</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/gcp.html">gcp</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/go4.html">go4</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/heroku.html">heroku</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/interface.html">interface</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/leadership.html">leadership</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/leading.html">leading</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/localisation.html">localisation</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/logic.html">logic</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/motivation.html">motivation</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/naming.html">naming</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/networking.html">networking</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/organisation.html">organisation</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/patterns.html">patterns</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/people.html">people</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/planning.html">planning</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/postgres.html">postgres</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/practice.html">practice</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/problemsolving.html">problemsolving</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/product.html">product</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/programming.html">programming</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/projects.html">projects</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/puzzles.html">puzzles</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/python.html">python</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/redis.html">redis</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/review.html">review</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/roguelike.html">roguelike</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/scale.html">scale</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/search.html">search</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/software.html">software</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/speed.html">speed</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/startups.html">startups</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/style.html">style</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/talking.html">talking</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/team.html">team</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/teams.html">teams</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/technology.html">technology</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/testing.html">testing</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/theory.html">theory</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/tips.html">tips</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/traefik.html">traefik</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/travel.html">travel</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/utopia.html">utopia</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/vm.html">vm</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/web.html">web</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/wizard.html">wizard</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/work.html">work</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/workflow.html">workflow</a>
+                    </div>
+                </div>
+              </div>
+            -->
+
+        </div>
+      </div>
+
+    </div>
+
+    </div>
+
+    <!-- Theme toggle button -->
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
+</body>
+</html>
