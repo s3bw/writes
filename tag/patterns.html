@@ -111,12 +111,12 @@ and the <code>"docker"</code> note does not. Then expanding:</p>
 <p>This is where I realised the abstraction power of an
 iterator, And I could hide the collapsed sections
 behind an <code>"if"</code> conditional in an iterator.</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">Menu</span><span class="p">:</span>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Menu</span><span class="p">:</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>
 
-    <span class="k">def</span> <span class="nf">visible</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">visible</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Yield the next appropriate item for display.&quot;&quot;&quot;</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
             <span class="k">yield</span> <span class="n">item</span><span class="o">.</span><span class="n">title</span>
@@ -128,7 +128,7 @@ behind an <code>"if"</code> conditional in an iterator.</p>
 <p>Supporting further traversal policies in my <code>Menu</code>
 class is straightforward, and
 drawing becomes absurdly simplified:</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span> <span class="nf">draw</span><span class="p">(</span><span class="n">menu</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="n">menu</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Draw all viewable menu items.&quot;&quot;&quot;</span>
     <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">menu</span><span class="o">.</span><span class="n">visible</span><span class="p">():</span>
         <span class="n">draw_item</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
@@ -256,6 +256,11 @@ its underlying representations.</p>
                   <div class="sidetitle">Previous</div>
                 </div>
                 <div class="side">
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/talk-proposals.html">
+                        <span>Talk Proposals</span>
+                      </a>
+                    </div>
                     <div class="sidebody category-parent">
                       <a href="https://s3bw.github.io/writes/gauging-talent.html">
                         <span>Gauging Talent</span>
@@ -568,6 +573,9 @@ its underlying representations.</p>
                         <a href="https://s3bw.github.io/writes/category/software.html">software</a>
                     </div>
                     <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/talk.html">talk</a>
+                    </div>
+                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/category/teams.html">teams</a>
                     </div>
                     <div class="sidebody category-parent">
@@ -611,6 +619,9 @@ its underlying representations.</p>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/coding.html">coding</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/conferences.html">conferences</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/constraints.html">constraints</a>
@@ -715,6 +726,9 @@ its underlying representations.</p>
                         <a href="https://s3bw.github.io/writes/tag/projects.html">projects</a>
                     </div>
                     <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/publicspeaking.html">publicspeaking</a>
+                    </div>
+                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/puzzles.html">puzzles</a>
                     </div>
                     <div class="sidebody category-parent">
@@ -746,6 +760,9 @@ its underlying representations.</p>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/style.html">style</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/talk.html">talk</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/talking.html">talking</a>

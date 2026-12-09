@@ -74,15 +74,15 @@ applied as handy solutions to managing complexity.</p>
 gathered four of the most powerful wizards in a room, each of whom will test
 their power by casting a spell.</p>
 <p>For this example we have our wizards as the objects which send requests.</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">Wizard</span><span class="p">:</span>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Wizard</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a wizard.&quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">intelligence</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">intelligence</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
         <span class="c1">#: Identify the wizard by name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="c1">#: Intelligence as a proxy of a wizard&#39;s power.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">intelligence</span> <span class="o">=</span> <span class="n">intelligence</span>
 
-    <span class="k">def</span> <span class="nf">cast_spell</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spell</span><span class="p">:</span> <span class="n">Spell</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cast_spell</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spell</span><span class="p">:</span> <span class="n">Spell</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Have the wizard cast a spell.&quot;&quot;&quot;</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> casts </span><span class="si">{</span><span class="n">spell</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> spell.&quot;</span><span class="p">)</span>
         <span class="n">spell</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
@@ -93,55 +93,55 @@ the wizard casting it, as an object handling a request. If the wizard does not
 meet the handler's requirements it passes the request on, to it's successor.
 This is where we have applied a sense of hierarchy to the handler.</p>
 <p>To begin we have an Abstract Handler:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">abc</span> <span class="kn">import</span> <span class="n">ABC</span>
-<span class="kn">from</span> <span class="nn">abc</span> <span class="kn">import</span> <span class="n">abstractmethod</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
 
 
-<span class="k">class</span> <span class="nc">AbstractHandler</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">successor</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AbstractHandler</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">successor</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_successor</span> <span class="o">=</span> <span class="n">successor</span>
 
-    <span class="k">def</span> <span class="nf">handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
         <span class="n">reaction</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">(</span><span class="n">creature</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">reaction</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_successor</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="n">create</span><span class="p">)</span>
 
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spell</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spell</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;Must provide implementation in subclass.&quot;</span><span class="p">)</span>
 </code></pre></div>
 
 <p>Now we can define our handler hierarchy:</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">LowPowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">LowPowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">creature</span><span class="o">.</span><span class="n">intelligence</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spell backfires.&quot;</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">True</span>
 
 
-<span class="k">class</span> <span class="nc">MediumPowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MediumPowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">creature</span><span class="o">.</span><span class="n">intelligence</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Small fire ball is cast.&quot;</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">True</span>
 
 
-<span class="k">class</span> <span class="nc">HighPowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HighPowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">creature</span><span class="o">.</span><span class="n">intelligence</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A fire ball blazes across the room&quot;</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">True</span>
 
 
-<span class="k">class</span> <span class="nc">GodlikePowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GodlikePowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A Massive column of fire burns through the room!&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">True</span>
 </code></pre></div>
 
 <p>Finally a single object to identify the spell chain.</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">Spell</span><span class="p">:</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Spell</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="c1">#: Identifying the spell by a name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="c1">#: How the spell behaves at differing levels of user&#39;s power</span>
@@ -153,7 +153,7 @@ This is where we have applied a sense of hierarchy to the handler.</p>
             <span class="p">)</span>
         <span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">cast</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cast</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="n">creature</span><span class="p">)</span>
 </code></pre></div>
 
@@ -303,6 +303,11 @@ A<span class="w"> </span>Massive<span class="w"> </span>column<span class="w"> <
                   <div class="sidetitle">Previous</div>
                 </div>
                 <div class="side">
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/talk-proposals.html">
+                        <span>Talk Proposals</span>
+                      </a>
+                    </div>
                     <div class="sidebody category-parent">
                       <a href="https://s3bw.github.io/writes/gauging-talent.html">
                         <span>Gauging Talent</span>
@@ -615,6 +620,9 @@ A<span class="w"> </span>Massive<span class="w"> </span>column<span class="w"> <
                         <a href="https://s3bw.github.io/writes/category/software.html">software</a>
                     </div>
                     <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/talk.html">talk</a>
+                    </div>
+                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/category/teams.html">teams</a>
                     </div>
                     <div class="sidebody category-parent">
@@ -658,6 +666,9 @@ A<span class="w"> </span>Massive<span class="w"> </span>column<span class="w"> <
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/coding.html">coding</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/conferences.html">conferences</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/constraints.html">constraints</a>
@@ -762,6 +773,9 @@ A<span class="w"> </span>Massive<span class="w"> </span>column<span class="w"> <
                         <a href="https://s3bw.github.io/writes/tag/projects.html">projects</a>
                     </div>
                     <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/publicspeaking.html">publicspeaking</a>
+                    </div>
+                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/puzzles.html">puzzles</a>
                     </div>
                     <div class="sidebody category-parent">
@@ -793,6 +807,9 @@ A<span class="w"> </span>Massive<span class="w"> </span>column<span class="w"> <
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/style.html">style</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/talk.html">talk</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/talking.html">talking</a>

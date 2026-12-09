@@ -595,7 +595,7 @@ allows you to define your program in a core language and
 uses a separate message catalog to look up message
 translation. As an example we can define a message that
 requires localisation like so:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">gettext</span> <span class="kn">import</span> <span class="n">gettext</span> <span class="k">as</span> <span class="n">_</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">gettext</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext</span> <span class="k">as</span> <span class="n">_</span>
 
 <span class="n">_</span><span class="p">(</span><span class="s2">&quot;Welcome!&quot;</span><span class="p">)</span>
 </code></pre></div>
@@ -664,7 +664,7 @@ context mid request or mid process, for example; a Norwegian
 user triggers an alert to an English user. We can
 instantiate a context manager with flask-babel, which will
 translate the strings to a specified locale:</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span> <span class="nf">handler</span><span class="p">():</span>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">handler</span><span class="p">():</span>
     <span class="c1"># &lt;norwegian scope&gt;</span>
     <span class="k">with</span> <span class="n">force_locale</span><span class="p">(</span><span class="n">to_user</span><span class="o">.</span><span class="n">locale</span><span class="p">):</span>
         <span class="c1"># &lt;english scope&gt;</span>
@@ -680,9 +680,9 @@ might say <em>"one apple"</em> and <em>"two apples"</em>. However in a
 language like Hebrew the plural form for two apples can't be
 used for three apples, so to account for this <code>gettext</code>
 provides <code>ngettext</code>. Which is used like so:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">gettext</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="n">ngettext</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">n_</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">gettext</span><span class="w"> </span><span class="kn">import</span> <span class="n">ngettext</span> <span class="k">as</span> <span class="n">n_</span>
 
-<span class="n">n_</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%(num)d</span><span class="s2"> apple&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">%(num)d</span><span class="s2"> apples&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;num&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">}</span>
+<span class="n">n_</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%(num)d</span><span class="s2"> apple&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="si">%(num)d</span><span class="s2"> apples&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">%</span> <span class="p">{</span><span class="s2">&quot;num&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
 </code></pre></div>
 
 <p>This allows <code>gettext</code> to pull the correct plural form given
@@ -1118,6 +1118,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="side">
                     <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/talk-proposals.html">
+                        <span>Talk Proposals</span>
+                      </a>
+                    </div>
+                    <div class="sidebody category-parent">
                       <a href="https://s3bw.github.io/writes/gauging-talent.html">
                         <span>Gauging Talent</span>
                       </a>
@@ -1429,6 +1434,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="https://s3bw.github.io/writes/category/software.html">software</a>
                     </div>
                     <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/talk.html">talk</a>
+                    </div>
+                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/category/teams.html">teams</a>
                     </div>
                     <div class="sidebody category-parent">
@@ -1472,6 +1480,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/coding.html">coding</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/conferences.html">conferences</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/constraints.html">constraints</a>
@@ -1576,6 +1587,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="https://s3bw.github.io/writes/tag/projects.html">projects</a>
                     </div>
                     <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/publicspeaking.html">publicspeaking</a>
+                    </div>
+                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/puzzles.html">puzzles</a>
                     </div>
                     <div class="sidebody category-parent">
@@ -1607,6 +1621,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/style.html">style</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/talk.html">talk</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/talking.html">talking</a>
