@@ -54,6 +54,262 @@
 
         <div class="fullbody">
             <div class="datebody">
+                <h2 class="date">Thu 10 December 2026</h2>
+            </div>
+            <div class="blogbodytop"></div>
+            <div class="blogbody">
+                <div class="titlebody">
+                    <h3 class="title">
+                        <font style="vertical-align: inherit;">Formal Modelling</font>
+                    </h3>
+                </div>
+
+
+                <div class="main">
+                    <p>In 2015 Amazon stated that s3 was handling 1.1 million
+requests per second.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> This service is a key
+component to many businesses around the world and requires a
+high degree of safeguards and certainty. One way software
+engineers do this is through automating error checking of
+the system's design before implementation.</p>
+<p>Today AI models play a large role in the implementation
+of software, and much of the focus is now on the
+verification of the agent's work. Formal methods
+have become a popular way to scrutinise the system during
+it's design in order to assert various system properties.</p>
+<h3>SAT/SMT Solvers</h3>
+<p>If you've only heard about software engineering through the
+interview hazing you'd believe that they are largely
+crafting algorithms from scratch, however we've had access
+to SAT/SMT solvers for a long time, these solvers rely on how we
+define the problem and automate the <em>solving</em> part.</p>
+<p>I've gone into more detail about these solvers in my post
+about planning a <a href="./seating-charts.html">seating chart at my wedding</a>
+using a solver called <a href="https://github.com/z3prover/z3">z3</a>.</p>
+<p>These solvers have a variety of applications, they are also
+popular for automated error checking and verification. We
+can use them to ensure our system upholds specific
+properties, such as concurrency safety, from the system's
+specification alone.</p>
+<h3>Hardware Verification</h3>
+<p>In August 2026 Jane street released a reverse engineering
+puzzle where contestants had to figure out how a chip works
+given the 3D model of the fabrication. In the end you had to
+figure out that it expected a 121 input sequence and would
+trigger the success out port to be true. A participant was
+able to find the solution by defining the circuit in an SMT
+specification and used z3 to determine the correct 121 bit input
+sequence.</p>
+<p><img alt="Search" src="static/2026-12-10/jane-street-chip.png" /></p>
+<blockquote>
+<p>Such tools are frequently used in hardware verification as
+well, by using the SAT solver to prove whether there exists
+a set of inputs for which a chip will have an undesirable
+output behavior.</p>
+<ul>
+<li><a href="https://blog.janestreet.com/asic-puzzle-results/">asic-puzzle-results</a></li>
+</ul>
+</blockquote>
+<h3>Modelling the problem space</h3>
+<p>A common specification for modelling system behaviour is
+TLA+. This captures a high level representation of
+the sequences and state changes in a new or existing system. We
+can then apply a model checker to determine if there is a
+sequence of events that could lead to undesirable behaviour.</p>
+<p>This is also useful in maintaining the required system properties
+as the system grows and changes are introduced.</p>
+<p>There are a few tools that use the specification and can assert
+various system properties.</p>
+<p><a href="https://docs.tlapl.us/using:tlc:start">TLC</a>:</p>
+<ul>
+<li><strong>Invariants:</strong> Is the system ever in a bad state?</li>
+<li><strong>Deadlocks:</strong> Can the system get stuck with nothing able to happen?</li>
+</ul>
+<p><a href="https://apalache-mc.org/">Apalache</a>:</p>
+<ul>
+<li><strong>Bounded</strong> <strong>invariant</strong> <strong>violations:</strong> Is there a bug within k step?</li>
+<li><strong>Inductive</strong> <strong>invariants:</strong> Is it true forever, proof by induction.</li>
+</ul>
+<h4>TLC</h4>
+<p>In practice we would define what a bad state looks like
+in the system's declaration. For example, we are stating
+below that x being equal to 7 is considered a bad state (an
+invariant).</p>
+<p>The example below shows x instantiated as 0. In each step we
+add 2 while x is less than 6.</p>
+<div class="highlight"><pre><span></span><code><span class="o">----</span> <span class="n">MOUDLE</span> <span class="n">Counter</span> <span class="o">----</span>
+<span class="n">EXTENDS</span> <span class="n">Integers</span>
+
+<span class="n">VARIABLE</span> <span class="n">x</span>
+
+<span class="n">Init</span> <span class="o">==</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">Next</span> <span class="o">==</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">6</span> <span class="o">/</span><span class="err">\</span> <span class="n">x</span><span class="err">&#39;</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>   <span class="err">\</span><span class="o">*</span> <span class="n">guard</span><span class="p">:</span> <span class="n">only</span> <span class="n">step</span> <span class="n">while</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">6</span>
+
+<span class="n">Inv</span> <span class="o">==</span> <span class="n">x</span> <span class="o">#</span> <span class="mi">7</span>                  <span class="err">\</span><span class="o">*</span> <span class="n">checked</span> <span class="n">on</span> <span class="n">every</span> <span class="n">state</span> <span class="n">TLC</span> <span class="n">visits</span>
+</code></pre></div>
+
+<p>When we run this spec through TLC it flags a deadlock
+and shows the steps we should take to replicate the deadlock.
+We can use this output to inform us of new test cases
+or if we need to consider another design if we had no intention
+of hitting deadlocks.</p>
+<div class="highlight"><pre><span></span><code>Finished<span class="w"> </span>computing<span class="w"> </span>initial<span class="w"> </span>states:<span class="w"> </span><span class="m">1</span><span class="w"> </span>distict<span class="w"> </span>state<span class="w"> </span>generated<span class="w"> </span>at<span class="w"> </span><span class="m">2026</span>-11-29<span class="w"> </span><span class="m">13</span>:40:15.
+Error:<span class="w"> </span>Deadlock<span class="w"> </span>reached.
+Error:<span class="w"> </span>The<span class="w"> </span>behavior<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>this<span class="w"> </span>point<span class="w"> </span>is:
+State<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>&lt;Initial<span class="w"> </span>predicate&gt;
+<span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+
+State<span class="w"> </span><span class="m">2</span>:<span class="w"> </span>&lt;Next<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">9</span><span class="w"> </span>to<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">27</span><span class="w"> </span>of<span class="w"> </span>module<span class="w"> </span>Counter&gt;
+<span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>
+
+State<span class="w"> </span><span class="m">3</span>:<span class="w"> </span>&lt;Next<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">9</span><span class="w"> </span>to<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">27</span><span class="w"> </span>of<span class="w"> </span>module<span class="w"> </span>Counter&gt;
+<span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span>
+
+State<span class="w"> </span><span class="m">4</span>:<span class="w"> </span>&lt;Next<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">9</span><span class="w"> </span>to<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">27</span><span class="w"> </span>of<span class="w"> </span>module<span class="w"> </span>Counter&gt;
+<span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6</span>
+</code></pre></div>
+
+<h4>Apalache</h4>
+<p>TLC is good at capturing bounded state space but can struggle in cases
+where it needs to assign variables from an infinite set of values. This
+is where we can use Apalache.</p>
+<p>Below we define the change of x as any number greater than
+0 (<code>d</code>). Apalache will convert the TLA+ specification to
+SMTLIB2 and use z3 to determine values of d that cause the
+undesirable state (the undesired state in this case: x being equal to 1000003).</p>
+<div class="highlight"><pre><span></span><code><span class="o">----</span><span class="w"> </span><span class="nx">MODULE</span><span class="w"> </span><span class="nx">Jump</span><span class="w"> </span><span class="o">----</span>
+<span class="nx">EXTENDS</span><span class="w"> </span><span class="nx">Integers</span>
+
+<span class="nx">VARIABLE</span>
+<span class="w">    </span><span class="err">\</span><span class="o">*</span><span class="w"> </span><span class="err">@</span><span class="k">type</span><span class="p">:</span><span class="w"> </span><span class="nx">Int</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">x</span>
+
+<span class="nx">Init</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="nx">Next</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="err">\</span><span class="nx">E</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="err">\</span><span class="k">in</span><span class="w"> </span><span class="nx">Int</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="p">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="err">\</span><span class="w"> </span><span class="nx">x</span><span class="err">&#39;</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">d</span><span class="w">  </span><span class="err">\</span><span class="o">*</span><span class="w"> </span><span class="nx">add</span><span class="w"> </span><span class="nx">ANY</span><span class="w"> </span><span class="nx">positive</span><span class="w"> </span><span class="nx">amount</span>
+
+<span class="nx">Inv</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="mi">1000003</span>
+</code></pre></div>
+
+<p>Running this specification through TLC we hit a
+non-enumerable quantifier bounds error:</p>
+<div class="highlight"><pre><span></span><code><span class="n">TLC</span><span class="w"> </span><span class="n">encountered</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">non</span><span class="o">-</span><span class="n">enumerable</span><span class="w"> </span><span class="n">quantifier</span><span class="w"> </span><span class="n">bound</span>
+<span class="n">Int</span><span class="o">.</span>
+<span class="n">line</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="n">Jump</span>
+</code></pre></div>
+
+<p>However when passing it through Apalache it identifies an
+invariant violation. (0 being the 1st invariant defined in
+our specification).</p>
+<div class="highlight"><pre><span></span><code><span class="n">State</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="n">invariant</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="n">violated</span>
+<span class="n">Found</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">error</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</code></pre></div>
+
+<p>When we inspect the Apalache run violation (see code block
+below) we see that
+x == 1000003 in step 1 of the sequence indicating that
+it’s possible to hit the violation for some value of d in a
+single step.</p>
+<div class="highlight"><pre><span></span><code><span class="o">----</span><span class="w"> </span><span class="n">MODULE</span><span class="w"> </span><span class="n">counterexample</span><span class="w"> </span><span class="o">----</span>
+
+<span class="n">EXTENDS</span><span class="w"> </span><span class="n">Counter</span>
+
+<span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">Constant</span><span class="w"> </span><span class="n">initialization</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
+<span class="n">ConstInit</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TRUE</span>
+
+<span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">Initial</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="p">[</span><span class="n">_transition</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
+<span class="n">State0</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">State1</span><span class="w"> </span><span class="p">[</span><span class="n">_transition</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
+<span class="n">State1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000003</span>
+
+<span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">following</span><span class="w"> </span><span class="n">formula</span><span class="w"> </span><span class="n">holds</span><span class="w"> </span><span class="bp">true</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">violates</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">invariant</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
+<span class="n">InvariantViolation</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000003</span>
+</code></pre></div>
+
+<h4>Software Design</h4>
+<p>These mock examples aim to portray the idea where we
+can capture behaviour and expectations of an existing
+or an evolving system at a high level. Real life examples
+are more complex as shown when modelling the jane street
+semiconductor.</p>
+<p>As coding agents start generating more code, companies
+have decided to rely more on formal modelling to verify
+the software written by the agent.</p>
+<p>A key limitation of these solvers is they can find flaws
+in your design but not your code. So a bug in
+implementation won’t be caught by a solver, however they
+can catch subtle violations introduced by changes to
+your system’s design. This is used to inform how a system
+should evolve and are increasingly useful as the software
+grows as they can capture interactions between parts of
+the system that might not have been considered by the
+engineer or the agent.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Gives You</th>
+<th>Can't give you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing Tests</td>
+<td>Confidence that the usual path works</td>
+<td>Any view of timings nobody has thought of</td>
+</tr>
+<tr>
+<td>Formal Model</td>
+<td>Every ordering of the steps you wrote down checks</td>
+<td>Proof that the real code behaves like the high level model</td>
+</tr>
+<tr>
+<td>The replay on the real code</td>
+<td>Proof that the bug is real or that the model of the system was wrong.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Further Reading:</p>
+<ul>
+<li><a href="https://brooker.co.za/blog/2025/12/16/natural-language.html">Brooker on natural language</a></li>
+<li><a href="https://lamport.azurewebsites.net/video/videos.html">Lamport Lectures</a></li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://cacm.acm.org/research/how-amazon-web-services-uses-formal-methods/#R4">How aws uses formal methods</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+                </div>
+                <div class="posted">
+                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:07 | </font>
+                    <a href="formal-modelling.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
+                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
+                    <a href="#" class="subscribe-link show-subscribe-form">
+                        Subscribe
+                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
+                        </svg></font>
+                    </a>
+                    <div class="article-subscribe-form inline-subscribe-form">
+                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
+                            <input type="text" id="subscribeName" placeholder="Name" required>
+                            <input type="email" id="subscribeEmail" placeholder="Email" required>
+                            <button type="submit" class="mailinglist">
+                                submit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="fullbody">
+            <div class="datebody">
                 <h2 class="date">Wed 09 December 2026</h2>
             </div>
             <div class="blogbodytop"></div>
@@ -501,210 +757,6 @@ randomness which is extremely hard to reverse engineer.</p>
             </div>
         </div>
 
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 24 August 2026</h2>
-            </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Python Under Pressure</font>
-                    </h3>
-                </div>
-
-
-                <div class="main">
-                    <p>The first software book I bought was <em>Effective Python</em> by
-Brett Slatkin. The book distills tips and tricks learnt
-by Brett over the course of his career. It was in this book
-I first encountered how to use the <code>enumerate</code> keyword. Over
-the course of my career a new hint like this one has sparked
-joy and I've experienced first hand how pulling one of these
-out of the back pocket during a live interview can intrigue
-an interviewer.</p>
-<p>One can speak a language their whole life and every so often
-come across a new word that you've not encountered before
-but it does a very good job of describing the current
-situation. The same happen in software.</p>
-<p>Python is a language with a large standard library that
-offers many tools, so much so that you can even <code>import antigravity</code>.
-Here's a shortlist of some of the tricks you can do when you
-have to write <em>python under pressure.</em></p>
-<h2>Modular Operator</h2>
-<p>Running into a situation where you need to cycle through
-indexes in an array the modular operator <code>%</code> is the tool of
-choice.</p>
-<p>Using it we can have x cycle from 0 -&gt; 5 and back to 0. It's
-application extends to explaining how hash look ups work in
-a key value store and providing an answer to a simple
-question like how much remains after dividing 5 by 3.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># x cycles from 0 -&gt; 5 and back to 0.</span>
-<span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">6</span>
-</code></pre></div>
-
-<div class="highlight"><pre><span></span><code><span class="c1"># How much remains after dividing 5 by 3</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="mi">5</span> <span class="o">%</span> <span class="mi">3</span>
-<span class="mi">2</span>
-</code></pre></div>
-
-<h2>Floor division</h2>
-<p>When we don't care about the remainder we can use a floor
-division to provide a nice round int. This answers the
-simple question, how many times can 4 fit into 11:</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="mi">11</span> <span class="o">//</span> <span class="mi">4</span>
-<span class="mi">2</span>
-</code></pre></div>
-
-<h2>Divmod</h2>
-<p>When we can't remember if we should be using <code>%</code> or <code>//</code> in
-the middle of a live interview then we can use the builtin
-keyword <code>divmod</code> to give us both answers.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="nb">divmod</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-<span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-</code></pre></div>
-
-<h2>dict.setdefault</h2>
-<p>There are some tricky problems that want you to set a key if
-it doesn't exist in a map but if it already exists then
-avoid updating the map but ensure the value being set is the
-same as the value that has already been set. Obviously you
-can do this without <code>setdefault</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;foo&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
-
-<span class="n">new_value</span> <span class="o">=</span> <span class="mi">10</span>
-
-<span class="n">old_value</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;foo&quot;</span><span class="p">)</span>
-<span class="k">if</span> <span class="ow">not</span> <span class="n">old_value</span><span class="p">:</span>
-    <span class="n">x</span><span class="p">[</span><span class="s2">&quot;foo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_value</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">old_value</span> <span class="o">==</span> <span class="n">new_value</span><span class="p">:</span>
-        <span class="k">raise</span>
-</code></pre></div>
-
-<p>Here's how you can do it with <code>setdefault</code>.</p>
-<div class="highlight"><pre><span></span><code>x = {&quot;foo&quot;: 4}
-
-new_value = 10
-
-old_value = x.setdefault(&quot;foo&quot;, new_value)
-if old_value == new_value:
-    raise
-</code></pre></div>
-
-<p>Setdefault will insert the key with the new value if the key
-isn't already in the dictionary. When it is already in the
-dictionary it returns that value otherwise it sets the
-provided value and also returns that value.</p>
-<h2>Greatest common denominator</h2>
-<p>If you need to perfectly tile a 21x35 rectangle with squares, what
-is the size of largest square that will cover the area of this
-rectangle?</p>
-<p>The answer is the largest number that the two numbers, 21
-and 35,  can be divided by.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
-<span class="mi">7</span>
-</code></pre></div>
-
-<p>Thus the largest size square is 7x7.</p>
-<h2>Prefix sum</h2>
-<p>Prefix sums is a common technique used to solve coding
-problems such as <a href="https://leetcode.com/problems/subarray-sum-equals-k/description/">"Subarray Sum Equals
-k"</a>.
-A prefix sum at index i represents the sum of all items from
-0 to i. We can create a prefix sum in python using
-itertools.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">accumulate</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
-<span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">]</span>
-</code></pre></div>
-
-<h2>Defaultdict</h2>
-<p>Defaultdict is a classic tool which allows you to specify
-the default instantiation for a key. If you need to track a
-list of elements for specific keys you can instantiate the
-default <code>dict</code> with <code>list</code>. To avoid checking if a key
-already exists and creating a new list if not.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span>
-<span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">]}</span>
-</code></pre></div>
-
-<p>It also plays nicely with counting.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span>
-<span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
-</code></pre></div>
-
-<h2>Heaps</h2>
-<p>Tracking key usage or needing a priority ordered queue will
-require using a min/max heap. Fortunately python offers
-methods that transforms lists into these heaps.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">heapq</span><span class="w"> </span><span class="kn">import</span> <span class="n">heapify</span>
-
-<span class="n">queue</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
-<span class="n">heapify</span><span class="p">(</span><span class="n">queue</span><span class="p">)</span>
-</code></pre></div>
-
-<p>Relying on <code>heappush</code> and <code>heappop</code> allow us to dequeue or
-enqueue items to our heap while maintaining priority order.</p>
-<h2>deque vs list</h2>
-<p>I've covered <a href="./python-deque.html">deque before</a>
-in essence we can't always rely on the builtin list as they
-are dynamic arrays, we need to remove from the front and pop
-from the back in constant time. The deque is a builtin
-solution for linked lists.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">queue</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
-
-<span class="n">q</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
-<span class="n">q</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">q</span><span class="o">.</span><span class="n">appendleft</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">q</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-<span class="mi">1</span>
-</code></pre></div>
-
-<h2>Bisect</h2>
-<p>Another one <a href="./reframe-binary-search.html">already covered</a>.
-This is Python's own implementation of binary search. If we
-are given a sorted array and wish to insert a new item while
-maintaining order we can use <code>bisect_left</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">bisect</span><span class="w"> </span><span class="kn">import</span> <span class="n">bisect_left</span>
-
-<span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
-<span class="n">bisect_left</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
-<span class="mi">3</span>
-</code></pre></div>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:01 | </font>
-                    <a href="python-under-pressure.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     <div class="pagination">
             <a href="https://s3bw.github.io/writes/index2.html" class="next-page">⬅ Older</a>
     </div>
@@ -832,6 +884,11 @@ document.addEventListener('DOMContentLoaded', function() {
                   <div class="sidetitle">Previous</div>
                 </div>
                 <div class="side">
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/formal-modelling.html">
+                        <span>Formal Modelling</span>
+                      </a>
+                    </div>
                     <div class="sidebody category-parent">
                       <a href="https://s3bw.github.io/writes/talk-proposals.html">
                         <span>Talk Proposals</span>
@@ -1336,6 +1393,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/style.html">style</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/system.html">system</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/talk.html">talk</a>
