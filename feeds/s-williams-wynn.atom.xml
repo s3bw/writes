@@ -1,5 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw - S Williams-Wynn</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/s-williams-wynn.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-11T13:49:00+00:00</updated><entry><title>Kick the nerds out of business</title><link href="https://s3bw.github.io/writes/kick-the-nerds-out-of-business.html" rel="alternate"/><published>2026-12-11T13:49:00+00:00</published><updated>2026-12-11T13:49:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-11:/writes/kick-the-nerds-out-of-business.html</id><summary type="html">&lt;p&gt;If you want a high performing team, it's time to kick the
+<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw - S Williams-Wynn</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/s-williams-wynn.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-14T14:04:00+00:00</updated><entry><title>Creative Constraints</title><link href="https://s3bw.github.io/writes/creative-constraints.html" rel="alternate"/><published>2026-12-14T14:04:00+00:00</published><updated>2026-12-14T14:04:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-14:/writes/creative-constraints.html</id><summary type="html">&lt;p&gt;We don't do our best work when the scope is the widest and
+the amount of time is unlimited but rather when constraints
+are placed on us or our team.&lt;/p&gt;</summary><content type="html">&lt;p&gt;We don't do our best work when the scope is the widest and
+the amount of time is unlimited but rather when constraints
+are placed on us or our team.&lt;/p&gt;
+&lt;p&gt;Parkinson's Law describes that work tends to expand until it
+fills the available time for it to be completed. In the same
+way I've seen projects with no hard deadline or hard stop
+continue indefinitely. If we aren't setting constraints or
+limits on teams, the busy work will never come to an
+end.&lt;/p&gt;
+&lt;h3&gt;Artists&lt;/h3&gt;
+&lt;p&gt;Artists will self impose their constraints. Finding a new
+creative way to constrain their work can often lead to newer
+forms of art. Achieving something under a unique set of
+pressure is more impressive than an achievement when
+unrestrained. Not having constraints more likely leads to no
+achievement as commonly faced by writers when they are
+presented with a blank page, an unbound limit for their
+creation.&lt;/p&gt;
+&lt;p&gt;The Haiku is a good example of an attempt to provoke
+feelings or thoughts of something profound in a bite size
+chunk. How can we capture the essence of an idea with three
+lines and a syllabic restriction.&lt;/p&gt;
+&lt;p&gt;Pixel artist are frequently under a high number of
+constraints as the medium requires creating art using a
+collection of squares on a 32 by 32 canvas and often a
+limited number of colours.&lt;/p&gt;
+&lt;p&gt;The exercise of placing yourself under constraints helps
+to understand the fundamental characteristics,
+of the item or work we are creating, that we can't take away.
+Similar to the saying:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A book is not finished when nothing more can be added, a
+book is finished when nothing more can be taken away.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;When we are under limited time and budget we start to think
+about what are the most important parts of the system that
+are fundamental to it achieving it's intent.&lt;/p&gt;
+&lt;p&gt;Picasso has his drawing of the bull which I use to remind
+myself what good abstraction is. If you were to draw a bull,
+what elements of the drawing may be taken away from the
+figure yet still allows the drawing to be called a bull.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Abstraction" src="static/2026-12-14/bull.jpg" /&gt;&lt;/p&gt;
+&lt;h3&gt;Software&lt;/h3&gt;
+&lt;p&gt;In software we are often under time constraints, so we must
+identify the fundamental parts of the system that are needed
+in order for us to achieve our goal and what parts can we
+remove that won't harm us from reaching this aim. Everything
+might be necessary, but not everything can be necessary in
+the next two weeks.&lt;/p&gt;
+&lt;p&gt;Equally if you can reduce the amount of code or the amount
+one has to design in order to get the job done you have
+increased the quality of the software.&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;Unfortunately software quality doesn't correlate to business
+value. The business value of software is only determined
+over time, which we can then use to decide which parts of
+the system need to have higher quality.&lt;/p&gt;
+&lt;p&gt;Some of the most amazing innovations in software came in the
+1970-1990 just by the mere limitations of the hardware and
+the creative shortcuts that had to happen in order to get
+the most of out the machine. We are rarely required to
+consider hardware limitations when we build our software
+today.&lt;/p&gt;
+&lt;p&gt;Hack-a-thons and Game Jams are good examples of processes
+that provide a constrained environment to encourage
+innovation and creativity. Not only are these environments
+meant to teach us what can be achieved within a creative
+boundary but they also help expose how much something might
+be holding us back in normal feature development when we
+decide to skip them for the sake of presenting something at
+the end of the hack-a-thon deadline.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Constraints are the soul of creativity to all engineers&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://youtu.be/IsoTRExywcM?si=c5u97N5TmuObMFOv&amp;amp;t=773"&gt;Neil deGrasse
+Tyson&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;Design&lt;/h3&gt;
+&lt;p&gt;When we think of abstraction sometimes we picture forcing
+things into a lower layer and ignoring it, but abstracting
+is about keeping the fundamental elements that make a design
+cohesive until there's no element you may remove.&lt;/p&gt;
+&lt;p&gt;We go through a constant cycle of products as we adopt
+things that appear simple at first until they slowly grow as
+features get added until we've lost the essence of
+simplicity and a shiny new tool comes along with a limited
+subset of features that appears to be the modern option.&lt;/p&gt;
+&lt;p&gt;When you join a company with 12 employees it's very easy to
+learn the names of everyone at the business. As the company
+grows you are introduced to more colleagues slowly over
+time. The 100th person to arrive is introduced to far more
+people on a single day than you ever were. If we are
+introducing features and introducing scope we should also
+consider the experience of someone new to a product.&lt;/p&gt;
+&lt;p&gt;Does everything here make sense or does it get in the way of
+them achieving their goal, has the product lost sight of
+it's essence?&lt;/p&gt;
+&lt;div class="footnote"&gt;
+&lt;hr /&gt;
+&lt;ol&gt;
+&lt;li id="fn:1"&gt;
+&lt;p&gt;Assuming less code is easier to maintain, but either
+way reducing time to discovery is fundamentally valuable.&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</content><category term="design"/><category term="software"/><category term="product"/><category term="creativity"/></entry><entry><title>Kick the nerds out of business</title><link href="https://s3bw.github.io/writes/kick-the-nerds-out-of-business.html" rel="alternate"/><published>2026-12-11T13:49:00+00:00</published><updated>2026-12-11T13:49:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-11:/writes/kick-the-nerds-out-of-business.html</id><summary type="html">&lt;p&gt;If you want a high performing team, it's time to kick the
 nerds out. A team's performance is largely driven
 by the understanding and the intuition of behaviour between
 each member. The nerd that has more intuition about their
