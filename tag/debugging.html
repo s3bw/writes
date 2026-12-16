@@ -53,125 +53,251 @@
 
         <div class="fullbody">
             <div class="datebody">
-                <h2 class="date">Mon 22 December 2025</h2>
+                <h2 class="date">Mon 24 January 2022</h2>
             </div>
             <div class="blogbodytop"></div>
             <div class="blogbody">
                 <div class="titlebody">
                     <h3 class="title">
-                        <font style="vertical-align: inherit;">Leadership Offloading</font>
+                        <font style="vertical-align: inherit;">Configuring Traefik with Redis</font>
                     </h3>
                 </div>
                 <div class="main">
-                    <p>How to scale leadership and accelerate business.</p>
-<p>Leadership should not stop at getting people to rally around
-a single cause. We can judge a leader
-not only on their ability to provide purpose but
-also on their ability to scale influence.</p>
-<h3>Cognitive Offloading</h3>
-<p>Cognitive offloading is the act of using tools and
-technology in order to reduce the amount of burden placed on
-our brains. We rely on taking notes and setting reminders so
-that we don't have to keep consciously telling ourselves or
-remembering what was said or what needs to be done.</p>
-<p>In the same manner this term inspired leadership offloading
-where we use our influence and actions in order to steer a
-business or team in the same direction without needing to be
-in every meeting and every room.</p>
-<h3>The influence of clarity</h3>
-<p>Great leaders tend to be clear and concise in how they give
-others a sense of purpose. Having a clear sense of
-purpose is the first step in offloading leadership if we
-provide team with clear expectations and trust
-them to perform in their role we leave ourselves free to
-focus on other critical parts of the business.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<p>Consistency in decision making is equally important when it
-comes to scaling your impact. It is through consistency that
-we can start to affect the decisions of others through
-influence. A measure of this effectiveness can come from
-how a colleague may get an answer to their issue from framing
-the question as if they were going to ask you. If
-they can get answers through the act of framing the question;
-then you've provided guidance through influence.</p>
-<p>Leaders that don't provide clarity or are wildly
-unpredictable create more work for themselves.
-If your cohort would be surprised or are not
-sure how you might respond then you will get more question
-and increase the burden of needing to be involved in most
-decision making.</p>
-<p>An area that leaders can practice being consistent is how
-they draw focus to specific tasks and identify distractions
-that steer us away from achievements. Informing others of
-the intent of our actions, as well as how and why something
-aligns with business objectives can inform others of how we
-are making decisions. Leaders that keep these reasons to
-themselves are often those that are afraid of their cohort's
-success and use opaque information to serve their own
-advantage.</p>
-<h3>The influence of action</h3>
-<p>The rumour mill is another surface of influence.
-Stories and tales about a leader's reaction to certain
-characters and how they express their expectations can circulate
-large organisations. Through mimicry this can create cohesion or
-division depending on the behaviours they target and expressed.</p>
-<p>Leaders must be on the look out for opportunities that present
-concrete examples what the business values. Through
-their own actions or through promoting the actions of
-others.</p>
-<p>We should not rely on demanding behaviours vocally
-or use bureaucratic checkboxes to identify talent. If you want
-people to behave in a certain manner, leaders must be the
-first to provide the examples of how others can do it.</p>
-<p>If new joiners and juniors are not asking enough questions
-perhaps it is because the leaders themselves are quiet.</p>
-<h3>The influence of knowledge</h3>
-<p>It is far better to offload knowledge than to restrict the
-team's capacity by becoming a bottleneck. Leaders should
-find all manners and ways of being useful without
-being present. One such way is by jotting down
-documentation and notes. Overcoming a challenging task is an
-experience that should be shared. We
-must hold the hope that the next person on a similar task
-can be provided with a smoother course. Instead of facing
-the problem again from step one.</p>
-<p>Additionally this helps us avoid repeating the same mistakes.
-We don't need to restrict this to technical process
-knowledge. We can learn from a negative experience
-from candidates during the hiring phase or how
-a sensitive topic was raised among the team.</p>
-<p>Leaders can encourage TDDs, post-mortem write-ups and even to
-make rough notes in places that are discoverable. Starting with
-a few pointers is better than starting from no-where and
-these all increase the impact one can have across a business.</p>
-<p>Those that play the game politically and keep their cards
-close do so to the company's and their own detriment as this
-hampers influence and the scale in which you can exert
-impact.</p>
-<p>Even if these notes haven't found an audience, showing the
-effort and having the intent can inspire others to share
-information.
-Sooner or later you will have an environment where
-colleagues can find context and knowledge far easier than
-before.</p>
-<p>The more context and awareness people have at work.
-The more valuable they can be. Leading to a higher chance
-of moving the company from maintenance to growth.</p>
-<h3>Nudge</h3>
-<p>Don't only be a consumer of the company's culture, actively
-contribute to it. A positive culture and leading through example
-will shift the business into one that shares knowledge and
-has open collaboration.</p>
-<p>It is through the subtle nudges of behaviour and habit
-that we can compound the impact of our teams and spread
-influence, all without being in the room.</p>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p>Developing yourself can also be considered critical.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+                    <p>Over a weekend I had a quick play around with the
+config provider to traefik, experimenting with reverse
+proxies. I'm fairly familiar with the <code>redis-cli</code>
+and it's fairly easy to build a redis client in any language
+so getting off the grounds is a 10min job at most.</p>
+<p>I've always got redis container running locally, so I'm
+sticking with that, to get this running I do:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>some-redis<span class="w"> </span>-p<span class="w"> </span><span class="m">6379</span>:6379<span class="w"> </span>-d<span class="w"> </span>redis
+</code></pre></div>
+
+<p>Since I am running traefik on docker-compose and I'll need
+it to connect to redis, I have to create a network and redis
+should be connected to this network:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>mynet
+docker<span class="w"> </span>network<span class="w"> </span>connect<span class="w"> </span>mynet<span class="w"> </span>some-redis
+</code></pre></div>
+
+<p>The next step is the compose file for traefik:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># docker-compose.yml</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3&#39;</span>
+
+<span class="nt">networks</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">maunet</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="nt">services</span><span class="p">:</span>
+
+<span class="w">  </span><span class="nt">reverse-proxy</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik:v2.5</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;--api.insecure=true&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;--providers.redis&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;--providers.redis.endpoints=some-redis:6379&quot;</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="c1"># HTTP</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;80:80&quot;</span>
+<span class="w">      </span><span class="c1"># Web UI</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;8080:8080&quot;</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maunet</span>
+</code></pre></div>
+
+<p>And up:</p>
+<div class="highlight"><pre><span></span><code>docker-compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div>
+
+<p>The traefik frontend should be accessible at
+<a href="http://127.0.0.1:8080">127.0.0.1:8080</a>.</p>
+<h2>Configuration</h2>
+<p>A few of the traefik concepts didn't make sense at first,
+but it didn't take long to understand what they're talking
+about.</p>
+<ul>
+<li>
+<p>I have another container running a simple rest server,
+   it's serving on port 3000 which is exposed at port 53782
+   this container is called <code>'some-server'</code>.</p>
 </li>
-</ol>
-</div>
+<li>
+<p>A hurdle that took me a while to figure out was to also
+   connect this container to the network we have
+   traefik and redis running on:</p>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nv">docker</span><span class="w"> </span><span class="nv">network</span><span class="w"> </span><span class="k">connect</span><span class="w"> </span><span class="nv">mynet</span><span class="w"> </span><span class="nv">some</span><span class="o">-</span><span class="nv">server</span>
+</code></pre></div>
+
+<ul>
+<li>I need to tell traefik a service (server) exists:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">set</span><span class="w"> </span><span class="n">traefik</span><span class="o">/</span><span class="n">http</span><span class="o">/</span><span class="n">services</span><span class="o">/&lt;</span><span class="n">service</span><span class="o">-</span><span class="n">name</span><span class="o">&gt;/</span><span class="n">loadbalancer</span><span class="o">/</span><span class="n">servers</span><span class="o">/</span><span class="mi">0</span><span class="o">/</span><span class="n">url</span><span class="w"> </span><span class="s2">&quot;http://some-server:3000&quot;</span>
+</code></pre></div>
+
+<ul>
+<li>Now assign this service to a router:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>set traefik/http/routers/newroute/service some-server
+</code></pre></div>
+
+<ul>
+<li>Lastly give the router a rule: (Note those are backticks
+  around the forward slash.)</li>
+</ul>
+<div class="highlight"><pre><span></span><code>set traefik/http/routers/newroute/rule &quot;Path(`/`)&quot;
+</code></pre></div>
+
+<p>Now hitting <a href="http://127.0.0.1:80">127.0.0.1:80</a> will forward the
+request to your server. You can also do all the other
+interesting things that traefik provides like loadbalancing
+and stripping path prefixes.</p>
+<h3>References</h3>
+<ul>
+<li>https://doc.traefik.io/traefik/routing/providers/kv/</li>
+</ul>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="fullbody">
+            <div class="datebody">
+                <h2 class="date">Thu 16 April 2020</h2>
+            </div>
+            <div class="blogbodytop"></div>
+            <div class="blogbody">
+                <div class="titlebody">
+                    <h3 class="title">
+                        <font style="vertical-align: inherit;">Module not found Heroku</font>
+                    </h3>
+                </div>
+                <div class="main">
+                    <p>There are some bugs and problems that give a thrill once they're
+solved. The best bugs are the ones that teach you something,
+the worst bugs are the ones that indicate that you've not
+improved your spelling and the difference between an <code>l</code> and a <code>1</code>
+is large.</p>
+<p>Figuring out why I was facing the following traceback in heroku
+provided a time consuming learning experience, but probably one
+that I won't forget.</p>
+<div class="highlight"><pre><span></span><code>heroku<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>State<span class="w"> </span>changed<span class="w"> </span>from<span class="w"> </span>crashed<span class="w"> </span>to<span class="w"> </span>starting
+heroku<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>State<span class="w"> </span>changed<span class="w"> </span>from<span class="w"> </span>starting<span class="w"> </span>to<span class="w"> </span>crashed
+heroku<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>State<span class="w"> </span>changed<span class="w"> </span>from<span class="w"> </span>crashed<span class="w"> </span>to<span class="w"> </span>starting
+app<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>Traceback<span class="w"> </span><span class="o">(</span>most<span class="w"> </span>recent<span class="w"> </span>call<span class="w"> </span>last<span class="o">)</span>:
+app<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>File<span class="w"> </span><span class="s2">&quot;/home/app/server/bin/server&quot;</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">3</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>&lt;module&gt;
+app<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>from<span class="w"> </span>api.server<span class="w"> </span>import<span class="w"> </span>deploy
+app<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>ModuleNotFoundError:<span class="w"> </span>No<span class="w"> </span>module<span class="w"> </span>named<span class="w"> </span><span class="s1">&#39;api&#39;</span>
+</code></pre></div>
+
+<p>Why can't the module be found 🤔!</p>
+<p>Worst of all, the dockerfile builds locally, and when I run it.
+It's executing <code>/home/app/server/bin/server</code> and ready to
+receive traffic...</p>
+<div class="highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.8.2</span>
+
+<span class="k">ENV</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s">appuser</span>
+<span class="k">ENV</span><span class="w"> </span>HOME<span class="w"> </span>/home/<span class="si">${</span><span class="nv">USER</span><span class="si">}</span>
+
+<span class="k">RUN</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/server
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">${HOME}/server</span>
+
+<span class="k">ENV</span><span class="w"> </span>PATH<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/server/bin:<span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/.local/bin:<span class="nv">$PATH</span>
+
+<span class="k">USER</span><span class="w"> </span><span class="s">appuser</span>
+
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;server&quot;</span><span class="p">]</span>
+</code></pre></div>
+
+<p>I won't go into how long I spent on thinking it had something
+to do with permission. Looking back, it's quite clear that a
+permission has nothing to do with it, since the logs would say
+so.</p>
+<h3>Take a step back</h3>
+<p>The difference between the image on heroku and the image
+running locally. What probably made me assume it was a
+permission error was the quote from their docs:</p>
+<blockquote>
+<p>containers are not run with root privileges in Heroku</p>
+</blockquote>
+<p>So there was some <strong>funky</strong> business they're doing to the
+user I provided.</p>
+<h3>Get closer to the problem</h3>
+<p>Finding out that I could get inside the heroku container
+certainly helped me figure out the problem:</p>
+<div class="highlight"><pre><span></span><code>heroku<span class="w"> </span>run<span class="w"> </span>bash
+</code></pre></div>
+
+<p>I could now recreate the Module not found error. I tried using
+<code>pipenv</code> to install the module that was missing, however that
+didn't work either. hmm.. Where are these modules installed??</p>
+<p>Show me the site-packages:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>site
+</code></pre></div>
+
+<h3>Heroku</h3>
+<div class="highlight"><pre><span></span><code><span class="n">sys</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">&#39;/&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/usr/local/lib/python38.zip&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/usr/local/lib/python3.8&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/usr/local/lib/python3.8/lib-dynload&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/home/appuser/server/.local/lib/python3.8/site-packages&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/home/appuser/server&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/usr/local/lib/python3.8/site-packages&#39;</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">USER_BASE</span><span class="p">:</span> <span class="s1">&#39;/home/appuser/server/.local&#39;</span> <span class="p">(</span><span class="n">exists</span><span class="p">)</span>
+<span class="n">USER_SITE</span><span class="p">:</span> <span class="s1">&#39;/home/appuser/server/.local/lib/python3.8/site-packages&#39;</span> <span class="p">(</span><span class="n">exists</span><span class="p">)</span>
+<span class="n">ENABLE_USER_SITE</span><span class="p">:</span> <span class="kc">True</span>
+</code></pre></div>
+
+<h3>Local Docker Container</h3>
+<div class="highlight"><pre><span></span><code><span class="n">sys</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">&#39;/home/appuser/server&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/usr/local/lib/python38.zip&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/usr/local/lib/python3.8&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/usr/local/lib/python3.8/lib-dynload&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/home/hints/.local/lib/python3.8/site-packages&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;/usr/local/lib/python3.8/site-packages&#39;</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">USER_BASE</span><span class="p">:</span> <span class="s1">&#39;/home/appuser/.local&#39;</span> <span class="p">(</span><span class="n">exists</span><span class="p">)</span>
+<span class="n">USER_SITE</span><span class="p">:</span> <span class="s1">&#39;/home/appuser/.local/lib/python3.8/site-packages&#39;</span> <span class="p">(</span><span class="n">exists</span><span class="p">)</span>
+<span class="n">ENABLE_USER_SITE</span><span class="p">:</span> <span class="kc">True</span>
+</code></pre></div>
+
+<p>Right so they are not referencing the same site-packages.
+Are the site packages even installed in the heroku container?!?</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>ls<span class="w"> </span>/home/appuser/.local/lib/python3.8/site-packages
+Flask-1.1.2.dist-info<span class="w">               </span>mccabe-0.6.1.dist-info
+Flask_Alembic-2.0.1.dist-info<span class="w">       </span>mccabe.py
+Flask_Cors-3.0.8.dist-info<span class="w">          </span>more_itertools
+Flask_JWT_Extended-3.24.1.dist-info<span class="w"> </span>more_itertools-8.2.0.dist-info
+Flask_SQLAlchemy-2.4.1.dist-info<span class="w">    </span>oauthlib
+</code></pre></div>
+
+<p>🎉 so they aren't missing...</p>
+<h3>Locally</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+/home/hints
+</code></pre></div>
+
+<h3>Heroku</h3>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+/home/hints/server
+</code></pre></div>
+
+<p>Ah.. So <code>$HOME</code> has something to do with it.</p>
+<p>Well I have <code>$HOME=/home/appuser</code> and <code>WORKDIR=/home/appuser/server</code>
+perhaps heroku is setting the work directory to the home
+directory. 🤷‍♂️</p>
+<div class="highlight"><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s">hints</span>
+<span class="k">ENV</span><span class="w"> </span>HOME<span class="w"> </span>/home/<span class="si">${</span><span class="nv">USER</span><span class="si">}</span>
+
+<span class="k">RUN</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">${HOME}</span>
+</code></pre></div>
+
+<p>And sure enough fixing my deployment.</p>
                 </div>
             </div>
         </div>
@@ -583,58 +709,16 @@ influence, all without being in the room.</p>
                         <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/bookreview.html">bookreview</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/chess-software.html">chess, software</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/debugging.html">debugging</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/design.html">design</a>
+                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/fashion.html">fashion</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/interviews-python-tips.html">interviews, python, tips</a>
-                    </div>
-                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/leading.html">leading</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/miscellaneous.html">miscellaneous</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/organisation.html">organisation</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/practice.html">practice</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/puzzles.html">puzzles</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/software.html">software</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/talk.html">talk</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/teams.html">teams</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/testing.html">testing</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/trains.html">trains</a>
+                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
                     </div>
                 </div>
               </div>
@@ -697,13 +781,13 @@ influence, all without being in the room.</p>
                         <a href="https://s3bw.github.io/writes/tag/data-structures.html">data-structures</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/datastructures.html">datastructures</a>
+                        <a href="https://s3bw.github.io/writes/tag/debugging.html">debugging</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/design.html">design</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/designpatterns.html">DesignPatterns</a>
+                        <a href="https://s3bw.github.io/writes/tag/design-patterns.html">design-patterns</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/development.html">development</a>
@@ -721,6 +805,9 @@ influence, all without being in the room.</p>
                         <a href="https://s3bw.github.io/writes/tag/engineering.html">engineering</a>
                     </div>
                     <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/fashion.html">fashion</a>
+                    </div>
+                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/game.html">game</a>
                     </div>
                     <div class="sidebody category-parent">
@@ -736,10 +823,10 @@ influence, all without being in the room.</p>
                         <a href="https://s3bw.github.io/writes/tag/interface.html">interface</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/leadership.html">leadership</a>
+                        <a href="https://s3bw.github.io/writes/tag/interviews.html">interviews</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/leading.html">leading</a>
+                        <a href="https://s3bw.github.io/writes/tag/leadership.html">leadership</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/localisation.html">localisation</a>
@@ -748,7 +835,7 @@ influence, all without being in the room.</p>
                         <a href="https://s3bw.github.io/writes/tag/logic.html">logic</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/modeling.html">modeling</a>
+                        <a href="https://s3bw.github.io/writes/tag/modelling.html">modelling</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/motivation.html">motivation</a>
@@ -778,7 +865,7 @@ influence, all without being in the room.</p>
                         <a href="https://s3bw.github.io/writes/tag/practice.html">practice</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/problemsolving.html">problemsolving</a>
+                        <a href="https://s3bw.github.io/writes/tag/problem-solving.html">problem-solving</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/product.html">product</a>
@@ -790,7 +877,7 @@ influence, all without being in the room.</p>
                         <a href="https://s3bw.github.io/writes/tag/projects.html">projects</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/publicspeaking.html">publicspeaking</a>
+                        <a href="https://s3bw.github.io/writes/tag/public-speaking.html">public-speaking</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/puzzles.html">puzzles</a>
@@ -833,9 +920,6 @@ influence, all without being in the room.</p>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/talking.html">talking</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/team.html">team</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/teams.html">teams</a>

@@ -14,7 +14,7 @@
 <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        <title>s3bw - software</title>
+        <title>s3bw - Engineering</title>
         <link rel="icon" type="image/png" href="https://s3bw.github.io/writes/theme/images/favicon.png" />
         <meta property='og:title' content="s3bw"/>
                 <meta property='og:image' content='https://s3bw.github.io/writes/theme/images/sebastien-at-laptop.jpeg'/>
@@ -50,94 +50,6 @@
           <div id="content">
             <div id="blog">
 
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 04 August 2025</h2>
-            </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">How the Blog Works</font>
-                    </h3>
-                </div>
-
-
-                <div class="main">
-                    <p>There are a few parts that make up the blog, the static site
-generator, the API and the repo that hosts all the HTML.
-This article provides an overview of these pieces and how
-they're all brought together to create the website.</p>
-<h3>Framework</h3>
-<p>The framework is called <a href="https://getpelican.com/">Pelican</a> a
-python based static site generator. Each post is written in
-markdown which starts with meta tags such as <code>Title</code> and
-<code>Category</code>. Pelican then uses this and a custom theme
-template to create HTML. The theme uses jinja templating to
-construct template HTML pages.</p>
-<p>Pelican also provides a config file which I have used for
-feature flags and to enable extensions. The extensions I've enabled
-include footnotes and code-highlighting. Additionally
-Pelican hosts a local version of my blog which it recompiles
-whenever it detects a change to any of the files.</p>
-<p>In the config there's a list which contains all the links
-rendered in the sidebar. Extending or updating these links
-is only a matter of making changes to this list.</p>
-<p>There are two directories <code>inprogress/</code> and <code>content/</code>.
-<code>inprogress/</code> stores drafts that are half complete,
-completed or minor thoughts for potential blog posts. When
-these are ready to be published they are moved over to
-<code>content/</code> and when these are pushed to the repo, using a
-github action, pelican automatically renders the entire blog
-into HTML. The action then creates a commit for any changes
-and pushes the changes to a public repo.</p>
-<p>The public repo contains the entire rendering of the blog
-and theme. Relying on Github pages, this is then hosted.</p>
-<h3>The CV</h3>
-<p>Within the same repo as the drafts and published content
-there's a CV written in Latex. This latex file can be
-rendered to a PDF. I have a bash script which allows me to
-recompile this PDF whenever changes are made to the Latex
-script.</p>
-<h3>The API</h3>
-<p>There's an API that contains edge functions written in Go. These
-serve requests for the comment sections that sit below each blog post.
-There are three endpoints, one fetches the count of comments
-given a list of article URLs. This is used on index pages.</p>
-<p>There's an endpoint to fetch comments given an article URL
-and an endpoint to post a comment to an article URL.
-The repo containing these endpoints has an action which
-deploys updates on each new commit.</p>
-<p>Finally the API handles the mailing list. It handles
-registering new emails, verifying the email is valid and
-lastly triggers an edge function to look for new posts using
-the blog's RSS feed in order to send updates to recipients
-in the mailing list.</p>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:04 | </font>
-                    <a href="how-the-blog-works.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
 
 
         <div class="fullbody">
@@ -312,6 +224,310 @@ your software.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back
                 <div class="posted">
                     <font style="vertical-align: inherit;">S Williams-Wynn at 12:05 | </font>
                     <a href="software-is-planning.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
+                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
+                    <a href="#" class="subscribe-link show-subscribe-form">
+                        Subscribe
+                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
+                        </svg></font>
+                    </a>
+                    <div class="article-subscribe-form inline-subscribe-form">
+                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
+                            <input type="text" id="subscribeName" placeholder="Name" required>
+                            <input type="email" id="subscribeEmail" placeholder="Email" required>
+                            <button type="submit" class="mailinglist">
+                                submit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="fullbody">
+            <div class="datebody">
+                <h2 class="date">Mon 21 July 2025</h2>
+            </div>
+            <div class="blogbodytop"></div>
+            <div class="blogbody">
+                <div class="titlebody">
+                    <h3 class="title">
+                        <font style="vertical-align: inherit;">Strategic Testing</font>
+                    </h3>
+                </div>
+
+<div class="series-container">
+    <p class="series-title">The "Software Testing" series:</p>
+    <ol class="series-list">
+            <ol>
+                1: <a href="https://s3bw.github.io/writes/assert.html">Assert</a>
+            </ol>
+            <ol class="active">
+                2: (here) Strategic Testing
+            </ol>
+    </ol>
+</div>
+
+                <div class="main">
+                    <p>Are our tests good? Are they bad? Do we have enough tests?</p>
+<p>Beyond writing isolated and targeted unit tests, there are
+methods that ensure our tests are appropriate. This
+article covers some strategies that answer these questions.
+Namely; using test coverage metrics, include mutation testing,
+applying fuzzy tests and finally test fixtures.</p>
+<h3>Test Coverage</h3>
+<p>We can measure the number of lines executed when running our
+tests. For example the following code snippet doesn't
+include the fourth line <code>'return False'</code> in the test suite.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">is_odd</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_is_odd</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">is_odd</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Using the ratio of lines tested to lines not tested gives us
+the <em>test coverage</em> metric.</p>
+<p>Along with context of how important each line of our
+code is; test coverage is helpful, however as a performance
+metric or as a blind target it's quite useless.</p>
+<p>If
+you've got a 20% coverage and the code is critical to your
+business then getting that to 80% is crucial. Trying
+to eek out the extra 0.1% coverage when you're at 98% is
+fruitless, or having a goal to go from 98% -&gt; 99% is a poor
+man's KPI.</p>
+<p>Unless they're easy to add you'll be trying to make very
+minor coverage gains for edge-cases that might be rarely
+hit. At this point there is likely something more impactful
+to focus on.</p>
+<p>It might be an interesting exercise to
+understand if the code you're not covering is reachable
+during the programs lifetime. If not, the dead code should
+just be removed instead of tested.</p>
+<h3>Mutation Testing</h3>
+<p>We rely on tests to ensure our code is correct and works as
+expected but how do we ensure our tests are correct and they
+work as expected. What tests our tests? Mutation testing aims
+to fill this gap.</p>
+<p>How often have you written a passing test and you purposely
+make it fail just to ensure that the test is catching the
+case you are intending it to catch? This forms the basis of
+mutation testing.</p>
+<p>When applied, it goes through your test suite and makes
+subtle changes to your tests. If we use the <code>test_is_odd</code>
+method as an example, it might bump 7 to 8. Sometimes it
+might take a string and remove a character. It will also
+change operators in your test such as changing <code>&lt;=</code> to <code>&lt;</code>.
+The test will then run as normal but under the expectations
+that it should fail with the mutations. If our example still
+passes when we pass 8 instead of 7 then something is wrong,
+the test isn't working as expected which might indicate that
+we are mocking too many dependencies, we aren't being specific
+enough or nothing is really being tested.</p>
+<h3>Fuzzy Tests</h3>
+<p>Some software may receive user inputted or malformed data,
+in these cases you might not want the system to behave
+irregularly. A developer might not know of all the funky
+data that could be provided to the method upfront, in these cases
+they may rely on writing fuzzy tests.</p>
+<p>As an example, if we had a method that expects a user
+provided string, we can define a fuzzy test which
+enumerates a data bank of known edge-cases for strings such
+as providing an emoji, an empty string or a large string of
+zero width characters.</p>
+<h3>Test Fixtures</h3>
+<p>As the code base grows you might notice that we are writing
+repeated lines of code in order to setup a user object or
+prepare data before passing it to the method we are testing.</p>
+<p>Large projects get around this by defining test fixtures.
+These can be passed as parameters to our tests so
+that we know the setup the test requires before it runs.
+The benefit of keeping the fixture separate to the test is
+that it reducing the amount of code that is duplicated
+across tests and if the setup for the user changes
+then only the fixture should require changing.</p>
+<p>Tests should be focused on asserting one thing and fewer
+lines in the test makes it easier to see what's going wrong
+when something breaks.</p>
+<h3>Finally</h3>
+<p>If you're printing it, maybe you should assert it.</p>
+<h3>Further Reading</h3>
+<ul>
+<li><a href="https://coverage.readthedocs.io/en/7.9.2/">Test Coverage</a></li>
+<li><a href="https://kodare.net/2016/12/01/mutmut-a-python-mutation-testing-system.html">Mutation
+    Tests</a></li>
+<li><a href="https://hypothesis.readthedocs.io/en/latest/">Fuzzy Tests</a></li>
+</ul>
+                </div>
+                <div class="posted">
+                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:04 | </font>
+                    <a href="strategic-testing.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
+                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
+                    <a href="#" class="subscribe-link show-subscribe-form">
+                        Subscribe
+                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
+                        </svg></font>
+                    </a>
+                    <div class="article-subscribe-form inline-subscribe-form">
+                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
+                            <input type="text" id="subscribeName" placeholder="Name" required>
+                            <input type="email" id="subscribeEmail" placeholder="Email" required>
+                            <button type="submit" class="mailinglist">
+                                submit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="fullbody">
+            <div class="datebody">
+                <h2 class="date">Mon 14 July 2025</h2>
+            </div>
+            <div class="blogbodytop"></div>
+            <div class="blogbody">
+                <div class="titlebody">
+                    <h3 class="title">
+                        <font style="vertical-align: inherit;">Assert</font>
+                    </h3>
+                </div>
+
+<div class="series-container">
+    <p class="series-title">The "Software Testing" series:</p>
+    <ol class="series-list">
+            <ol class="active">
+                1: (here) Assert
+            </ol>
+            <ol>
+                2: <a href="https://s3bw.github.io/writes/strategic-testing.html">Strategic Testing</a>
+            </ol>
+    </ol>
+</div>
+
+                <div class="main">
+                    <p>Natural language is context dependant and ambiguous. Do you
+think you can one shot a solid business idea? It took twitch
+seven years to pivot into gaming. It
+wasn't seven years of accumulating stacks of code that
+helped them stick this landing.</p>
+<p>We are prompting a machine using an ambiguous and context
+dependent natural language to create precise and detailed
+machine instructions. It is no wonder we are finding
+those with experience with coding are at an
+advantage when it comes to commanding the machine. The vibe
+coder is overlooking the techniques and the vocabulary
+the profession has developed over several decades.</p>
+<p>We've learnt in order to generate the best response from an
+LLM we need more precision and less ambiguity from our
+prompts. If only we could develop a language that helps us
+achieve a precise way of creating machine instructions that
+eliminates ambiguity, perhaps we could call this a <em>programming
+language</em>?</p>
+<h3>Fingers crossed</h3>
+<blockquote>
+<p>Nothing is built on stone; all is built on sand, but we
+must build as if the sand were stone.</p>
+<p>Jorge Luis Borges (From "Software Engineering at
+Google")</p>
+</blockquote>
+<p>Most software is built on hope. I write a function that
+multiplies two integers together and hope that it works. We
+can also write a test to assert that these numbers will
+output the correct number, but are you going to write a test
+for every combination of all numbers?</p>
+<p>Once we put lines of code into production the function may
+or may not be run with the exact input that we expected when
+we wrote the code.</p>
+<p>We are required to create programs without knowledge of the
+concrete values that will be passed into it; to think of a
+result in terms of it's name.</p>
+<div class="highlight"><pre><span></span><code>double_n = add(n, n)
+</code></pre></div>
+
+<p>For every computation we rely on hope.</p>
+<blockquote>
+<p>Program testing can be used to show the presence of bugs,
+but never to show their absence!</p>
+<p>EWD-249 (1970)</p>
+</blockquote>
+<h3>Staying Organised</h3>
+<p>How we ensure our programs are correct also tends to relate
+to how we scale a project. We've recognised the limitations
+of a single mind to contain the details of an entire program</p>
+<p>It's the core responsibility of a software engineer to watch
+and manage this complexity.</p>
+<blockquote>
+<p>The art of programming is the art of organizing
+complexity, of mastering multitude and avoiding its bastard
+chaos as effectively as possible.</p>
+<p>EWD-249 (1970)</p>
+</blockquote>
+<p>Since then we've had multiple attempts at growing a project.
+There's a link between how we structure code and how we test
+it. Tests enables us to offload the checking of our
+functionality and well structured code tends to be easier to
+test.</p>
+<p>This line of thinking led to the practice of Test Driven
+Development (TDD) where it's thought that writing out the
+tests as a first step leads the programmer to write more
+cohesive and well structured code.</p>
+<h3>Describing Tests</h3>
+<p>If our tests are determining how we structure the code,
+what's determining how we structure the tests?</p>
+<p>First let's address one of the biggest issues in
+software engineering. The way we teach and introduce
+how-to-test is vague and ambiguous, using abstract
+examples of
+unrealistic classes and functions. The worse offending term
+being the "Unit Test" as the definitive boundary for
+a unit can always be argued.</p>
+<p>We have a better understanding of what is not a unit test,
+than what a unit test is.</p>
+<p>The second offender is the testing pyramid. Vehement
+advocates will disagree on the boundaries of each layer and
+these layers won't apply to all projects. Setting out to
+define these at the beginning of a project just waste our
+time. Often we can only determine where areas of a project
+will grow with hindsight and we are already building
+software on a foundation of hope so we should stick to just
+enough testing.</p>
+<p>We shouldn't let the question "Where should we test it"
+get in the way of testing it.</p>
+<h3>Managing Tests</h3>
+<p>We should start thinking more about how we manage tests.</p>
+<p>The first thing to address is test duplication. It is all
+too easy to see a test, make a copy and change it slightly.
+This can lead us to having the same thing tested across
+multiple tests. We can reduce the amount of code we are
+maintaining if we have tests that are targeted. If
+small changes lead to an unexpected amount of tests breaking
+we have too much assert duplication.</p>
+<p>I compare testing to a climber scaling a mountain with a
+limited number of pegs. If you are too cautious and nail a
+peg after every metre you'll find it tougher to make
+changes when you change direction as the climber's rope is
+limited by the distance between each peg. Each peg also
+requires removing when a direction needs to change larger
+than a metre. However if you nail a peg every 10 metres
+the climber is flexible to direction changes at the risk
+of taking a battering when they fall.</p>
+<p>Techniques that lead us to balance being defensive and
+flexible lead us to having a better test suite. Reducing
+test duplication is one example of this. If we are using 3
+pegs in the same location we aren't providing a greater
+level of safety and we risk requiring unnecessary changes
+in the future.</p>
+                </div>
+                <div class="posted">
+                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:07 | </font>
+                    <a href="assert.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
                         <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
                     <a href="#" class="subscribe-link show-subscribe-form">
                         Subscribe
@@ -530,159 +746,242 @@ rows between certain ranges.</p>
 
         <div class="fullbody">
             <div class="datebody">
-                <h2 class="date">Mon 30 June 2025</h2>
+                <h2 class="date">Mon 26 May 2025</h2>
             </div>
             <div class="blogbodytop"></div>
             <div class="blogbody">
                 <div class="titlebody">
                     <h3 class="title">
-                        <font style="vertical-align: inherit;">Low Latency Computation</font>
+                        <font style="vertical-align: inherit;">Conventional Wisdom</font>
                     </h3>
                 </div>
 
 
                 <div class="main">
-                    <p>Anything that loads faster than 200ms is instantaneous for
-humans, anything slower and we would perceive the delay.
-Some systems are built to respond quicker than this,
-business cost can be sensitive to latency and every ms can
-make a difference.</p>
-<p>How do we develop highly performant systems? I happened to
-share a train ride with Mark Shannon, who at the time was
-leading a team at Microsoft that had one goal: Make Python
-Fast.</p>
-<p>I asked him, how does one make code more performant? To
-which he responded.</p>
+                    <p>There are two things that are impressive when looking at a
+software project. 1. The simplicity and 2 the consistency.</p>
+<p>It can be overwhelming jumping into an organisation or project
+where the conventions are all over the place.
+Sometimes it's better if there's just one way to do things.</p>
+<p>You're going to be battling with product and business problems,
+on top of that you're now having to deal with a team
+expecting XML and another team expecting JSON.</p>
+<p>The more consistency and standardisation in a work place
+the easier it is to dive into a project and get familiar
+with the hard parts. Working across teams or on more than
+one code base can be a lot easier once the <em>ways of working</em>
+become familiar.</p>
+<p>We can compare this to picking up a new board game, there's
+an initial overhead of learning the instructions and how the
+game plays out. Moving to a new team should feel like you're
+changing the board but the rest plays out the same way. Going
+between teams shouldn't feel like jumping between Dune
+Imperium and Risk<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+<p>There are many decisions that need to be made in software
+and not having a generally agreed set of
+conventions adds more overhead to decisions. The downside is
+that there's a bit of a cold start issue as we get familiar
+to new guidelines<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>, but the payoff is worth it.</p>
 <blockquote>
-<p>Make it do less.</p>
+<p>Having code that is consistent across the codebase
+improves comprehension for all of engineering</p>
+<p>Software Engineering at Google (pg 173)</p>
 </blockquote>
-<p>Here's what doing less looks like:</p>
-<h3>Loop Invariant</h3>
-<p>A simple example of doing less in order to achieve better
-performance is with loop invariant conditions.</p>
-<p>We loop over arrays while we code and make calls to other
-functions while looping. During a refactor or while we move
-code around we might not realise that some of the variables
-we are computing are constant.</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">expensive</span><span class="p">(</span><span class="n">trades</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Trade</span><span class="p">],</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-    <span class="n">rolling_sum</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">trades</span><span class="p">:</span>
-        <span class="n">beta</span> <span class="o">=</span> <span class="n">compute_beta</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-        <span class="n">rolling_sum</span> <span class="o">+=</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">trade</span><span class="o">.</span><span class="n">risk</span>
-
-    <span class="k">return</span> <span class="n">rolling_sum</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">trades</span><span class="p">)</span>
+<p>Having guidelines and rules help us lift the standard of
+engineering within an organisation and speeds up decision
+making on minor things like naming if we have defined our
+expectations.</p>
+<h3>How Stripe Builds APIs</h3>
+<p>When building APIs, internally or externally there are a few
+things it would be good to agree on upfront.</p>
+<p>The Stripe API is generally considered to be good; after all,
+their API is their business. Many documentation tools even
+use "stripe-like" in their marketing. Stripe has rules and
+guidelines, which they follow when constructing APIs and
+they're usually backed up by solid reasoning.</p>
+<p>Here are a few of their suggestions:</p>
+<h4>Avoid Jargon</h4>
+<p>The example they give is using an industry specific term for
+an API property like <code>card.pan</code> instead of <code>card.number</code>.
+Most people are familiar with a card "number" there are
+fewer people familiar with a card "pan".</p>
+<p>Accessible vocabulary can allow you to reach more users, you
+shouldn't gate keep your product and fence off your services to
+people that have insider knowledge.</p>
+<p>Abbreviations are another
+example of this and should be called out e.g. GTM, you
+probably thought of Go To Market but I could have been
+talking about Google Tags Manager.</p>
+<p>Your engineers might not come from the same industry and
+should ideally have diverse backgrounds. This can be played
+as a strength; if you notice someone asking for clarity on a
+phrase or word, perhaps you can find phrasing in your
+answer that is a more suitable term for the API.</p>
+<h4>Nested Structure</h4>
+<p>There will always be surprises with any integration.
+I've witnessed a <code>200</code> status code returning
+the message <code>"Server Error"</code>.</p>
+<p>Having properties such as <code>account_number</code> and
+<code>account_created_at</code> is another one I've seen. Stripe avoids this
+by opting for nested
+structures, so in this case they would be returning:</p>
+<div class="highlight"><pre><span></span><code>account: {
+    created_at: &lt;timestamp&gt;,
+    number: 10
+}
 </code></pre></div>
 
-<p>You'll notice in the example that I am looping over the list
-<code>trades</code> and computing a <code>beta</code> value, but this <code>beta</code> value
-is computed with the integer <code>n</code> which is consistent within
-the scope of this function. If we move the computation of
-<code>beta</code> to a point before we've entered loop we avoid having
-to compute <code>beta</code> for each <code>trade</code> in <code>trades</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">expensive</span><span class="p">(</span><span class="n">trades</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Trade</span><span class="p">],</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-    <span class="n">rolling_sum</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="n">beta</span> <span class="o">=</span> <span class="n">compute_beta</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">trades</span><span class="p">:</span>
-        <span class="n">rolling_sum</span> <span class="o">+=</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">trade</span><span class="o">.</span><span class="n">risk</span>
-
-    <span class="k">return</span> <span class="n">rolling_sum</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">trades</span><span class="p">)</span>
-</code></pre></div>
-
-<p>Now <code>beta</code> is computed at most once within this method
-scope, we have essentially achieved doing less. If the
-<code>compute_beta</code> method incurs an expensive overhead and we
-are looking at a lengthy <code>trades</code> list this subtle oversight
-would have a significant impact on our latency.</p>
-<h3>Python</h3>
-<p>There are several layers of abstraction in Python and there
-are ways we can code that allow us to utilise computation in
-C more effectively. One such example of this: using list
-comprehension over a vanilla for-loop.</p>
-<p>If we wish to
-understand the number of steps the machine is doing
-for a method, Python allows us to disassemble bytecode using
-<code>import dis</code>. You might notice that there are additional
-<code>LOAD_ATTR</code> instructions in a vanilla for-loop so defaulting
-to a list comprehension avoids this overhead and allows us
-to do less.</p>
+<h4>Properties as Enums</h4>
+<p>This one prepares us for the future since having a
+property like <code>canceled</code> being either true or false can get
+in the way when you introduce more state. We can
+avoid filling up our objects with a myriad of redundant
+booleans by sticking to an enum from the beginning.</p>
+<h4>Express Changes with Verbs</h4>
+<p>Stripe also tends to use clear verbs if a state change will
+occur when you hit that endpoint for example:
+<code>/paymant/:id/capture</code>.</p>
+<h4>Timestamps</h4>
+<p>Having all properties that are related to timestamps
+suffixed with <code>*_at</code>. This allows you to distinguish the
+type, which is harder had you gone with "<code>created</code>" as
+this could be confused for a boolean.</p>
+<h4>Currencies</h4>
+<p>These should be represented in the lowest denomination, for
+example the pound is 100 pence, so we should be passing £10
+as the integer 1000. This also helps against pesky floating
+point arithmetic. When providing a monitary amount when
+should also provide an indication as to which currency it
+is. E.g. "GBP" or "USD".</p>
+<h3>Metrics</h3>
+<p>When you're only worried about a single service it seems like
+defining metric conventions is a wasted effort. Metrics are
+often an after thought and usually always end up in a mess.</p>
+<blockquote>
+<p>Defining a naming convention for your metrics, tags, and
+services is crucial to have a clean, readable, and
+maintainable telemetry data.</p>
+<p>DataDog</p>
+</blockquote>
+<p><a href="https://docs.datadoghq.com/developers/guide/what-best-practices-are-recommended-for-naming-metrics-and-tags/">DataDog</a>
+has some good insight into how to start providing guidelines
+for metric names.</p>
+<h4>Avoid abbreviations</h4>
+<p>For the same reason mentioned above, these might have multiple
+meanings and in the metric world you don't want to confuse
+things like Status Code and Service Charge.</p>
+<h4>Namespaces</h4>
+<blockquote>
+<p>Namespaces are one honking great idea -- let's do more of
+those!</p>
+<p><code>python -c 'import this'</code></p>
+</blockquote>
+<p>They recommend having the metrics prefixed with the service
+or application that's generating those metrics.</p>
+<h4>Unified Tagging</h4>
+<p>Using standard tags like <code>env</code>, <code>service</code> and <code>version</code> can
+help your new service get off the ground quicker with
+dashboards that are already written to aggregate your metrics
+around those tags.</p>
+<h4>Avoid Overly Specific Metrics</h4>
+<p>If you have a metric for the number of requests you can
+start tagging your metrics with "<code>method</code>" which can be either
+<code>POST</code>, <code>GET</code> et al. you shouldn't need to create a new metric
+called <code>post_requests</code> to specifically capture post
+requests.</p>
+<h4>Cardinality</h4>
+<p>The other thing to keep in mind when creating metrics, which
+is useful for a guideline doc, is reminding ourselves that
+each unique key-value pair represents a new time series,
+so we should ensure we don't have tags with high cardinality.
+Avoid using tags like <code>user_id</code> as you'll be storing
+<code>n</code> time series, having a bounded set is better; for example
+request methods have at most ~5 values.</p>
 <h3>Databases</h3>
-<p>Relying on external systems can be expensive, in some
-cases we might query the same system several times in
-order to complete an operation. If we have a distributed system
-or intend to scale our server horizontally we are increasing
-the number of things that open and close connections to the
-database. Each time we open/close a connection the CPU has
-to process these instructions, this overhead can be
-significant when we are working in low latency environments.
-To get around this we introduce a connection pool between
-the database and our server, the connection pool manages
-long lived connections on the database and frees up the
-database to focus on database things.</p>
-<p>A common anti-pattern involving a database is having your
-ORM make N+1 queries. For this to occur we have a 1-many
-entity relationship. If we ask the database to return a
-group of n countries and then for each country we ask for
-all cities in that country we are making <code>N</code> (number of
-countries in our initial query) <code>+ 1</code> (the initial query)
-total requests to the database. These can be tricky to spot
-since the individual query could be performant, but the
-accumulative overhead and latency of all these queries can
-cause problems.</p>
-<p>We get around this by either asking for all countries and
-then ask for all cities given a set of country ids and
-perform the mapping in memory on the server, or we can
-increase the complexity of the query using a JOIN and allow
-the database to make the mapping. Either way we avoid the
-back and forth overhead of making <code>N+1</code> queries, effectively
-doing less.</p>
-<h3>When we can't do less</h3>
-<p>Sometimes we can't do less, but we can decide when work is
-done. There are situations that allow us to pre compute
-results and provide performant computation at the cost of a
-slower start time.</p>
-<p>Chess programming is an area which relies on high
-performance, the quick our program the further into the
-future we can look on each move during the game. One way we
-speed up a chess engine is by precomputing the movesets for
-every piece on the board for every possible position they
-might be in before the game starts. This allows us to look
-up all possible board positions for a piece during the game
-instead of computing only when we need it.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<p>In <a href="https://github.com/woctezuma/3b1b-wordle-solver/blob/main/src/pattern.py#L28-L46">3b1b's wordle
-solver</a>
-he actually computes a pattern matrix for each word and
-saves it to a file in order to avoid having to incur the
-overhead on each execution of his wordle solver.</p>
-<h3>Constant Folding</h3>
-<p>Lastly there's an interesting optimisation that compilers
-make which is also utilised in python called <a href="https://cran.r-project.org/web/packages/rco/vignettes/opt-constant-folding.html#:~:text=Constant%20folding%20is%20an%20optimization,variables%20whose%20values%20are%20constant">Constant
-Folding.</a></p>
-<p>When python is interpreted it parses the AST before
-executing. During this AST construction it finds expressions
-who's outcome is constant and computes the constant at this
-point instead of computing the expression every time it is
-referenced. As an example the variable <code>x = 24
-* 60</code> will be converted to <code>1440</code> before compiling the
-bytecode instructs for the machine.</p>
-<p>So in all cases, if we want a computer to be highly
-performant we just have to make it do less.</p>
-<h3>Further Reading</h3>
-<ul>
-<li><a href="https://github.com/tonybaloney/perflint/blob/main/perflint/for_loop_checker.py#L127">perflint</a> try running this on your python codebase to check for performance optimisations.</li>
-</ul>
+<p>Software engineers are often required to give names to tables
+and columns in databases. You can generally take a look at
+the other tables and columns to get an idea for existing
+naming conventions but I'd lean more cautiously here as all
+you need is a single column out of line and the conventions
+go to shit.</p>
+<h4>Naming Tables</h4>
+<p>Should they be plural or singular? Well according to
+<a href="https://stackoverflow.com/questions/7662/database-table-and-column-naming-conventions">stack
+overflow</a>
+the second answer with 388 votes says "Plural table names"
+and the first answer with 388 votes says "Singular names for
+tables". So it beats me... Just pick one.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h4>Naming Columns</h4>
+<p>Some people want to have the table name in the primary key,
+like <code>user.user_id</code> these people shouldn't write software.
+Having all tables with the convention of <code>id</code> as the primary
+key for that table I find makes most sense, having this in
+common across all tables keeps things simple.</p>
+<h4>Timestamps</h4>
+<p>Like with an API the tables are also going to contain
+timestamps and having a mix of column conventions to
+identify these can be a pain. Typically I've gone with the
+suffix of <code>*_at</code>. E.g. <code>created_at</code>, <code>completed_at</code>. I've
+also seen <code>created_date</code> or <code>date_completed</code>. Similar with
+foreign keys these should all be <code>tablename_id</code> where
+<code>tablename</code> is the other table you're referencing.</p>
+<p>Another convention that's typically followed with databases
+is ensuring all tables have a <code>created_at</code> and <code>updated_at</code>
+column from the start. Some people even push to having
+<code>deleted_at</code> as one of those default columns.</p>
+<h4>Indexes</h4>
+<p>I've noticed an unspoken convention of naming indexes like
+so: <code>user_account_id_idx</code> which would be an index on the
+<code>account_id</code> column in the <code>user</code> table. You can also suffix
+it with the type of index; <code>_include</code>, <code>_gin</code>, <code>_brin</code>.</p>
+<h3>Guidelines</h3>
+<p>Some of these can seem pretty straight forward if you've been
+writing code for a while, but you have to remember that not
+everyone would be exposed to these rules. There also exist
+engineers who believe they're better than any convention or
+guideline.</p>
+<p>At the outset code reviews are the place to help form these
+conventions, they're certainly not for architectural design
+changes, the time for that has long past.</p>
+<p>Setting out some initial guidelines can help you scale and
+onboard. Having to select <code>request.statusCode</code> and
+<code>request.status_code</code> because you're naming things different
+across services will only get worse as the company gets
+older (it doesn't even need to scale, we're battling with
+time).</p>
+<p>Some of these guidelines might follow just simple stylistic
+reasoning, but some of them allow you to get dashboards
+with very little effort or they help you avoid potential
+hurdles as the project grows.</p>
+<p>Guidelines aren't here to hold developers back from self
+expression they're in place to help us work together and
+grow organisational learnings as well as provide a baseline
+for engineering standards.</p>
+<p>How do you ensure your organisation is learning if you're
+not adding or molding your guidelines, does every new
+project start from zero?</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p>More on this will be explained when I write my second
-  post on chess programming.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>The board game.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>With Dune: Imperium it took me around 2 or 3
+  playthroughs&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>I prefer singular since you're going to be writing
+  queries like <code>user.name</code> not <code>users.name</code> and what are you
+  going to do for <code>address</code>? <code>addresses</code> yuck!. How about
+  <code>person</code> and <code>people</code>, <code>people.name</code> lol.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
                 </div>
                 <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:05 | </font>
-                    <a href="low-latency-computation.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
+                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:08 | </font>
+                    <a href="conventional-wisdom.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
                         <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
                     <a href="#" class="subscribe-link show-subscribe-form">
                         Subscribe
@@ -704,7 +1003,8 @@ performant we just have to make it do less.</p>
         </div>
 
     <div class="pagination">
-            <a href="https://s3bw.github.io/writes/category/software2.html" class="previous-page">Newer ⮕</a>
+            <a href="https://s3bw.github.io/writes/category/engineering4.html" class="next-page">⬅ Older</a>
+            <a href="https://s3bw.github.io/writes/category/engineering2.html" class="previous-page">Newer ⮕</a>
     </div>
 
 <script>
@@ -1130,58 +1430,16 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/bookreview.html">bookreview</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/chess-software.html">chess, software</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/debugging.html">debugging</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/design.html">design</a>
+                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/fashion.html">fashion</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/interviews-python-tips.html">interviews, python, tips</a>
-                    </div>
-                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/leading.html">leading</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/miscellaneous.html">miscellaneous</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/organisation.html">organisation</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/practice.html">practice</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/puzzles.html">puzzles</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/software.html">software</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/talk.html">talk</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/teams.html">teams</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/testing.html">testing</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/trains.html">trains</a>
+                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
                     </div>
                 </div>
               </div>
@@ -1244,13 +1502,13 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="https://s3bw.github.io/writes/tag/data-structures.html">data-structures</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/datastructures.html">datastructures</a>
+                        <a href="https://s3bw.github.io/writes/tag/debugging.html">debugging</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/design.html">design</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/designpatterns.html">DesignPatterns</a>
+                        <a href="https://s3bw.github.io/writes/tag/design-patterns.html">design-patterns</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/development.html">development</a>
@@ -1268,6 +1526,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="https://s3bw.github.io/writes/tag/engineering.html">engineering</a>
                     </div>
                     <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/tag/fashion.html">fashion</a>
+                    </div>
+                    <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/game.html">game</a>
                     </div>
                     <div class="sidebody category-parent">
@@ -1283,10 +1544,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="https://s3bw.github.io/writes/tag/interface.html">interface</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/leadership.html">leadership</a>
+                        <a href="https://s3bw.github.io/writes/tag/interviews.html">interviews</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/leading.html">leading</a>
+                        <a href="https://s3bw.github.io/writes/tag/leadership.html">leadership</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/localisation.html">localisation</a>
@@ -1295,7 +1556,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="https://s3bw.github.io/writes/tag/logic.html">logic</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/modeling.html">modeling</a>
+                        <a href="https://s3bw.github.io/writes/tag/modelling.html">modelling</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/motivation.html">motivation</a>
@@ -1325,7 +1586,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="https://s3bw.github.io/writes/tag/practice.html">practice</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/problemsolving.html">problemsolving</a>
+                        <a href="https://s3bw.github.io/writes/tag/problem-solving.html">problem-solving</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/product.html">product</a>
@@ -1337,7 +1598,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="https://s3bw.github.io/writes/tag/projects.html">projects</a>
                     </div>
                     <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/publicspeaking.html">publicspeaking</a>
+                        <a href="https://s3bw.github.io/writes/tag/public-speaking.html">public-speaking</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/puzzles.html">puzzles</a>
@@ -1380,9 +1641,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/talking.html">talking</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/tag/team.html">team</a>
                     </div>
                     <div class="sidebody category-parent">
                         <a href="https://s3bw.github.io/writes/tag/teams.html">teams</a>
