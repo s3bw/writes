@@ -14,7 +14,7 @@
 <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        <title>s3bw</title>
+        <title>s3bw - #code</title>
         <link rel="icon" type="image/png" href="https://s3bw.github.io/writes/theme/images/favicon.png" />
         <meta property='og:title' content="s3bw"/>
                 <meta property='og:image' content='https://s3bw.github.io/writes/theme/images/sebastien-at-laptop.jpeg'/>
@@ -49,653 +49,62 @@
 
           <div id="content">
             <div id="blog">
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 30 June 2025</h2>
+<div class="fullbody">
+    <div class="datebody">
+        <h2 class="date">#code</h2>
+    </div>
+    <div class="blogbody">
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/low-latency-computation.html">Low Latency Computation</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Low Latency Computation</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>Anything that loads faster than 200ms is instantaneous for
+            <div class="summary-date">Mon 30 June 2025</div>
+            <div class="main"><p>Anything that loads faster than 200ms is instantaneous for
 humans, anything slower and we would perceive the delay.
 Some systems are built to respond quicker than this,
 business cost can be sensitive to latency and every ms can
-make a difference.</p>
-<p>How do we develop highly performant systems? I happened to
-share a train ride with Mark Shannon, who at the time was
-leading a team at Microsoft that had one goal: Make Python
-Fast.</p>
-<p>I asked him, how does one make code more performant? To
-which he responded.</p>
-<blockquote>
-<p>Make it do less.</p>
-</blockquote>
-<p>Here's what doing less looks like:</p>
-<h3>Loop Invariant</h3>
-<p>A simple example of doing less in order to achieve better
-performance is with loop invariant conditions.</p>
-<p>We loop over arrays while we code and make calls to other
-functions while looping. During a refactor or while we move
-code around we might not realise that some of the variables
-we are computing are constant.</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">expensive</span><span class="p">(</span><span class="n">trades</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Trade</span><span class="p">],</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-    <span class="n">rolling_sum</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">trades</span><span class="p">:</span>
-        <span class="n">beta</span> <span class="o">=</span> <span class="n">compute_beta</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-        <span class="n">rolling_sum</span> <span class="o">+=</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">trade</span><span class="o">.</span><span class="n">risk</span>
-
-    <span class="k">return</span> <span class="n">rolling_sum</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">trades</span><span class="p">)</span>
-</code></pre></div>
-
-<p>You'll notice in the example that I am looping over the list
-<code>trades</code> and computing a <code>beta</code> value, but this <code>beta</code> value
-is computed with the integer <code>n</code> which is consistent within
-the scope of this function. If we move the computation of
-<code>beta</code> to a point before we've entered loop we avoid having
-to compute <code>beta</code> for each <code>trade</code> in <code>trades</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">expensive</span><span class="p">(</span><span class="n">trades</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Trade</span><span class="p">],</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-    <span class="n">rolling_sum</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="n">beta</span> <span class="o">=</span> <span class="n">compute_beta</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">trade</span> <span class="ow">in</span> <span class="n">trades</span><span class="p">:</span>
-        <span class="n">rolling_sum</span> <span class="o">+=</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">trade</span><span class="o">.</span><span class="n">risk</span>
-
-    <span class="k">return</span> <span class="n">rolling_sum</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">trades</span><span class="p">)</span>
-</code></pre></div>
-
-<p>Now <code>beta</code> is computed at most once within this method
-scope, we have essentially achieved doing less. If the
-<code>compute_beta</code> method incurs an expensive overhead and we
-are looking at a lengthy <code>trades</code> list this subtle oversight
-would have a significant impact on our latency.</p>
-<h3>Python</h3>
-<p>There are several layers of abstraction in Python and there
-are ways we can code that allow us to utilise computation in
-C more effectively. One such example of this: using list
-comprehension over a vanilla for-loop.</p>
-<p>If we wish to
-understand the number of steps the machine is doing
-for a method, Python allows us to disassemble bytecode using
-<code>import dis</code>. You might notice that there are additional
-<code>LOAD_ATTR</code> instructions in a vanilla for-loop so defaulting
-to a list comprehension avoids this overhead and allows us
-to do less.</p>
-<h3>Databases</h3>
-<p>Relying on external systems can be expensive, in some
-cases we might query the same system several times in
-order to complete an operation. If we have a distributed system
-or intend to scale our server horizontally we are increasing
-the number of things that open and close connections to the
-database. Each time we open/close a connection the CPU has
-to process these instructions, this overhead can be
-significant when we are working in low latency environments.
-To get around this we introduce a connection pool between
-the database and our server, the connection pool manages
-long lived connections on the database and frees up the
-database to focus on database things.</p>
-<p>A common anti-pattern involving a database is having your
-ORM make N+1 queries. For this to occur we have a 1-many
-entity relationship. If we ask the database to return a
-group of n countries and then for each country we ask for
-all cities in that country we are making <code>N</code> (number of
-countries in our initial query) <code>+ 1</code> (the initial query)
-total requests to the database. These can be tricky to spot
-since the individual query could be performant, but the
-accumulative overhead and latency of all these queries can
-cause problems.</p>
-<p>We get around this by either asking for all countries and
-then ask for all cities given a set of country ids and
-perform the mapping in memory on the server, or we can
-increase the complexity of the query using a JOIN and allow
-the database to make the mapping. Either way we avoid the
-back and forth overhead of making <code>N+1</code> queries, effectively
-doing less.</p>
-<h3>When we can't do less</h3>
-<p>Sometimes we can't do less, but we can decide when work is
-done. There are situations that allow us to pre compute
-results and provide performant computation at the cost of a
-slower start time.</p>
-<p>Chess programming is an area which relies on high
-performance, the quick our program the further into the
-future we can look on each move during the game. One way we
-speed up a chess engine is by precomputing the movesets for
-every piece on the board for every possible position they
-might be in before the game starts. This allows us to look
-up all possible board positions for a piece during the game
-instead of computing only when we need it.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<p>In <a href="https://github.com/woctezuma/3b1b-wordle-solver/blob/main/src/pattern.py#L28-L46">3b1b's wordle
-solver</a>
-he actually computes a pattern matrix for each word and
-saves it to a file in order to avoid having to incur the
-overhead on each execution of his wordle solver.</p>
-<h3>Constant Folding</h3>
-<p>Lastly there's an interesting optimisation that compilers
-make which is also utilised in python called <a href="https://cran.r-project.org/web/packages/rco/vignettes/opt-constant-folding.html#:~:text=Constant%20folding%20is%20an%20optimization,variables%20whose%20values%20are%20constant">Constant
-Folding.</a></p>
-<p>When python is interpreted it parses the AST before
-executing. During this AST construction it finds expressions
-who's outcome is constant and computes the constant at this
-point instead of computing the expression every time it is
-referenced. As an example the variable <code>x = 24
-* 60</code> will be converted to <code>1440</code> before compiling the
-bytecode instructs for the machine.</p>
-<p>So in all cases, if we want a computer to be highly
-performant we just have to make it do less.</p>
-<h3>Further Reading</h3>
-<ul>
-<li><a href="https://github.com/tonybaloney/perflint/blob/main/perflint/for_loop_checker.py#L127">perflint</a> try running this on your python codebase to check for performance optimisations.</li>
-</ul>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p>More on this will be explained when I write my second
-  post on chess programming.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-            </div>
+make a difference.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/code.html">#code</a><a href="https://s3bw.github.io/writes/tag/efficiency.html">#efficiency</a><a href="https://s3bw.github.io/writes/tag/speed.html">#speed</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 31 August 2020</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/python-deque.html">Python Deque</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Python Deque</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>This is now my third article on lists. As someone that uses the
-built-in python list on a fairly regular basis, I might have
-built up a false sense of security. I'm pretty
-familiar with these listy-boys. However, recently I found out
-that I was not thinking about them correctly. Readers might smack
-themselves if they're familiar with data-structures but
-don't know how lists are implemented internally.
-The built-in lists are <em>dynamic arrays</em>.</p>
-<p>How else could they optimise a sweet <code>O(1)</code> lookup time
-on indexing: <code>mylist[4]</code>. Especially when analysts are
-trying to avoid the built-in iterator and cursing their code
-with: <code>for i in len(mylist): mylist[i]</code>.</p>
-<p>Another trait an established data-structurer
-with be familiar with when it comes to dynamic arrays
-is that the <code>append</code> and <code>pop</code> methods are an amortised
-<code>O(1)</code>. Amortised; because occasionally you have to suffer
-a cost of realloc(ating) memory across larger arrays.</p>
-<p>Where the list starts to suffer is from <code>pop</code>ing and
-<code>insert</code>ing at arbitrary positions.</p>
-<h3>Linked-List</h3>
-<p>The data-structurer will have had the linked-list
-slammed into their head often enough that it will
-pain them to hear about it again. So theory aside,
-I'll give you that sweet <code>O(1)</code> <code>append</code> and last item <code>pop</code>
-that you expect from a performant <code>Stack</code>.</p>
-<p>Python <code>deque</code> provides a comparatively larger
-performance hit on initialisation to <code>list</code> and
-has poor <code>O(n)</code> performance when you want any arbitrary
-item somewhere in the middle. It does, however, have
-<code>O(1)</code>; <code>popleft</code>, <code>pop</code>, <code>append</code> and <code>appendleft</code>. Due
-to being a doubly-linked list (or double-ended queue to
-get the abbreviation <code>deque</code>)</p>
-<h3>Deque in the wild</h3>
-<p>I saw a nice little quote from an enginneer on Quora:</p>
-<blockquote>
-<p>In 8 years of getting paid to write computer programs,
-this post is the only time I’ve typed ‘deque.’</p>
-</blockquote>
-<p>There are <em>many</em> places <code>deque</code> is used in the stdlib, most
-commonly whenever someone needs a <code>queue</code> or <code>stack</code> such as
-constructing a traceback, parsing python's sytax tree and
-keeping track of context scope.</p>
-<p>My little run-in with <code>deque</code> was using it instead of a
-recursive function to avoid python's</p>
-<div class="highlight"><pre><span></span><code>maximum<span class="w"> </span>recursion<span class="w"> </span>depth<span class="w"> </span>exceeded
-</code></pre></div>
-
-<p>This limit happens to be set to <code>10^4</code>. The solution was
-to add child nodes to a <code>deque</code> and when you were done with
-analysing the current node, <code>popleft</code> the next node.</p>
-<h3>Python Queue</h3>
-<p>You might be tempted to ask, well if <code>deque</code> is for queues.
-What on earth is <code>from queue import Queue</code>.</p>
-<p>These queues are different (although, still using <code>deque</code> under
-the hood). They are optimised for communication across threads,
-which need to involve locking mechanisms and support methods like
-<code>put_nowait()</code> and <code>join()</code>. These are not intended to be used
-as a collective data-structure, hence the lack of support for
-the <code>in</code> operator.</p>
-<h3>More information</h3>
-<p>There is some neat documentation in the cpython repo which
-contains more data-structures and other alternatives to
-the standard built-in <code>list</code>. <a href="https://github.com/python/cpython/blob/master/Doc/tutorial/stdlib2.rst#tools-for-working-with-lists">Tools for working with
-lists</a></p>
-<h3>References</h3>
-<ul>
-<li><a href="https://docs.python.org/3.8/faq/design.html#how-are-lists-implemented-in-cpython"><strong>How are lists implemented:</strong></a></li>
-<li>https://stackoverflow.com/a/15121933/3407256</li>
-<li>https://stackoverflow.com/a/23487658/3407256</li>
-</ul>
-                </div>
-            </div>
+            <div class="summary-date">Mon 31 August 2020</div>
+            <div class="main"><p>Exploring python deque and lists</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/code.html">#code</a><a href="https://s3bw.github.io/writes/tag/data-structures.html">#data-structures</a><a href="https://s3bw.github.io/writes/tag/programming.html">#programming</a><a href="https://s3bw.github.io/writes/tag/python.html">#python</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Thu 06 December 2018</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/chain-of-responsibility.html">Chain of Responsibility</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Chain of Responsibility</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>Easily one of my favourite patterns from the gang of four is the <em>chain of
-responsibility</em> pattern. It aims to avoid coupling the object that sends a
-request to the handlers of the request. This is especially useful if the
-structure to our handlers follows a sense of hierarchy.</p>
-<p>I've had very few opportunities to implement design patterns, but gaming
-has really helped me to envision a context where several designs can be
-applied as handy solutions to managing complexity.</p>
-<p>So we will apply the chain of responsibility to a situation where we have
-gathered four of the most powerful wizards in a room, each of whom will test
-their power by casting a spell.</p>
-<p>For this example we have our wizards as the objects which send requests.</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Wizard</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a wizard.&quot;&quot;&quot;</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">intelligence</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-        <span class="c1">#: Identify the wizard by name</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
-        <span class="c1">#: Intelligence as a proxy of a wizard&#39;s power.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">intelligence</span> <span class="o">=</span> <span class="n">intelligence</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">cast_spell</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spell</span><span class="p">:</span> <span class="n">Spell</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Have the wizard cast a spell.&quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> casts </span><span class="si">{</span><span class="n">spell</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> spell.&quot;</span><span class="p">)</span>
-        <span class="n">spell</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-</code></pre></div>
-
-<p>We will make each behaviour of the spell, which is determined by the power of
-the wizard casting it, as an object handling a request. If the wizard does not
-meet the handler's requirements it passes the request on, to it's successor.
-This is where we have applied a sense of hierarchy to the handler.</p>
-<p>To begin we have an Abstract Handler:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">AbstractHandler</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">successor</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_successor</span> <span class="o">=</span> <span class="n">successor</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
-        <span class="n">reaction</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">(</span><span class="n">creature</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">reaction</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_successor</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="n">create</span><span class="p">)</span>
-
-    <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spell</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;Must provide implementation in subclass.&quot;</span><span class="p">)</span>
-</code></pre></div>
-
-<p>Now we can define our handler hierarchy:</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">LowPowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">creature</span><span class="o">.</span><span class="n">intelligence</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spell backfires.&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="kc">True</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">MediumPowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">creature</span><span class="o">.</span><span class="n">intelligence</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Small fire ball is cast.&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="kc">True</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">HighPowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">creature</span><span class="o">.</span><span class="n">intelligence</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A fire ball blazes across the room&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="kc">True</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">GodlikePowerFireSpell</span><span class="p">(</span><span class="n">AbstractHandler</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A Massive column of fire burns through the room!&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="kc">True</span>
-</code></pre></div>
-
-<p>Finally a single object to identify the spell chain.</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Spell</span><span class="p">:</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="c1">#: Identifying the spell by a name</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
-        <span class="c1">#: How the spell behaves at differing levels of user&#39;s power</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">chain</span> <span class="o">=</span> <span class="n">LowPowerFireSpell</span><span class="p">(</span>
-            <span class="n">MediumPowerFireSpell</span><span class="p">(</span>
-                <span class="n">HighPowerFireSpell</span><span class="p">(</span>
-                    <span class="n">GodlikePowerFireSpell</span><span class="p">()</span>
-                <span class="p">)</span>
-            <span class="p">)</span>
-        <span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">cast</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">creature</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">chain</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="n">creature</span><span class="p">)</span>
-</code></pre></div>
-
-<p>To test their skill, we have a spell which casts a "Fire Ball".
-We have the following wizards present:</p>
-<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
-    <span class="n">fire_spell</span> <span class="o">=</span> <span class="n">Spell</span><span class="p">(</span><span class="s1">&#39;Fire Ball&#39;</span><span class="p">)</span>
-    <span class="n">merlin</span> <span class="o">=</span> <span class="n">Wizard</span><span class="p">(</span><span class="s2">&quot;Merlin&quot;</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
-    <span class="n">albus</span> <span class="o">=</span> <span class="n">Wizard</span><span class="p">(</span><span class="s2">&quot;Albus&quot;</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span>
-    <span class="n">howl</span> <span class="o">=</span> <span class="n">Wizard</span><span class="p">(</span><span class="s2">&quot;Howl&quot;</span><span class="p">,</span> <span class="mi">28</span><span class="p">)</span>
-    <span class="n">gandalf</span> <span class="o">=</span> <span class="n">Wizard</span><span class="p">(</span><span class="s2">&quot;Gandalf&quot;</span><span class="p">,</span> <span class="mi">38</span><span class="p">)</span>
-</code></pre></div>
-
-<p>They are all gathered in a room, and take turns casting the same spell.</p>
-<div class="highlight"><pre><span></span><code><span class="n">room</span> <span class="o">=</span> <span class="p">[</span><span class="n">merlin</span><span class="p">,</span> <span class="n">albus</span><span class="p">,</span> <span class="n">howl</span><span class="p">,</span> <span class="n">gandalf</span><span class="p">]</span>
-<span class="k">for</span> <span class="n">wizard</span> <span class="ow">in</span> <span class="n">room</span><span class="p">:</span>
-    <span class="n">wizard</span><span class="o">.</span><span class="n">cast_spell</span><span class="p">(</span><span class="n">fire_spell</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
-</code></pre></div>
-
-<p>To which we should see the spell behave according to their intelligence:</p>
-<div class="highlight"><pre><span></span><code><span class="o">(</span>myenv<span class="o">)</span><span class="w"> </span>pc-name<span class="w"> </span>~<span class="w"> </span>$<span class="w"> </span>python<span class="w"> </span>script.py
-Merlin<span class="w"> </span>casts<span class="w"> </span>Fire<span class="w"> </span>Ball<span class="w"> </span>spell.
-Spell<span class="w"> </span>backfires.
-
-Albus<span class="w"> </span>casts<span class="w"> </span>Fire<span class="w"> </span>Ball<span class="w"> </span>spell.
-Small<span class="w"> </span>fire<span class="w"> </span>ball<span class="w"> </span>is<span class="w"> </span>cast.
-
-Howl<span class="w"> </span>casts<span class="w"> </span>Fire<span class="w"> </span>Ball<span class="w"> </span>spell.
-A<span class="w"> </span>fire<span class="w"> </span>ball<span class="w"> </span>blazes<span class="w"> </span>across<span class="w"> </span>the<span class="w"> </span>room
-
-Gandalf<span class="w"> </span>casts<span class="w"> </span>Fire<span class="w"> </span>Ball<span class="w"> </span>spell.
-A<span class="w"> </span>Massive<span class="w"> </span>column<span class="w"> </span>of<span class="w"> </span>fire<span class="w"> </span>burns<span class="w"> </span>through<span class="w"> </span>the<span class="w"> </span>room!
-
-<span class="o">(</span>myenv<span class="o">)</span><span class="w"> </span>pc-name<span class="w"> </span>~<span class="w"> </span>$
-</code></pre></div>
-
-<p><a href="https://github.com/foxyblue/DesignPatterns/blob/master/design_patterns/behavioral/chain_of_responsibility.py">Implementation can be found here</a></p>
-                </div>
-            </div>
+            <div class="summary-date">Thu 06 December 2018</div>
+            <div class="main"><p>Implement a chain of responsibility design pattern.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/code.html">#code</a><a href="https://s3bw.github.io/writes/tag/design-patterns.html">#design-patterns</a><a href="https://s3bw.github.io/writes/tag/go4.html">#go4</a><a href="https://s3bw.github.io/writes/tag/wizard.html">#wizard</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Thu 11 October 2018</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/iterator-design-pattern.html">Iterator Design Pattern</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Iterator Design Pattern</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>Before I started reading <a href="https://en.wikipedia.org/wiki/Design_Patterns">the gang of
-4</a>
-["Go4"],
-I was convinced I would not need an
-<a href="https://en.wikipedia.org/wiki/Iterator_pattern">iterator</a>.
-After all, in python, they are already implemented:</p>
-<div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">]</span>
-
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">x</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-</code></pre></div>
-
-<p>In the frame of <em>python lists</em> as aggregate objects, the
-intent of an iterator is satisfied.</p>
-<blockquote>
-<p>Provide a way to access the elements of an
-aggregate object sequentially without exposing
-its underlying representations.</p>
-</blockquote>
-<h3>Displaying notes</h3>
-<p>Here I explain, how the iterator became my favourite design
-pattern.</p>
-<p>I have written about <a href="https://s3bw.github.io/writes/foolscap-list-ordering.html">representation
-of lists before</a>,
-and I don't think this will be my last time. When
-implementing the drop-downs in
-<a href="https://github.com/foxyblue/foolscap">foolscap</a>
-to allow a user to see sections contained in their note,
-I ran into an issue of complexity where I had blocks
-of conditionals dictating what should be displayed
-to a user. I wanted the user to have an indication
-that a note contains sections, and for them to be
-able to toggle a drop-down to see each section.
-Similar to:</p>
-<div class="highlight"><pre><span></span><code><span class="w"> </span><span class="o">(</span>+<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>circleci<span class="w">  </span><span class="p">|</span>
-<span class="w">     </span><span class="p">|</span><span class="w"> </span>docker<span class="w">    </span><span class="p">|</span>
-</code></pre></div>
-
-<p>Where my <code>"circleci"</code> note would contain sections
-and the <code>"docker"</code> note does not. Then expanding:</p>
-<div class="highlight"><pre><span></span><code><span class="w"> </span>&lt;-&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>circleci<span class="w">  </span><span class="p">|</span>
-<span class="w">  </span>└─<span class="w"> </span><span class="p">|</span><span class="w"> </span>-workflow<span class="w"> </span><span class="p">|</span>
-<span class="w">     </span><span class="p">|</span><span class="w"> </span>docker<span class="w">    </span><span class="p">|</span>
-</code></pre></div>
-
-<p>This is where I realised the abstraction power of an
-iterator, And I could hide the collapsed sections
-behind an <code>"if"</code> conditional in an iterator.</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Menu</span><span class="p">:</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">visible</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Yield the next appropriate item for display.&quot;&quot;&quot;</span>
-        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
-            <span class="k">yield</span> <span class="n">item</span><span class="o">.</span><span class="n">title</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s1">&#39;expand&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">item</span><span class="o">.</span><span class="n">expand</span><span class="p">:</span>
-                <span class="k">for</span> <span class="n">sub_item</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">sub_items</span><span class="p">:</span>
-                    <span class="k">yield</span> <span class="n">sub_item</span><span class="o">.</span><span class="n">title</span>
-</code></pre></div>
-
-<p>Supporting further traversal policies in my <code>Menu</code>
-class is straightforward, and
-drawing becomes absurdly simplified:</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="n">menu</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Draw all viewable menu items.&quot;&quot;&quot;</span>
-    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">menu</span><span class="o">.</span><span class="n">visible</span><span class="p">():</span>
-        <span class="n">draw_item</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-</code></pre></div>
-
-<p>After this I thought of a more complex <strong>aggregate</strong>
-structure that I could traverse, <a href="https://github.com/foxyblue/DesignPatterns/blob/master/design_patterns/behavioral/tree_iterator.py">like a tree depth
-first</a>.</p>
-<p>Realising the abstraction strength of the
-iterator, one finds its definition of intent far
-more compelling.</p>
-<blockquote>
-<p>Provide a way to access the elements of an
-aggregate object sequentially without exposing
-its underlying representations.</p>
-</blockquote>
-                </div>
-            </div>
+            <div class="summary-date">Thu 11 October 2018</div>
+            <div class="main"><p>Talk about my favourite design pattern</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/code.html">#code</a><a href="https://s3bw.github.io/writes/tag/design.html">#design</a><a href="https://s3bw.github.io/writes/tag/patterns.html">#patterns</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Tue 09 October 2018</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/procedural-villages.html">Procedural Villages</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Procedural Villages</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>My inspiration for any tool or project has always
-been the thought that it could be done better, either
-that or I'd feel like I would benefit a lot from a
-missing feature.</p>
-<p>In my first embarked I attempted to create a
-dungeon crawler, full of all the creatures
-and characters I thought were missing from
-traditional games.</p>
-<p>It was through brute-force of the <a href="http://www.roguebasin.com/index.php?title=Complete_Roguelike_Tutorial,_using_python%2Blibtcod">Roguebasin
-tutorial</a>
-where I learnt how to code.</p>
-<p>I must have created the same game 4 or 5 times
-before I decided to scrap the libtcod library and
-create a game without an interface.</p>
-<p>Armed with <code>stdout</code> and turn-based printing, I
-implemented feature after feature. One of the
-features I was quite proud of was the randomly
-generated villages I'd spawn my player into.</p>
-<h2>Objects</h2>
-<p>I was aiming for something simple, just populate
-the map with houses that the player can interact
-with, for this I deconstructed a <code>house</code> into a
-rectangle.</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Rect</span><span class="p">:</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">x1</span> <span class="o">=</span> <span class="n">x</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">y1</span> <span class="o">=</span> <span class="n">y</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">x2</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">h</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">y2</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">v</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">center</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">center_x</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">x2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
-        <span class="n">center_y</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">y2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">internal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        [ ][ ][ ][ ]</span>
-<span class="sd">        [ ][X][X][ ]</span>
-<span class="sd">        [ ][X][X][ ]</span>
-<span class="sd">        [ ][X][X][ ]</span>
-<span class="sd">        [ ][ ][ ][ ]</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="o">...</span>
-        <span class="k">return</span> <span class="nb">bool</span><span class="p">()</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">edges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        [X][X][X][X]</span>
-<span class="sd">        [X][ ][ ][X]</span>
-<span class="sd">        [X][ ][ ][X]</span>
-<span class="sd">        [X][ ][ ][X]</span>
-<span class="sd">        [X][X][X][X]</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="o">...</span>
-        <span class="k">return</span> <span class="nb">bool</span><span class="p">()</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">sides</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        [ ][X][X][ ]</span>
-<span class="sd">        [X][ ][ ][X]</span>
-<span class="sd">        [X][ ][ ][X]</span>
-<span class="sd">        [X][ ][ ][X]</span>
-<span class="sd">        [ ][X][X][ ]</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="o">...</span>
-        <span class="k">return</span> <span class="nb">bool</span><span class="p">()</span>
-</code></pre></div>
-
-<p>The poorly defined object above could now provide
-boolean confirmation to a co-ordinates existence
-in appropriate sections of a rectangle.</p>
-<p>From the above <code>Rect</code> class I can place a door on
-a <code>Rect.sides()</code> and I can fill the area
-defined by <code>Rect.internal()</code> with items.</p>
-<div class="highlight"><pre><span></span><code>Empty space: | . |
-Wall:        | # |
-Monster:     | m |
-Door:        | + |
-
-| . | . | . | . | . | . |
-| . | # | # | + | # | . |
-| . | # | m | . | # | . |
-| . | # | . | . | # | . |
-| . | # | . | . | # | . |
-| . | # | # | # | # | . |
-| . | . | . | . | . | . |
-</code></pre></div>
-
-<p>Throwing in some size variations and randomising
-the house position on the map, (making sure there
-are no houses intersecting each other). Allowed
-me to generate maps that looked like these:</p>
-<h3>Example 1</h3>
-<div class="highlight"><pre><span></span><code>| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | # | # | # | # | # | # | . | # | # | # | # | . | . | . |
-| . | # | u | . | . | @ | # | . | # | . | m | # | . | . | . |
-| . | + | . | . | . | . | # | . | # | . | . | + | . | . | . |
-| . | # | # | # | # | # | # | . | # | # | # | # | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | &gt; | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | # | # | + | # | # | # | . | . | . | . | . | . | . | . |
-| . | # | . | . | r | . | # | . | . | . | . | . | . | . | . |
-| . | # | . | . | . | . | # | . | . | . | . | . | . | . | . |
-| . | # | # | # | # | # | # | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-</code></pre></div>
-
-<h3>Example 2</h3>
-<div class="highlight"><pre><span></span><code>| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | # | # | + | # | . | . | . | . |
-| . | . | . | . | . | . | . | # | . | . | # | . | . | . | . |
-| . | . | . | . | . | . | . | # | . | . | # | . | . | . | . |
-| . | . | . | . | . | . | . | # | m | . | # | . | . | . | . |
-| . | . | . | . | . | . | . | # | # | # | # | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-| . | . | . | . | . | . | . | . | . | . | . | # | # | # | # |
-| . | # | # | # | # | # | # | # | . | . | . | # | . | . | # |
-| . | # | . | . | . | . | u | # | . | . | . | + | . | . | # |
-| . | + | . | . | . | . | . | # | . | . | . | # | &gt; | . | # |
-| . | # | X | . | . | . | . | # | . | . | . | # | . | r | # |
-| . | # | # | # | # | # | # | # | . | . | . | # | # | # | # |
-| . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
-</code></pre></div>
-
-<p>Unfortunately my code was not beautiful back then.
-I still think it was a <a href="https://github.com/foxyblue/Rogue_simple/blob/master/src/map_class.py">neat idea</a></p>
-                </div>
-            </div>
+            <div class="summary-date">Tue 09 October 2018</div>
+            <div class="main"><p>Show procedurally generated villages.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/code.html">#code</a><a href="https://s3bw.github.io/writes/tag/game.html">#game</a><a href="https://s3bw.github.io/writes/tag/roguelike.html">#roguelike</a>            </div>
         </div>
-
-
-            </div>
+    </div>
+</div>            </div>
           </div>
 
           <div id="left">
@@ -795,6 +204,45 @@ I still think it was a <a href="https://github.com/foxyblue/Rogue_simple/blob/ma
 
       <div id="right">
         <div id="rightbody">
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Archive</div>
+                </div>
+                <div class="side">
+                  <div class="sidebody category-parent">
+                    <a href="https://s3bw.github.io/writes/archives.html">
+                      <span>All posts (57)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Categories</div>
+                </div>
+                <div class="side">
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
+                    </div>
+                </div>
+              </div>
 
               <div class="sidewrapper">
                 <div class="sidetitlebody">
@@ -1089,31 +537,6 @@ I still think it was a <a href="https://github.com/foxyblue/Rogue_simple/blob/ma
                 </div>
               </div>
 
-              <div class="sidewrapper">
-                <div class="sidetitlebody">
-                  <div class="sidetitle">Categories</div>
-                </div>
-                <div class="side">
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
-                    </div>
-                </div>
-              </div>
 
             <!--
               <div class="sidewrapper">

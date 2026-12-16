@@ -266,6 +266,8 @@ a{
     text-decoration: none;
 }
 button{color:#000;}
+/* Links within prose sit flush with the surrounding words */
+.main a,.main a:hover{padding:0;border-radius:0;}
 a:link{}
 a:visited{}
 a:active{}
@@ -375,6 +377,25 @@ a:hover {
     padding-bottom:1px;
 }
 .dateend{margin-bottom:15px;}
+.summary{margin-bottom:20px;}
+/* Links get side padding site-wide; drop it so titles line up like on the posts page */
+.summary .title a,.summary .title a:hover{color:inherit;text-decoration:none;padding:0;}
+.summary .title a:hover{text-decoration:underline;}
+.summary-date{
+    font-size:10px;
+    color:#9a9a9a;
+    margin-bottom:5px;
+}
+.summary-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:2px 10px;
+    font-size:10px;
+    margin-top:4px;
+}
+.summary-tags a,.summary-tags a:hover{padding:0;border-radius:0;}
+.summary-tags a{color:#9a9a9a;}
+.summary-tags a:hover{color:#000;}
 .fullbody{}
 .blogbodytop{}
 .blogbody{
@@ -705,6 +726,13 @@ input.sf{
 .subscribe-link {
     color: #9a9a9a;
     padding: 1px 2px;
+}
+
+/* Keep a:hover's wider padding from shifting the line, and darken the
+   grey text so it reads on the pastel hover background */
+.subscribe-link:hover {
+    padding: 1px 2px;
+    color: #000;
 }
 
 .subscribe-link svg {

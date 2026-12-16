@@ -200,7 +200,7 @@ tr:nth-child(even), tr:hover, pre {
 }
 
 [data-theme="dark"] .posted a:hover {
-    color: var(--dark-text);
+    color: var(--dark-hover-bg);
 }
 
 [data-theme="dark"] table {
@@ -328,3 +328,12 @@ tr:nth-child(even), tr:hover, pre {
     color: white;
 }
 /*------------------------------*/
+
+/* Hovered links animate through light pastel backgrounds (colorChange in
+   main.css), so their text must stay dark. These selectors set a light
+   colour elsewhere and would otherwise win over the a:hover rule. */
+[data-theme="dark"] .blogtitle a:hover,
+[data-theme="dark"] .summary .title a:hover,
+[data-theme="dark"] .summary-tags a:hover {
+    color: var(--dark-hover-bg);
+}

@@ -14,7 +14,7 @@
 <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        <title>s3bw</title>
+        <title>s3bw - #python</title>
         <link rel="icon" type="image/png" href="https://s3bw.github.io/writes/theme/images/favicon.png" />
         <meta property='og:title' content="s3bw"/>
                 <meta property='og:image' content='https://s3bw.github.io/writes/theme/images/sebastien-at-laptop.jpeg'/>
@@ -49,655 +49,55 @@
 
           <div id="content">
             <div id="blog">
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 24 August 2026</h2>
+<div class="fullbody">
+    <div class="datebody">
+        <h2 class="date">#python</h2>
+    </div>
+    <div class="blogbody">
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/python-under-pressure.html">Python Under Pressure</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Python Under Pressure</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>The first software book I bought was <em>Effective Python</em> by
-Brett Slatkin. The book distills tips and tricks learnt
-by Brett over the course of his career. It was in this book
-I first encountered how to use the <code>enumerate</code> keyword. Over
-the course of my career a new hint like this one has sparked
-joy and I've experienced first hand how pulling one of these
-out of the back pocket during a live interview can intrigue
-an interviewer.</p>
-<p>One can speak a language their whole life and every so often
-come across a new word that you've not encountered before
-but it does a very good job of describing the current
-situation. The same happen in software.</p>
-<p>Python is a language with a large standard library that
-offers many tools, so much so that you can even <code>import antigravity</code>.
-Here's a shortlist of some of the tricks you can do when you
-have to write <em>python under pressure.</em></p>
-<h2>Modular Operator</h2>
-<p>Running into a situation where you need to cycle through
-indexes in an array the modular operator <code>%</code> is the tool of
-choice.</p>
-<p>Using it we can have x cycle from 0 -&gt; 5 and back to 0. It's
-application extends to explaining how hash look ups work in
-a key value store and providing an answer to a simple
-question like how much remains after dividing 5 by 3.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># x cycles from 0 -&gt; 5 and back to 0.</span>
-<span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">6</span>
-</code></pre></div>
-
-<div class="highlight"><pre><span></span><code><span class="c1"># How much remains after dividing 5 by 3</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="mi">5</span> <span class="o">%</span> <span class="mi">3</span>
-<span class="mi">2</span>
-</code></pre></div>
-
-<h2>Floor division</h2>
-<p>When we don't care about the remainder we can use a floor
-division to provide a nice round int. This answers the
-simple question, how many times can 4 fit into 11:</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="mi">11</span> <span class="o">//</span> <span class="mi">4</span>
-<span class="mi">2</span>
-</code></pre></div>
-
-<h2>Divmod</h2>
-<p>When we can't remember if we should be using <code>%</code> or <code>//</code> in
-the middle of a live interview then we can use the builtin
-keyword <code>divmod</code> to give us both answers.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="nb">divmod</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-<span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-</code></pre></div>
-
-<h2>dict.setdefault</h2>
-<p>There are some tricky problems that want you to set a key if
-it doesn't exist in a map but if it already exists then
-avoid updating the map but ensure the value being set is the
-same as the value that has already been set. Obviously you
-can do this without <code>setdefault</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;foo&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
-
-<span class="n">new_value</span> <span class="o">=</span> <span class="mi">10</span>
-
-<span class="n">old_value</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;foo&quot;</span><span class="p">)</span>
-<span class="k">if</span> <span class="ow">not</span> <span class="n">old_value</span><span class="p">:</span>
-    <span class="n">x</span><span class="p">[</span><span class="s2">&quot;foo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_value</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">old_value</span> <span class="o">==</span> <span class="n">new_value</span><span class="p">:</span>
-        <span class="k">raise</span>
-</code></pre></div>
-
-<p>Here's how you can do it with <code>setdefault</code>.</p>
-<div class="highlight"><pre><span></span><code>x = {&quot;foo&quot;: 4}
-
-new_value = 10
-
-old_value = x.setdefault(&quot;foo&quot;, new_value)
-if old_value == new_value:
-    raise
-</code></pre></div>
-
-<p>Setdefault will insert the key with the new value if the key
-isn't already in the dictionary. When it is already in the
-dictionary it returns that value otherwise it sets the
-provided value and also returns that value.</p>
-<h2>Greatest common denominator</h2>
-<p>If you need to perfectly tile a 21x35 rectangle with squares, what
-is the size of largest square that will cover the area of this
-rectangle?</p>
-<p>The answer is the largest number that the two numbers, 21
-and 35,  can be divided by.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
-<span class="mi">7</span>
-</code></pre></div>
-
-<p>Thus the largest size square is 7x7.</p>
-<h2>Prefix sum</h2>
-<p>Prefix sums is a common technique used to solve coding
-problems such as <a href="https://leetcode.com/problems/subarray-sum-equals-k/description/">"Subarray Sum Equals
-k"</a>.
-A prefix sum at index i represents the sum of all items from
-0 to i. We can create a prefix sum in python using
-itertools.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">accumulate</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
-<span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">]</span>
-</code></pre></div>
-
-<h2>Defaultdict</h2>
-<p>Defaultdict is a classic tool which allows you to specify
-the default instantiation for a key. If you need to track a
-list of elements for specific keys you can instantiate the
-default <code>dict</code> with <code>list</code>. To avoid checking if a key
-already exists and creating a new list if not.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span>
-<span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">]}</span>
-</code></pre></div>
-
-<p>It also plays nicely with counting.</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="n">tracking</span>
-<span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
-</code></pre></div>
-
-<h2>Heaps</h2>
-<p>Tracking key usage or needing a priority ordered queue will
-require using a min/max heap. Fortunately python offers
-methods that transforms lists into these heaps.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">heapq</span><span class="w"> </span><span class="kn">import</span> <span class="n">heapify</span>
-
-<span class="n">queue</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
-<span class="n">heapify</span><span class="p">(</span><span class="n">queue</span><span class="p">)</span>
-</code></pre></div>
-
-<p>Relying on <code>heappush</code> and <code>heappop</code> allow us to dequeue or
-enqueue items to our heap while maintaining priority order.</p>
-<h2>deque vs list</h2>
-<p>I've covered <a href="./python-deque.html">deque before</a>
-in essence we can't always rely on the builtin list as they
-are dynamic arrays, we need to remove from the front and pop
-from the back in constant time. The deque is a builtin
-solution for linked lists.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">queue</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
-
-<span class="n">q</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
-<span class="n">q</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">q</span><span class="o">.</span><span class="n">appendleft</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">q</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-<span class="mi">1</span>
-</code></pre></div>
-
-<h2>Bisect</h2>
-<p>Another one <a href="./reframe-binary-search.html">already covered</a>.
-This is Python's own implementation of binary search. If we
-are given a sorted array and wish to insert a new item while
-maintaining order we can use <code>bisect_left</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">bisect</span><span class="w"> </span><span class="kn">import</span> <span class="n">bisect_left</span>
-
-<span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
-<span class="n">bisect_left</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
-<span class="mi">3</span>
-</code></pre></div>
-                </div>
-            </div>
+            <div class="summary-date">Mon 24 August 2026</div>
+            <div class="main"><p>A few tricks for the python toolbox.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/interviews.html">#interviews</a><a href="https://s3bw.github.io/writes/tag/python.html">#python</a><a href="https://s3bw.github.io/writes/tag/software.html">#software</a><a href="https://s3bw.github.io/writes/tag/tips.html">#tips</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 12 May 2025</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/software-localisation.html">Software Localisation</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Software Localisation</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>American websites format the date as <code>MM/DD/YYYY</code> and this
-can be confusing for Europeans. If I see the date <code>05/03/2025</code>,
-I can't be sure if we're dealing with March or May.</p>
-<p>Localisation extends further than just the format of dates. There
-are many things that <a href="https://www.mediawiki.org/wiki/Manual:Language#What_can_be_localised">require
-localisation</a>
-the most obvious is language. If your site does not support the
-dominant language within a geography you're creating a language
-barrier between you and your customers. In
-<a href="https://help.typeform.com/hc/en-us/articles/23541138531732-Create-multi-language-forms">Typeform's</a>
-case, their customer's customer.</p>
-<p>Translating and localising your software opens your business
+            <div class="summary-date">Mon 12 May 2025</div>
+            <div class="main"><p>Translating and localising your software opens your business
 to new markets where relying on English won't cut it.
 Providing your system in a locale that's familiar to the user
 allows your system to feel natural and trustworthy.
 Luckily for us the internet has been around for more than 40 years
 and this, is sort of an old problem. There's been a good effort
-put towards enabling multilingual support.</p>
-<h3>ID or string?</h3>
-<p>When translating software, the first thing you'll need to
-determine is how to identify text that requires translation.</p>
-<p>There's two ways you can do this:</p>
-<ol>
-<li>
-<p>Mapping a key to the text. This key will be used to
-   lookup the correct message given the user's preferred
-   language. Something like this:</p>
-<p>message_key: "MISSING_NAME_TEXT"</p>
-</li>
-<li>
-<p>Alternatively; provide the text as is and using that as the
-   message key:</p>
-<p>message: "You're missing your first name"</p>
-</li>
-</ol>
-<p>Systems have been written using both styles so there's no
-consensus on which one you should pick (I wish you luck in
-driving consensus in your own place of work). Here are some
-things to consider.</p>
-<p>Subtle punctuation can change the whole meaning of
-a sentence. This is why systems tend to
-favour the entire sentence as the key for translation.
-Updating the sentence, even if you're just adding
-punctuation, should invalidate the translation or at least
-flag the translation so that it can be double checked.</p>
-<p>It's also useful keeping the full text within the context
-of where it's being used. This way the developer or engineer
-can determine themselves if it makes sense. It is harder to
-determine if you're using the correct message if you're
-relying on message keys like: "missing.name_text" and
-"missing.text_name", the full text provides a clearer
-indication of the output.</p>
-<p>Scaling the message keys can also be tricky as you'll need to
-avoid name clashes. The best thing to do is use them with
-some sort of namespacing e.g. <code>"signup.error.missing_name"</code>
-and redefine the key for every use-case, even if the full
-text ends up being the same, this allows you to change each
-text independently.</p>
-<h3>Localisation built in</h3>
-<p>For those of us gifted enough to using a Unix based system
-you might have access to <code>gettext</code> and <code>xgettext</code> in the
-command line. These are tools used to translate
-"natural language messages into the user's language, by
-looking up the translation in a message catalog".<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<p>Python has some built-in libraries which allow you to manage
-internationalisation and localisation. Unless you've dealt
-with localisation, I think very few people are aware of the
-existence of <code>gettext</code>.</p>
-<h3>Localization for Python Applications</h3>
-<p>The python <code>gettext</code> library provides an interface which
-allows you to define your program in a core language and
-uses a separate message catalog to look up message
-translation. As an example we can define a message that
-requires localisation like so:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">gettext</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext</span> <span class="k">as</span> <span class="n">_</span>
-
-<span class="n">_</span><span class="p">(</span><span class="s2">&quot;Welcome!&quot;</span><span class="p">)</span>
-</code></pre></div>
-
-<p>Using <code>xgettext</code> we can construct a <code>.pot</code> file. Which
-will be used as a template for our language catalogues.</p>
-<div class="highlight"><pre><span></span><code>xgettext<span class="w"> </span>-o<span class="w"> </span>messages.pot<span class="w"> </span>--language<span class="o">=</span>Python<span class="w"> </span>src/*.py
-</code></pre></div>
-
-<p>The pot file should look like this after running
-<code>xgettext</code>.</p>
-<div class="highlight"><pre><span></span><code>#: main.py:3
-msgid &quot;Welcome!&quot;
-msgstr &quot;&quot;
-</code></pre></div>
-
-<p>It's pretty neat that it has provided us the file name and
-the line number for the text, although more useful in larger
-codebases, we can use this to track redundant translation
-strings. You'll also notice that it's using the full string
-as the <code>msgid</code> instead of assigning it to a code or number.</p>
-<p>From this we create <code>.po</code> files (unrelated to the
-teletubby)<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>
-, these are the concrete
-versions of the <code>.pot</code> file which contain the translations,
-if we were to make a <code>.po</code> file for Norwegian this would look
-like:</p>
-<div class="highlight"><pre><span></span><code>#: main.py:4
-msgid &quot;Welcome!&quot;
-msgstr &quot;Velkomst&quot;
-</code></pre></div>
-
-<p>Now that we have a localised form of our language catalogue
-we can use <code>msgfmt</code> to compile a binary version of our <code>.po</code>
-file, like so:</p>
-<div class="highlight"><pre><span></span><code>msgfmt -o messages.mo no_NO/messages.po
-</code></pre></div>
-
-<p>This command takes our <code>no_NO</code> (Norwegian) messages and
-compiles a precomputed hash table of the msgid -&gt; msgstr and
-outputs it to the <code>.mo</code> file. These files are stored in
-binaries so they're not human readable, but are efficient to
-load into the application at start up.</p>
-<p>When you start accumulating a lot of these catalogues they
-might require their own system to manage. These systems
-are also useful interfaces for the person providing the
-translation. As an example you can see
-<a href="https://poeditor.com/">PoEditor</a> or
-<a href="https://lokalise.com/">Lokalise</a></p>
-<p>People that work in localisation and translation will be
-familiar with <code>.po</code> files since they're often the file
-format used with translation software.</p>
-<h3>Translation within context</h3>
-<p>If our app supports more than one localisation we have to
-indicate which localisation should be returned to a user.
-For an API we can set the user's locale within the context
-of a request.</p>
-<p>Flask offers a library called <a href="https://python-babel.github.io/flask-babel/">Flask-Babel</a>
-which allows you to set this locale.
-So if a Norwegian was to hit our API we'd have the client set
-a header on the request: <code>Content-Language: no_NO</code><sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>, on
-returning the response all the strings instantiated
-with <code>gettext</code> will be translated into Norwegian.</p>
-<p>There are some cases where you'll need to switch the locale
-context mid request or mid process, for example; a Norwegian
-user triggers an alert to an English user. We can
-instantiate a context manager with flask-babel, which will
-translate the strings to a specified locale:</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">handler</span><span class="p">():</span>
-    <span class="c1"># &lt;norwegian scope&gt;</span>
-    <span class="k">with</span> <span class="n">force_locale</span><span class="p">(</span><span class="n">to_user</span><span class="o">.</span><span class="n">locale</span><span class="p">):</span>
-        <span class="c1"># &lt;english scope&gt;</span>
-        <span class="n">send_email</span><span class="p">(</span><span class="n">to_user</span><span class="p">)</span>
-    <span class="c1"># &lt;norwegian scope&gt;</span>
-</code></pre></div>
-
-<h3>Plural Forms</h3>
-<p>Language is weird and there's nearly an edge-case for
-everything. One of these cases that <code>gettext</code> supports is
-defining rules for plural forms. For example in English we
-might say <em>"one apple"</em> and <em>"two apples"</em>. However in a
-language like Hebrew the plural form for two apples can't be
-used for three apples, so to account for this <code>gettext</code>
-provides <code>ngettext</code>. Which is used like so:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">gettext</span><span class="w"> </span><span class="kn">import</span> <span class="n">ngettext</span> <span class="k">as</span> <span class="n">n_</span>
-
-<span class="n">n_</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%(num)d</span><span class="s2"> apple&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="si">%(num)d</span><span class="s2"> apples&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">%</span> <span class="p">{</span><span class="s2">&quot;num&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
-</code></pre></div>
-
-<p>This allows <code>gettext</code> to pull the correct plural form given
-the int <code>3</code> and then formats the returning string,
-replacing <code>%(num)d</code> with <code>3</code>.</p>
-<h3>Lazy strings</h3>
-<p>If you're reusing the same string across your application
-and defining it at module level this string will be translated
-as soon as the module is instantiated. The module will
-always fallback to your app's default locale and your
-strings will not be translated. To get around this we use
-something called <code>lazy_gettext</code>. This allows us to define
-the string and reuse it across the application as
-<code>lazy_gettext</code> will keep a reference to the <code>msgid</code> and
-defer translation until the text is needed.</p>
-<p>You can see support for lazy_gettext in the <a href="https://docs.djangoproject.com/en/5.2/topics/i18n/translation/">django
-documentation</a></p>
-<h3>Wikipedia</h3>
-<p>Wikipedia manages content in over 300 languages. There are
-numerous volunteers which help to translate wiki into other
-languages and they do this through an interface called
-<a href="https://translatewiki.net/">translatewiki.net</a>. There's
-an entire
-<a href="https://www.mediawiki.org/wiki/Wikimedia_Language_and_Product_Localization">team</a>
-managing the infra and tools used in localisation.</p>
-<p>Similar to Wikipedia, I've seen interfaces used to
-manage and update translation files as well as a process
-that can be triggered automatically or on a schedule to
-update the <code>.mo</code> files that a service references. After
-updating the <code>.mo</code> file you can automatically roll out a
-deployment. The new deployment should then load the new
-<code>.mo</code> files into memory when the service is instantiated.</p>
-<p>You don't need to be working on a system the scale of
-Wikipedia to include translations. You can rely on
-a user's system locale to translate CLI tools. My Fiancee's
-system is set to Norwegian, if I ever write a CLI for her I
-think it would be fun to provide a Norwegian interface.</p>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p><code>$ man gettext</code>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-<li id="fn:2">
-<p>I'd like to draw attention that I stole this joke from
-  myself. I don't want to draw attention to the poorly
-  performed lightening talk I did. It was my first time and
-  I tried to fit this entire post into 5 minutes. <a href="https://youtu.be/chxsC2WYNTE?si=PI1u8Ei-o41RSZGS&amp;t=1357">Link
-  for
-  posterity</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
-</li>
-<li id="fn:3">
-<p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Language">Mozilla:
-  Content-Language</a>&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-            </div>
+put towards enabling multilingual support.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/localisation.html">#localisation</a><a href="https://s3bw.github.io/writes/tag/python.html">#python</a><a href="https://s3bw.github.io/writes/tag/software.html">#software</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 31 August 2020</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/python-deque.html">Python Deque</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Python Deque</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>This is now my third article on lists. As someone that uses the
-built-in python list on a fairly regular basis, I might have
-built up a false sense of security. I'm pretty
-familiar with these listy-boys. However, recently I found out
-that I was not thinking about them correctly. Readers might smack
-themselves if they're familiar with data-structures but
-don't know how lists are implemented internally.
-The built-in lists are <em>dynamic arrays</em>.</p>
-<p>How else could they optimise a sweet <code>O(1)</code> lookup time
-on indexing: <code>mylist[4]</code>. Especially when analysts are
-trying to avoid the built-in iterator and cursing their code
-with: <code>for i in len(mylist): mylist[i]</code>.</p>
-<p>Another trait an established data-structurer
-with be familiar with when it comes to dynamic arrays
-is that the <code>append</code> and <code>pop</code> methods are an amortised
-<code>O(1)</code>. Amortised; because occasionally you have to suffer
-a cost of realloc(ating) memory across larger arrays.</p>
-<p>Where the list starts to suffer is from <code>pop</code>ing and
-<code>insert</code>ing at arbitrary positions.</p>
-<h3>Linked-List</h3>
-<p>The data-structurer will have had the linked-list
-slammed into their head often enough that it will
-pain them to hear about it again. So theory aside,
-I'll give you that sweet <code>O(1)</code> <code>append</code> and last item <code>pop</code>
-that you expect from a performant <code>Stack</code>.</p>
-<p>Python <code>deque</code> provides a comparatively larger
-performance hit on initialisation to <code>list</code> and
-has poor <code>O(n)</code> performance when you want any arbitrary
-item somewhere in the middle. It does, however, have
-<code>O(1)</code>; <code>popleft</code>, <code>pop</code>, <code>append</code> and <code>appendleft</code>. Due
-to being a doubly-linked list (or double-ended queue to
-get the abbreviation <code>deque</code>)</p>
-<h3>Deque in the wild</h3>
-<p>I saw a nice little quote from an enginneer on Quora:</p>
-<blockquote>
-<p>In 8 years of getting paid to write computer programs,
-this post is the only time I’ve typed ‘deque.’</p>
-</blockquote>
-<p>There are <em>many</em> places <code>deque</code> is used in the stdlib, most
-commonly whenever someone needs a <code>queue</code> or <code>stack</code> such as
-constructing a traceback, parsing python's sytax tree and
-keeping track of context scope.</p>
-<p>My little run-in with <code>deque</code> was using it instead of a
-recursive function to avoid python's</p>
-<div class="highlight"><pre><span></span><code>maximum<span class="w"> </span>recursion<span class="w"> </span>depth<span class="w"> </span>exceeded
-</code></pre></div>
-
-<p>This limit happens to be set to <code>10^4</code>. The solution was
-to add child nodes to a <code>deque</code> and when you were done with
-analysing the current node, <code>popleft</code> the next node.</p>
-<h3>Python Queue</h3>
-<p>You might be tempted to ask, well if <code>deque</code> is for queues.
-What on earth is <code>from queue import Queue</code>.</p>
-<p>These queues are different (although, still using <code>deque</code> under
-the hood). They are optimised for communication across threads,
-which need to involve locking mechanisms and support methods like
-<code>put_nowait()</code> and <code>join()</code>. These are not intended to be used
-as a collective data-structure, hence the lack of support for
-the <code>in</code> operator.</p>
-<h3>More information</h3>
-<p>There is some neat documentation in the cpython repo which
-contains more data-structures and other alternatives to
-the standard built-in <code>list</code>. <a href="https://github.com/python/cpython/blob/master/Doc/tutorial/stdlib2.rst#tools-for-working-with-lists">Tools for working with
-lists</a></p>
-<h3>References</h3>
-<ul>
-<li><a href="https://docs.python.org/3.8/faq/design.html#how-are-lists-implemented-in-cpython"><strong>How are lists implemented:</strong></a></li>
-<li>https://stackoverflow.com/a/15121933/3407256</li>
-<li>https://stackoverflow.com/a/23487658/3407256</li>
-</ul>
-                </div>
-            </div>
+            <div class="summary-date">Mon 31 August 2020</div>
+            <div class="main"><p>Exploring python deque and lists</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/code.html">#code</a><a href="https://s3bw.github.io/writes/tag/data-structures.html">#data-structures</a><a href="https://s3bw.github.io/writes/tag/programming.html">#programming</a><a href="https://s3bw.github.io/writes/tag/python.html">#python</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Thu 16 April 2020</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/module-not-found-heroku.html">Module not found Heroku</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Module not found Heroku</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>There are some bugs and problems that give a thrill once they're
-solved. The best bugs are the ones that teach you something,
-the worst bugs are the ones that indicate that you've not
-improved your spelling and the difference between an <code>l</code> and a <code>1</code>
-is large.</p>
-<p>Figuring out why I was facing the following traceback in heroku
-provided a time consuming learning experience, but probably one
-that I won't forget.</p>
-<div class="highlight"><pre><span></span><code>heroku<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>State<span class="w"> </span>changed<span class="w"> </span>from<span class="w"> </span>crashed<span class="w"> </span>to<span class="w"> </span>starting
-heroku<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>State<span class="w"> </span>changed<span class="w"> </span>from<span class="w"> </span>starting<span class="w"> </span>to<span class="w"> </span>crashed
-heroku<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>State<span class="w"> </span>changed<span class="w"> </span>from<span class="w"> </span>crashed<span class="w"> </span>to<span class="w"> </span>starting
-app<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>Traceback<span class="w"> </span><span class="o">(</span>most<span class="w"> </span>recent<span class="w"> </span>call<span class="w"> </span>last<span class="o">)</span>:
-app<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>File<span class="w"> </span><span class="s2">&quot;/home/app/server/bin/server&quot;</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">3</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>&lt;module&gt;
-app<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>from<span class="w"> </span>api.server<span class="w"> </span>import<span class="w"> </span>deploy
-app<span class="o">[</span>web.1<span class="o">]</span>:<span class="w"> </span>ModuleNotFoundError:<span class="w"> </span>No<span class="w"> </span>module<span class="w"> </span>named<span class="w"> </span><span class="s1">&#39;api&#39;</span>
-</code></pre></div>
-
-<p>Why can't the module be found 🤔!</p>
-<p>Worst of all, the dockerfile builds locally, and when I run it.
-It's executing <code>/home/app/server/bin/server</code> and ready to
-receive traffic...</p>
-<div class="highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.8.2</span>
-
-<span class="k">ENV</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s">appuser</span>
-<span class="k">ENV</span><span class="w"> </span>HOME<span class="w"> </span>/home/<span class="si">${</span><span class="nv">USER</span><span class="si">}</span>
-
-<span class="k">RUN</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/server
-<span class="k">WORKDIR</span><span class="w"> </span><span class="s">${HOME}/server</span>
-
-<span class="k">ENV</span><span class="w"> </span>PATH<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/server/bin:<span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/.local/bin:<span class="nv">$PATH</span>
-
-<span class="k">USER</span><span class="w"> </span><span class="s">appuser</span>
-
-<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;server&quot;</span><span class="p">]</span>
-</code></pre></div>
-
-<p>I won't go into how long I spent on thinking it had something
-to do with permission. Looking back, it's quite clear that a
-permission has nothing to do with it, since the logs would say
-so.</p>
-<h3>Take a step back</h3>
-<p>The difference between the image on heroku and the image
-running locally. What probably made me assume it was a
-permission error was the quote from their docs:</p>
-<blockquote>
-<p>containers are not run with root privileges in Heroku</p>
-</blockquote>
-<p>So there was some <strong>funky</strong> business they're doing to the
-user I provided.</p>
-<h3>Get closer to the problem</h3>
-<p>Finding out that I could get inside the heroku container
-certainly helped me figure out the problem:</p>
-<div class="highlight"><pre><span></span><code>heroku<span class="w"> </span>run<span class="w"> </span>bash
-</code></pre></div>
-
-<p>I could now recreate the Module not found error. I tried using
-<code>pipenv</code> to install the module that was missing, however that
-didn't work either. hmm.. Where are these modules installed??</p>
-<p>Show me the site-packages:</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>site
-</code></pre></div>
-
-<h3>Heroku</h3>
-<div class="highlight"><pre><span></span><code><span class="n">sys</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;/&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/usr/local/lib/python38.zip&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/usr/local/lib/python3.8&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/usr/local/lib/python3.8/lib-dynload&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/home/appuser/server/.local/lib/python3.8/site-packages&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/home/appuser/server&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/usr/local/lib/python3.8/site-packages&#39;</span><span class="p">,</span>
-<span class="p">]</span>
-<span class="n">USER_BASE</span><span class="p">:</span> <span class="s1">&#39;/home/appuser/server/.local&#39;</span> <span class="p">(</span><span class="n">exists</span><span class="p">)</span>
-<span class="n">USER_SITE</span><span class="p">:</span> <span class="s1">&#39;/home/appuser/server/.local/lib/python3.8/site-packages&#39;</span> <span class="p">(</span><span class="n">exists</span><span class="p">)</span>
-<span class="n">ENABLE_USER_SITE</span><span class="p">:</span> <span class="kc">True</span>
-</code></pre></div>
-
-<h3>Local Docker Container</h3>
-<div class="highlight"><pre><span></span><code><span class="n">sys</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;/home/appuser/server&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/usr/local/lib/python38.zip&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/usr/local/lib/python3.8&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/usr/local/lib/python3.8/lib-dynload&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/home/hints/.local/lib/python3.8/site-packages&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;/usr/local/lib/python3.8/site-packages&#39;</span><span class="p">,</span>
-<span class="p">]</span>
-<span class="n">USER_BASE</span><span class="p">:</span> <span class="s1">&#39;/home/appuser/.local&#39;</span> <span class="p">(</span><span class="n">exists</span><span class="p">)</span>
-<span class="n">USER_SITE</span><span class="p">:</span> <span class="s1">&#39;/home/appuser/.local/lib/python3.8/site-packages&#39;</span> <span class="p">(</span><span class="n">exists</span><span class="p">)</span>
-<span class="n">ENABLE_USER_SITE</span><span class="p">:</span> <span class="kc">True</span>
-</code></pre></div>
-
-<p>Right so they are not referencing the same site-packages.
-Are the site packages even installed in the heroku container?!?</p>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>ls<span class="w"> </span>/home/appuser/.local/lib/python3.8/site-packages
-Flask-1.1.2.dist-info<span class="w">               </span>mccabe-0.6.1.dist-info
-Flask_Alembic-2.0.1.dist-info<span class="w">       </span>mccabe.py
-Flask_Cors-3.0.8.dist-info<span class="w">          </span>more_itertools
-Flask_JWT_Extended-3.24.1.dist-info<span class="w"> </span>more_itertools-8.2.0.dist-info
-Flask_SQLAlchemy-2.4.1.dist-info<span class="w">    </span>oauthlib
-</code></pre></div>
-
-<p>🎉 so they aren't missing...</p>
-<h3>Locally</h3>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
-/home/hints
-</code></pre></div>
-
-<h3>Heroku</h3>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
-/home/hints/server
-</code></pre></div>
-
-<p>Ah.. So <code>$HOME</code> has something to do with it.</p>
-<p>Well I have <code>$HOME=/home/appuser</code> and <code>WORKDIR=/home/appuser/server</code>
-perhaps heroku is setting the work directory to the home
-directory. 🤷‍♂️</p>
-<div class="highlight"><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s">hints</span>
-<span class="k">ENV</span><span class="w"> </span>HOME<span class="w"> </span>/home/<span class="si">${</span><span class="nv">USER</span><span class="si">}</span>
-
-<span class="k">RUN</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>
-<span class="k">WORKDIR</span><span class="w"> </span><span class="s">${HOME}</span>
-</code></pre></div>
-
-<p>And sure enough fixing my deployment.</p>
-                </div>
-            </div>
+            <div class="summary-date">Thu 16 April 2020</div>
+            <div class="main"><p>Debugging python application in heroku containers.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/debugging.html">#debugging</a><a href="https://s3bw.github.io/writes/tag/heroku.html">#heroku</a><a href="https://s3bw.github.io/writes/tag/python.html">#python</a><a href="https://s3bw.github.io/writes/tag/web.html">#web</a>            </div>
         </div>
-
-
-            </div>
+    </div>
+</div>            </div>
           </div>
 
           <div id="left">
@@ -797,6 +197,45 @@ directory. 🤷‍♂️</p>
 
       <div id="right">
         <div id="rightbody">
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Archive</div>
+                </div>
+                <div class="side">
+                  <div class="sidebody category-parent">
+                    <a href="https://s3bw.github.io/writes/archives.html">
+                      <span>All posts (57)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Categories</div>
+                </div>
+                <div class="side">
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
+                    </div>
+                </div>
+              </div>
 
               <div class="sidewrapper">
                 <div class="sidetitlebody">
@@ -1091,31 +530,6 @@ directory. 🤷‍♂️</p>
                 </div>
               </div>
 
-              <div class="sidewrapper">
-                <div class="sidetitlebody">
-                  <div class="sidetitle">Categories</div>
-                </div>
-                <div class="side">
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
-                    </div>
-                </div>
-              </div>
 
             <!--
               <div class="sidewrapper">

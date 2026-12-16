@@ -49,904 +49,140 @@
 
           <div id="content">
             <div id="blog">
-
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Tue 01 September 2026</h2>
+<div class="fullbody">
+    <div class="datebody">
+        <h2 class="date">Algorithms</h2>
+    </div>
+    <div class="blogbody">
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/random.html">Random</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Random</font>
-                    </h3>
-                </div>
-
-
-                <div class="main">
-                    <p>Humans and computers are really bad at
+            <div class="summary-date">Tue 01 September 2026</div>
+            <div class="main"><p>Humans and computers are really bad at
 being random. An article recently published by
-<a href="https://www.ft.com/content/8dda77e2-626f-49b8-9f18-c68162c454fc?syn-25a6b1a6">the
-FT</a>
-examined how people behaved under seemingly random situations
+the FT examined how people behaved under seemingly random situations
 and how efficient computers are at predicting our decisions
-even when we aim to act as <em>randomly</em> as we can.</p>
-<p>Computers are equally bad at acting randomly; yet this
-hasn't stopped us from attempting to develop algorithmic approaches
-to generating randomness. Random number generators have many
-applications, from <a href="https://dwarffortresswiki.org/index.php/World_generation">generating
-worlds</a>
-, <a href="https://www.ibm.com/think/topics/monte-carlo-simulation">running probabilistic
-simulations</a>
-to cryptography.</p>
-<p>Randomness can be split into two categories, True Randomness
-and Pseudo Randomness. True random may only appear in life
-and nature where it is impossible to predict the next state
-despite knowing the current state.
-On the other hand even though pseudo random appears unpredictable
-it can be replicated if all the starting conditions are known.</p>
-<h3>Quality of Randomness</h3>
-<p>There are several qualities to the algorithms that provide us
-randomness by which we can compare them.
-The first quality is the algorithm's "period", the number of time we can
-generate an output before the numbers start to repeat
-themselves. The second is the number of dimensions the
-algorithm can pass the spectral test.</p>
-<p>In the 1940s von Neumann presented the middle-square method
-for computing random numbers and it worked as follows:</p>
-<ol>
-<li>Take an n-digit number</li>
-<li>Square it</li>
-<li>Take the middle n digits from the result</li>
-</ol>
-<p>The alternative was to find a random <a href="https://www.goodreads.com/en/book/show/292147.A_Million_Random_Digits_with_100_000_Normal_Deviates">number from a
-book.</a>
-Whilst there's no set period for the middle square method it
-is often short and unpredictable which proves to be
-inconvenient in most applications.</p>
-<p>An improvement was made in the 1950s with the development of
-linear congruential generators. However these fall short on
-spectral tests which means they start to develop
-hyperplanes in larger dimensions (the English translation:
-you start to notice patterns in 3D).</p>
-<p>There are a number of tests that are used to measure the
-quality of a random algorithm which have become known as the
-<a href="https://en.wikipedia.org/wiki/Diehard_tests">Diehard
-tests</a>. Among
-them is a suite of tests called "Craps test" where the
-algorithm plays 200k games of craps and the count of wins and
-throws should follow a specific distribution.</p>
-<h3>Contemporary Randomness</h3>
-<p>All algorithms that generate random numbers start with what
-is known as a seed. The seed is a number that is used to
-provide an initial state that all future states are based
-on. This allows us to replicate random generation or
-seemingly random simulations when provided with the initial
-seed.</p>
-<p>There are some situations where a seed is not explicitly
-given when generating something random - however typically
-your computer will use the current time as a substitute for
-the lack of explicit seed.</p>
-<p>Most contemporary languages such as python use an algorithm
-called the "Primitive Twisted Generalized Feedback Shift
-Register Sequence"
-this is known more commonly as the <a href="https://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/ename.html">Mersenne
-Twister</a>.
-Due to the existence of a Mersenne prime constant in the
-algorithm. You can read the C implementation of MT <a href="https://github.com/python/cpython/blob/main/Modules/_randommodule.c#L3-L7">in the python
-source</a>.</p>
-<p>A note on Mersenne primes: these are prime numbers that are
-(2^n) - 1. One less than a power of two. These primes happen
-to be the quickest to prove as prime and therefore make up
-all the largest known prime numbers.</p>
-<p>The period of the Mersenne Twister is (2^19937), which is a
-number I don't have time to type out. 19937 happens to be that
-Mersenne prime number in the algorithm and the algorithm passes
-spectral tests up to 623 dimensions.</p>
-<h3>Cryptography</h3>
-<p>The realm of cryptography relies on crypto-secure pseudo
-random number generators (CSPRNG). These are used when
-generating a password or private/public keys for encryption
-like RSA. They are required to be both random and
-unpredictable. Unfortunately the Mersenne Twister isn't safe
-for cryptography since with enough observations it becomes
-predictable. As evident in the blog series: <a href="https://jazzy.id.au/2010/09/25/cracking_random_number_generators_part_4.html">Cracking Random
-Number
-Generators</a></p>
-<p>Over time we've seen the pseudo random algorithms required
-in cryptography being broken and methods discovered in order
-to predict the random number used in the system. Cloudflare
-proposed a solution to this, instead of having the CPU
-generate a number using a predetermined algorithm, have a
-wall of lava lamps and take a photo of the wall whenever you
-need a new number. This works because images are stored on a
-computer as numbers and there is naturally occurring
-randomness which is extremely hard to reverse engineer.</p>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 10:00 | </font>
-                    <a href="random.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+even when we aim to act as randomly as we can.</p></div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Tue 21 April 2026</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/probabilistic-data-structures.html">Probabilistic Data Structures</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Probabilistic Data Structures</font>
-                    </h3>
-                </div>
-
-
-                <div class="main">
-                    <p>Keeping track of a constant set of items is fairly straight
+            <div class="summary-date">Tue 21 April 2026</div>
+            <div class="main"><p>Keeping track of a constant set of items is fairly straight
 forward, however when the number of items start to grow
 larger than the capacity of a single machine things
 get expensive. There's a way around this and it's to rely on
 approximations instead of concrete numbers. There are two
 probabilistic data structures I'd like to cover in this
-post; Bloom Filters and Count-Min Sketch.</p>
-<p>Generally these are applied when space is a constraint and
-you need predictable and consistent size. If you're counting
-or caching at scale there might be a chance that your
-database is relying on probability instead of certainty.</p>
-<h3>Hash Tables</h3>
-<p>A fundamental data structure in computer science is the hash
-table, useful in caching and counting, as well as
-representing objects in software.</p>
-<p>A large hash table is often useful when you need a key value
-store such as one that would map user ID to a profile
-picture so that every request for a profile picture is
-speedy since hash tables operate in 0(1) for look ups.</p>
-<p>This is done by having a number of buckets and a function
-that consistently converts a key to the index of a bucket.
-This is called the hash function. A cache or a key
-value store only requires computing the hash to locate the
-data.</p>
-<p>If we were to hash the key "fox" (<code>hash("fox")</code>) and the
-resulting output was <code>5</code> we would know our data is in bucket
-<code>5</code>.</p>
-<p><img alt="Hash Tables" src="static/2026-04-21/hash_lookup.gif" /></p>
-<p>Hash functions won't compute unique hashes and occasionally
-they can collide with existing keys stored in the hash
-table. So both <code>hash("fox")</code> and <code>hash("cat")</code> might end up
-pointing to bucket <code>5</code>. They can reduce the chance of this
-happening by increasing the number of buckets. Having 10
-keys and 1 million buckets means the chance of collision
-becomes extremely small.</p>
-<p>In practice hash tables store linked lists in the bucket
-locations and when a collision occurs they iterate through
-the list until it finds the key. When storing a new key it
-appends to the end of the list if it's not there already.
-Redis uses this technique in addition to resizing the
-number of buckets dynamically
-in-order-to keep the length of these lists to a minimum.</p>
-<p>We can use hash tables to determine if we've seen something
-before, by storing keys as we see them, if the key exists in
-the hash table we know that this isn't the first time we've
-seen the item.</p>
-<h3>Bloom Filters</h3>
-<p>When we start dealing with data streams or billions of
-users, storing everything in memory can be expensive.
-Instead we can reduce the total
-memory consumed by using a probabilistic data
-structure; the bloom filter.</p>
-<p>Bloom filters rely on approximate set inclusion. So instead
-of yes this item is in the set or no it isn't; we get the
-following outcome:</p>
-<ol>
-<li>This item is not in the set.</li>
-<li>This item might be in the set.</li>
-</ol>
-<p>This is done by having a consistent number of buckets and
-using more than one hash function. As you can see in the
-illustration below, the key is hashed three times and each
-resultant bucket is set to 1.</p>
-<p><img alt="Bloom Filters" src="static/2026-04-21/bloom_filter.gif" /></p>
-<p>When items are queried we will know for sure that we haven't
-seen it before if any of the buckets return a 0. However if
-all the buckets result in a collision then we know that we
-<em>might</em> have seen it before.</p>
-<p>Both the number of buckets and hashes can be configured
-which allows us to trade more space for a reduction in
-the probability that we return false negatives. (We might
-have seen it, when we haven't).</p>
-<p>The bloom filter is applied in situations where space is
-limited and keeping track of every element isn't an option.
-If we wish to avoid making expensive queries for data that
-doesn't exist; a bloom filter can help us reduce the number
-of expensive queries.</p>
-<p>Browsers have used bloom filters in the past by providing a
-preset filter of malicious URLs. When we visit a URL and
-it's not included in the filter we can proceed however if it
-<em>might</em> be in the filter we can query a server to
-help determine if it's safe or not. We avoid this query on
-the majority of URLs as most URLs are safe.</p>
-<h3>Count-Min Sketch</h3>
-<p>The last probabilistic data structure I'd like to cover is
-the Count-Min Sketch, like a bloom filter it has multiple
-hash functions, unlike the bloom filter it tracks the number
-of times a key lands in a bucket.</p>
-<p>When queried it hashes the key and returns the minimum from
-the counts stored in the corresponding buckets. This allows
-us to determine an upper bound estimate for the number of
-times we've seen a key.</p>
-<p><img alt="Count Min Sketch" src="static/2026-04-21/cm_sketch.gif" /></p>
-<p>Count-Min Sketch is useful in large scale data processing,
-for example if we are interested in tracking the top-k
-searches we can do this normally by using a heap. If we have
-size restrictions and need to use constant space instead of
-<code>O(n)</code> space we can put the sketch in front of the heap.</p>
-<p>Heap inserts are done in <code>log(n)</code> time which we can avoid
-doing if we know the item shouldn't be in the heap. Items
-that appear infrequently are then discarded before even
-making it to the heap. We do this by querying the sketch for
-an upper bound of the new item, for example 3, and if the kth
-item in our heap has 12 appearances then we can avoid adding
-the new item to the heap.</p>
-<p>I have found it interesting that at scale we can use
-probability to optimise our systems but it also requires an
-understanding of how the data is distributed. These data
-structures work well on long tail distributions but when
-all items are as frequent as each other these become less
-useful. It would be interesting to discover how systems can
-map to different distributions of data and how these
-structures are set up to solve the given problems.</p>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:00 | </font>
-                    <a href="probabilistic-data-structures.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+post; Bloom Filters and Count-Min Sketch.</p></div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 19 January 2026</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/chess-programming-moving.html">Chess Programming - Moving</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Chess Programming - Moving</font>
-                    </h3>
-                </div>
-
-<div class="series-container">
-    <p class="series-title">The "Chess Programming" series:</p>
-    <ol class="series-list">
-            <ol>
-                1: <a href="https://s3bw.github.io/writes/chess-programming-bitboards.html">Chess Programming - Bitboards</a>
-            </ol>
-            <ol class="active">
-                2: (here) Chess Programming - Moving
-            </ol>
-    </ol>
-</div>
-
-                <div class="main">
-                    <p>Attempts to create an automatic chess calculator
+            <div class="summary-date">Mon 19 January 2026</div>
+            <div class="main"><p>Attempts to create an automatic chess calculator
 date back to 1913. Chess engine software has had many
-optimisations and many minds involved in its evolution.</p>
-<p>Last year I wrote on how chess programs track the
+optimisations and many minds involved in its evolution.
+Last year I wrote on how chess programs track the
 position of every piece. This article is a slice of the
 chess engine research I compiled when constructing my own
 chess AI and covers how a chess engine resolves where a
-piece can move on the board.</p>
-<p>You can<a href="https://s3bw.github.io/seafish/">play against that chess engine here.</a></p>
-<h3>Bit Operations</h3>
-<p>So far we've covered how to use a 64 bit integer to track the
-positions of each piece and we've covered how to use bit
-operations to determine their type and colour.</p>
-<p>Now the goal is to compute a 64 bit int that
-represents the potential positions that a piece can either
-move-to or attack. This number is called the "moveboard".</p>
-<p>If we have a moveboard for a particular piece we can <code>&amp;</code> the
-positions of the opposing pieces in order to get attacking
-positions and we can subtract the positions of all pieces in
-order to avoid moving a piece to an occupied position.</p>
-<p>If we simplify this to a single position on the board.
-Given that we are able to move to this position, i.e. the
-moveboard is <code>1</code>, and if we consider it occupied by the
-opposition, i.e. having a variable called "theirs"
-being <code>1.</code></p>
-<p>Computing the attacks is determined by doing the following:</p>
-<div class="highlight"><pre><span></span><code>&gt;&gt;&gt; moveboard &amp; theirs
-1
-</code></pre></div>
-
-<p>This tells us the position is a valid attack. If the
-opposition does not occupy that position (<code>theirs == 0</code>).
-Computing for attacks would result in <code>0</code>. There's nothing
-to attack.</p>
-<p>To compute valid moves, if theirs is <code>0</code> and ours is <code>1</code>, we
-do the following:</p>
-<div class="highlight"><pre><span></span><code>&gt;&gt;&gt; moveboard &amp; ~(theirs | ours)
-0
-</code></pre></div>
-
-<p>This indicates that we can't move to this position. If the
-result was 1 then it would be empty and it would be a valid
-position for our piece to move. If we use 64 bit integer
-instead of a single bit, as shown in the example, the
-processor can determine the valid moves and attacks across
-the entire board in a single operation.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h3>Pawns</h3>
-<p>There's an edge case with pawns however, they do not use a
-<code>moveboard</code> to determine the valid moves and attacks as
-the positions a pawn may attack are different to where it
-may move. Despite this they are still relatively simple.</p>
-<p>Given a pawn in the middle of the board we only need to
-shift it up to determine its set of moves and after
-subtracting occupied positions we can determine if the
-pawn can move ahead or not.</p>
-<div class="highlight"><pre><span></span><code><span class="gh">#</span> Shifting up
-pawn_position &gt;&gt; 8
-</code></pre></div>
-
-<p><img alt="Pawn Move" src="static/2026-01-19/moving-pawn.gif" /></p>
-<p>To determine if that pawn can attack we shift the pawn
-twice, "up and left" as well as "up and right". We then
-check to see if the opposition occupies these positions,
-this will determine valid attacks for the pawn.</p>
-<div class="highlight"><pre><span></span><code><span class="gh">#</span> Shifting &quot;up &amp; left&quot; as well as &quot;up &amp; right&quot;
-pawn_position &gt;&gt; 7 &amp;&amp; pawn_position &gt;&gt; 9
-</code></pre></div>
-
-<p><img alt="Pawn Attack" src="static/2026-01-19/attacking-pawn.gif" /></p>
-<h3>Knights</h3>
-<p>Things get more interesting when we compute valid moves
-and attacks for a knight, but how does a knight move?</p>
-<iframe src="https://www.youtube.com/embed/wfDCLEAU9hE?si=1DhNyzUjDv5RdI1_&amp;start=14" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<p>The knight is interesting because it's the only piece that
-is unrestricted by the position of other pieces. I.e. it can jump
-over pieces to get to where it wants to go. A knight in the
-centre of the board can move to the following locations:</p>
-<p><img alt="Knights Move" src="static/2026-01-19/knights-move.gif" /></p>
-<p>If we had a
-knight sitting on the <code>i</code>th index represented by the "<code>bitboard</code>"
-variable we can compute the moveboard for the knight by doing the
-following shifts:</p>
-<div class="highlight"><pre><span></span><code>(
-    ((bitboard &amp; NOT_H_FILE) &gt;&gt; 15)
-    | ((bitboard &amp; NOT_A_FILE) &gt;&gt; 17)
-    | ((bitboard &amp; NOT_GH_FILE) &gt;&gt; 6)
-    | ((bitboard &amp; NOT_AB_FILE) &gt;&gt; 10)
-    | ((bitboard &amp; NOT_H_FILE) &lt;&lt; 17)
-    | ((bitboard &amp; NOT_A_FILE) &lt;&lt; 15)
-    | ((bitboard &amp; NOT_GH_FILE) &lt;&lt; 10)
-    | ((bitboard &amp; NOT_AB_FILE) &lt;&lt; 6)
-)
-</code></pre></div>
-
-<p>There are four knights on a chess board, so this calculation
-would need to be done 4 times for every new board state.
-Since the performance of a chess engine is largely
-determined by how far into the future it can look, reducing
-the number of calculations on each board state can
-enable the engine to perform a deeper search.</p>
-<p>To avoid these computations, we can simply pre-compute
-the moveboard for every square on the chess board before
-the game begins. We can then provide the engine with a
-lookup table, mapping all positions to their moveboard.
-Avoiding the overhead of computing them during the game.</p>
-<h3>Sliding</h3>
-<p>We also do this for the sliding pieces on a chess
-board. The rooks,
-bishops and queens move in a way that are considered
-as sliding.</p>
-<p>Again we pre-compute all these positions and store
-the result in a map, however this isn't the final moveboard
-for sliding pieces.</p>
-<p><img alt="Sliding Moves" src="static/2026-01-19/sliding-moves.gif" /></p>
-<p>Pieces closer to a sliding piece block its path and unlike
-the knight sliding pieces can't jump over these
-obstructions. So the resulting bitmask can't be used to
-determine the valid moves and attacks on its own.</p>
-<p>The bitmask is used to identify the potential blockers
-along a sliding piece's direction of movement. Indicated in
-orange below:</p>
-<p><img alt="Rook Attack" src="static/2026-01-19/rook-attacks.gif" /></p>
-<p>Once we have identified the potential blockers we use this
-value to map to the final moveboard. This allows us
-to look up any moveboard using all combinations of potential
-blockers during the game and avoids having to shift the
-piece's position along its sliding axis for every new board
-state.</p>
-<p><img alt="Sliding Hash" src="static/2026-01-19/sliding-hash.gif" /></p>
-<p>As explained we can use a moveboard to compute the
-attacking positions (<code>moveboard &amp; theirs</code>). As well as the
-valid positions for moving (<code>moveboard &amp; ~(theirs|ours)</code>).</p>
-<p>In summary the following steps are needed to find the
-attacking positions and moving positions for a rook:</p>
-<ol>
-<li>Given the rook's position lookup the bitmask of an
-   unobstructed rook. <code>(index -&gt; bitmask)</code></li>
-<li>Use the unobstructed bitmask to find potential
-   blockers given all the pieces on the board. <code>(bitmask &amp;
-   (theirs|ours))</code></li>
-<li>Using the locations of all the blockers lookup the final
-   moveboard for the rook. <code>(blockers -&gt; moveboard)</code>.</li>
-</ol>
-<p>Computing potential blockers can be simplified as there
-are positions on the board that would never block a sliding
-piece. Such as positions on the edge of the board.</p>
-<p>Given a rook in
-any of the positions indicated in red we can ignore
-positions in black as having "potential blockers".</p>
-<p><img alt="Sliding Edges" src="static/2026-01-19/sliding-edges.gif" /></p>
-<p>This reduces the overall number of potential blocker
-combinations we need to consider, improving the engine's
-start-up time and memory footprint.</p>
-<p>We do the same for bishops, except these potential blockers
-are computed diagonally and finally we compute the moveboard
-for the queens by combining the outcomes of the rook and the
-bishop.</p>
-<h3>Playing Chess</h3>
-<p>Now that we are able to compute the set of possible moves
-and attacks for each piece on the chessboard. Picking a
-piece at random and picking one of the positions from it's
-set of move and set of attacks will allow a computer to play
-against us.</p>
-<p>This chess engine would still make illegal moves. To play a
-<em>legal</em> game of chess we would need to consider if the king
-is in check or if moving a piece might result in your own
-king being in check.</p>
-<p>Finally; in-order-to implement all legal chess moves
-we would need to extend our move sets to include pushing the pawn
-twice when it is on its starting position, en passant and the
-ability to castle your king.</p>
-<p>It might be more interesting, however, to dive into how a
-chess engine evaluates the board state so that it can make
-an informed decision when it moves a chess piece.</p>
-<!-- We can probably end it here?
-### Betweens
-
-There's one final hash map to pre-compute, and this one
-requires a little deeper knowledge of chess.
-
-In chess we have pieces that are considered _pinned_ when
-moving that piece will result in the king being under
-threat. You can imagine this if your pawn is sitting
-between your king and their rook. If you move your pawn out
-of the way this would leave their rook attacking your king,
-thus this is not a valid move.
-
-In order to discover that a piece is pinned we pre-compute
-the mask of all tiles between any two tiles on the board. We
-can then retrieve a bitboard representing the space between
-the rook and the king and determine if exactly a single
-piece is situated on this bitboard we say that it is pinned.
-
--->
-
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p>Assuming you have a 64 bit processor.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:03 | </font>
-                    <a href="chess-programming-moving.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+piece can move on the board.</p></div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 12 January 2026</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/seating-charts.html">Seating Charts</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Seating Charts</font>
-                    </h3>
-                </div>
-
-
-                <div class="main">
-                    <p>We have two large tables and 100 guests coming to our
+            <div class="summary-date">Mon 12 January 2026</div>
+            <div class="main"><p>We have two large tables and 100 guests coming to our
 wedding and we have to figure out how they will be seated.
 Defining the seating chart tends to be the most enjoyable
-part of wedding planning<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
-<p>After drawing circles for all the seats and guests in
-excalidraw.com, I began connecting the circles with
-colourful lines to map out specific relationships.
-As an example, a couple at the wedding
-should be seated together.</p>
-<p>It dawned on me that this is a
+part of wedding planning.
+It dawned on me that this is a
 constraint satisfaction problem (CSP); and modeling CSPs is
-something I've been doing for the last year.</p>
-<h3>Constraint Satisfaction Problems</h3>
-<p>CSPs are a family of problems where you are required to find
-the value to a number of variables given certain constraints
-to those variables. There are many areas that such problems
-occur, one such area is packing optimisations.</p>
-<p>There are software engineering roles that rely on solving
-these type of questions; typically these roles will include
-the term <a href="https://en.wikipedia.org/wiki/Formal_methods">"Formal
-Methods"</a>
-under their list of responsibilities.</p>
-<p>To solve a CSP problem, we begin by modelling the
-problem mathematically. There are a few notations that allow
-us to define the variables and constraints for these kinds
-of problems, the one I am familiar with is called SMT-language.</p>
-<p>Here is a simple example where we wish to find valid values
-for x and y:</p>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="n">declare</span><span class="o">-</span><span class="k">const</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">Int</span><span class="p">)</span>
-<span class="p">(</span><span class="n">declare</span><span class="o">-</span><span class="k">const</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">Int</span><span class="p">)</span>
-<span class="p">(</span><span class="nb">assert</span><span class="w"> </span><span class="p">(</span><span class="o">&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
-<span class="p">(</span><span class="nb">assert</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="mi">10</span><span class="p">))</span>
-<span class="p">(</span><span class="nb">assert</span><span class="w"> </span><span class="p">(</span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="mi">15</span><span class="p">))</span>
-<span class="p">(</span><span class="n">check</span><span class="o">-</span><span class="n">sat</span><span class="p">)</span>
-<span class="p">(</span><span class="n">get</span><span class="o">-</span><span class="n">model</span><span class="p">)</span>
-</code></pre></div>
-
-<p>You may have noticed that this uses prefix notation, i.e.
-<code>(&gt; x 0)</code> which is equivalent to <code>(x &gt; 0)</code> in the familiar
-infix notation.</p>
-<p>To find valid solutions we need a solver such as z3.
-If we provide z3
-with the file above it will give us a solution for x and
-y that fits the constraint. E.g <code>x = 15</code> and <code>y = 0</code>. There
-may be more than one valid solution. Sometimes there is not
-solution and it will return <code>unsat</code>. Short for
-unsatisfiable.</p>
-<h3>Knapsack problems</h3>
-<p>We can use z3 and smt to model and solve a classic knapsack
-problem. Given the following products:</p>
-<ul>
-<li>Product A has a size of 3 and value of 4.</li>
-<li>Product B has a size of 5 and a value of 7.</li>
-</ul>
-<p>Pack a bag with a capacity of 16. Maximizing the total
-value of the bag.</p>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="n">declare</span><span class="o">-</span><span class="k">const</span><span class="w"> </span><span class="n">productA_count</span><span class="w"> </span><span class="n">Int</span><span class="p">)</span>
-<span class="p">(</span><span class="n">declare</span><span class="o">-</span><span class="k">const</span><span class="w"> </span><span class="n">productB_count</span><span class="w"> </span><span class="n">Int</span><span class="p">)</span>
-<span class="p">(</span><span class="n">declare</span><span class="o">-</span><span class="k">const</span><span class="w"> </span><span class="n">total_value</span><span class="w"> </span><span class="n">Int</span><span class="p">)</span>
-
-<span class="p">(</span><span class="nb">assert</span><span class="w"> </span><span class="p">(</span><span class="o">&gt;=</span><span class="w"> </span><span class="n">productA_count</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
-<span class="p">(</span><span class="nb">assert</span><span class="w"> </span><span class="p">(</span><span class="o">&gt;=</span><span class="w"> </span><span class="n">productB_count</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
-
-<span class="p">;</span><span class="w"> </span><span class="n">Product</span><span class="w"> </span><span class="n">A</span><span class="p">:</span><span class="w"> </span><span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="o">=</span><span class="mi">4</span>
-<span class="p">;</span><span class="w"> </span><span class="n">Product</span><span class="w"> </span><span class="n">B</span><span class="p">:</span><span class="w"> </span><span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="o">=</span><span class="mi">7</span>
-<span class="p">;</span><span class="w"> </span><span class="n">Bag</span><span class="w"> </span><span class="n">capacity</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span>
-
-<span class="p">(</span><span class="nb">assert</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;=</span><span class="w"> </span><span class="p">(</span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="n">productA_count</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="n">productB_count</span><span class="p">))</span><span class="w"> </span><span class="mi">16</span><span class="p">))</span>
-<span class="p">(</span><span class="nb">assert</span><span class="w"> </span><span class="p">(</span><span class="o">=</span><span class="w"> </span><span class="n">total_value</span><span class="w"> </span><span class="p">(</span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="n">productA_count</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="n">productB_count</span><span class="p">))))</span>
-
-<span class="p">(</span><span class="n">maximize</span><span class="w"> </span><span class="n">total_value</span><span class="p">)</span>
-<span class="p">(</span><span class="n">check</span><span class="o">-</span><span class="n">sat</span><span class="p">)</span>
-<span class="p">(</span><span class="n">get</span><span class="o">-</span><span class="n">model</span><span class="p">)</span>
-</code></pre></div>
-
-<p>Solving this tells us that if we pack two of each product
-we maximize the total value of the bag; this being 22.</p>
-<h3>Seating</h3>
-<p>Getting back into the seating chart. I wrote (vibed) a
-program that allowed me to draw different connections
-between each of my guests. These connections account for
-the different constraints we wanted to map onto the guests.
-So if A and B are a couple, ensuring they sit next to each other
-is a constraint.</p>
-<p>Here is a complete list of the constraints that were modeled:</p>
-<ol>
-<li>Sit next to each other.</li>
-<li>Sit opposite each other. Or constraint 1.</li>
-<li>Sit diagonally across from each other. Or constraint 2.</li>
-<li>Not next to, not opposite and not diagonal from each
-   other.</li>
-<li>A should be next to B <em>OR</em> C.</li>
-</ol>
-<p>After drawing all these constraints between our guests this
-is how the wedding looks:</p>
-<p><img alt="Initial Grouping" src="static/seating-charts/initial-grouping.png" /></p>
-<p>Green is constraint 1, yellow 2, orange 3, dashed red 4 and
-dashed purple is constraint 5.</p>
-<p>We are seating everyone at two large tables. As would
-have been done in a classic viking longhouse. In order
-to model the guests at these tables each guest will need a
-variable for the position, the side and the table.</p>
-<p>The groom will have an assigned seat, in the middle of the
-first table facing inward, towards the guests. As guest
-number 1 he would have the following variables:</p>
-<div class="highlight"><pre><span></span><code><span class="gh">#</span> table_1: int = 0
-<span class="gh">#</span> pos_1: int = 12
-<span class="gh">#</span> side_1: bool = true
-</code></pre></div>
-
-<p>This would seat me in the middle of the table looking out
-across the room. We then define these variables for all 100
-guests. We also need to include a constraint that all the
-<code>table_{n}</code> variables must be 0 or 1, since there are only
-two tables. Additionally the <code>pos_{n}</code> variables have to be
-between [0 and 25) since there are only 25 seats on each side
-of the tables.</p>
-<h3>Constraints</h3>
-<p>Now we model each constraint listed above. The first
-constraint states that guest A and B must be next to each other.
-If we take guests 11 and 12 this would look like the following:</p>
-<div class="highlight"><pre><span></span><code>(assert (= table_11 table_12))
-(assert (= side_11 side_12))
-(assert (or (= pos_11 (+ pos_12 1) (= pos_12 (+ pos_11 1)))))
-</code></pre></div>
-
-<p>I.e. Same table, same side but their positions are offset by
-1 or -1.</p>
-<p>The next constraint allows the guest to
-not only sit next to someone but as an alternative they can be
-opposite each other. To do this we assign the above
-constraint to <code>same_side_const</code> and define a new constraint
-assign it to <code>opposite_const</code> and in order to satisfy either of
-them we say. <code>(assert (or same_side_const opposite_const))</code>.
-Here's the definition of <code>opposite_const</code>:</p>
-<div class="highlight"><pre><span></span><code>(assert (= table_11 table_12))
-(assert (distinct side_11 side_12))
-(assert (= pos_11 pos_12))
-</code></pre></div>
-
-<p>I.e. Same table, different sides but same position.</p>
-<p>For the 3rd constraint we merge constraint 1 and 2 together.
-B needs to have a different side to A and the position needs
-to be offset by 1 or -1.</p>
-<p>Using the tool above to define the graph constraints I could
-then export the constraints to be passed into a script that
-generates the smt file for z3. It then provided a solution
-that I could import into the same tool to see a visual
-representation of how it would seat all the guests. You can
-see that below:</p>
-<p><img alt="Programming Output" src="static/seating-charts/programming-output.png" /></p>
-<p>As you'll notice from the colour of each line, all the
-constraints are satisfied.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h3>Results</h3>
-<p>So after 5 hours was this seating chart useful? Not
-really...</p>
-<p>The guests that are on the edge of each of the clusters
-weren't really people we wanted to sit together. However the
-arrangement within each cluster was great.</p>
-<p>Was this fun? Totally!</p>
-<p>I'm not going to do this again, because I'm not going to be
-married again, but in the event that I have to create a
-seating chart for 100 people in the future there are certain
-things that might provide a better outcome.</p>
-<p>Perhaps it would be better to rely on more flexible
-constraints, as an example instead of saying A and B <em>need</em>
-to be in close vicinity I would instead say A should sit
-next to at least B, C or D. Giving more flexibility to who A
-can be sat next to.</p>
-<p>After presenting this analysis to my future wife she showed
-me how she had laid out the tables. You can see this below.</p>
-<p><img alt="Final Output" src="static/seating-charts/final-output.png" /></p>
-<p>Since the constraints are already linking the guests, I
-was able to spot some improvements to the chart and get some
-value from this effort.</p>
-<p>There was another improvement to the modelling I
-could have made when looking at the final chart.</p>
-<p>If we wanted A to sit next to C and A was in a couple with
-B. I had not considered that it was probably fine for B to
-sit next to C instead of A. If C would get on with A there's
-a chance they would also get on with their partner B. So I
-could have relaxed this constraint and had C sit next to
-either A or B.</p>
-<p>Creating a seating chart is not a recurring problem of
-mine, so sadly there's no need for me to refine this
-solution further.</p>
-<p>Guests forgetting to tell me that they're coming has also
-caused me to pull some hair out, as with most math, when it
-attempts to model the real world.</p>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p>So they say; I don't want to build experience in getting
-married.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-<li id="fn:2">
-<p>Right-click and open the image in a new tab if you
-need to zoom in.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:25 | </font>
-                    <a href="seating-charts.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+something I've been doing for the last year.</p></div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 15 September 2025</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/heuristic-addiction.html">Heuristic Addiction</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Heuristic Addiction</font>
-                    </h3>
-                </div>
-
-
-                <div class="main">
-                    <p>People love taking shortcuts and are addicted to spotting
+            <div class="summary-date">Mon 15 September 2025</div>
+            <div class="main"><p>People love taking shortcuts and are addicted to spotting
 patterns. These patterns can enable us to get answers
-in the face of complexity.</p>
-<p>To illustrate this I've written a <a href="https://puzzle-break.com/">logic
-puzzle</a> which
-provides new puzzles every day. After promoting this on my
-instagram it took two days to reach the same number of views
-that my blog got over the last three months.</p>
-<iframe src="https://puzzle-break.com/index.html" height=560 style="width:100%;"=></iframe>
-
-<p>Discovering heuristics is work but it's also fun. You might
-have noticed, depending on which puzzle is showing today,
-that once you've spotted a pattern it fills you with a
-little bit of joy as you move closer to the solution.</p>
-<p>Heuristics show up in more places. Loan sharks come-up with
-guesses that determine if a business should be funded.
-Startup investors use the latest VC zeitgeist to purchase
-equity.</p>
-<h3>Chess</h3>
-<p>We are taught heuristics. In chess we learn
-how much each piece is worth; for
-example a pawn is worth 1, knight 3, rook 5 and queen 9.
-Using these numbers we can make calculated decisions in
-order to help analyse trade-offs. These values are
-made up, but they're an educated guess at the
-current board state and determine who has the advantage or
-which move might be favourable.</p>
-<p>Chess engines also assign values to pieces. <a href="https://github.com/official-stockfish/Stockfish/blob/master/src/types.h#L184-L188">Stockfish
-assigns</a>
-pawns 208, knight 781, rook 1276 and the queen 2538. These
-are probably more in-line with what the pieces are actually
-worth but we can't get a human to do this maths during a
-game of blitz chess.</p>
-<p>There is another way chess engines assign values to pieces
-and it can change through-out the game. Using a grid
-we assign values to the board positions and how much
-each piece will be worth in that position. As an example, a
-knight in the centre of the board is worth 3 more points
-than a knight in the corner. We know this intuitively
-because the knight will have more attacking opportunities in
-the centre than in the corner. A chess engine can have more
-precise numbers for the value of each board position given a
-large enough set of chess matches.</p>
-<h3>Other Places</h3>
-<p>Heuristics show up through-out life as they are
-synonymous with lessons learnt. However it is important
-that we assert these rules with some rigor as this is where
-bias can seep in, as with what might happen in naive
-underwriting.</p>
-<p>We don't have to worry about this with logic puzzles or
-chess, these are just for the fun of it.</p>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:01 | </font>
-                    <a href="heuristic-addiction.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+in the face of complexity.</p></div>
         </div>
-
-    <div class="pagination">
-            <a href="https://s3bw.github.io/writes/category/algorithms2.html" class="next-page">⬅ Older</a>
-    </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const showFormButtons = document.querySelectorAll('.show-subscribe-form');
-
-    showFormButtons.forEach(button => {
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
-            const form = this.nextElementSibling;
-            if (form.style.display === 'block') {
-                form.style.display = 'none';
-            } else {
-                form.style.display = 'block';
-            }
-        });
-    });
-});
-</script>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/low-latency-computation.html">Low Latency Computation</a></h3>
             </div>
+            <div class="summary-date">Mon 30 June 2025</div>
+            <div class="main"><p>Anything that loads faster than 200ms is instantaneous for
+humans, anything slower and we would perceive the delay.
+Some systems are built to respond quicker than this,
+business cost can be sensitive to latency and every ms can
+make a difference.</p></div>
+        </div>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/reframe-binary-search.html">Reframe Binary Search</a></h3>
+            </div>
+            <div class="summary-date">Mon 09 June 2025</div>
+            <div class="main"><p>Traditional explanations of binary search is
+flawed and acts as a barrier to its application. Binary
+search is not an algorithm that believes a set can be
+divided into three groups, e.g. these numbers are too cold,
+these number are too hot and this number is <em>just</em> right.</p></div>
+        </div>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/understanding-time-and-space.html">Understanding Time and Space</a></h3>
+            </div>
+            <div class="summary-date">Mon 02 June 2025</div>
+            <div class="main"><p>On May 24th 2000 the Clay Math Institute announced a
+$1,000,000 prize for solving one of 7 maths problems. Since
+then only 1 has been solved. The mathematician that solved
+the problem rejected the money.</p></div>
+        </div>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/gray-code.html">Gray Code</a></h3>
+            </div>
+            <div class="summary-date">Mon 21 April 2025</div>
+            <div class="main"><p>Error reduction with Gray code</p></div>
+        </div>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/chess-programming-bitboards.html">Chess Programming - Bitboards</a></h3>
+            </div>
+            <div class="summary-date">Mon 17 March 2025</div>
+            <div class="main"><p>An explanation of bitboard in chess programming</p></div>
+        </div>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/python-deque.html">Python Deque</a></h3>
+            </div>
+            <div class="summary-date">Mon 31 August 2020</div>
+            <div class="main"><p>Exploring python deque and lists</p></div>
+        </div>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/foolscap-list-ordering.html">Foolscap List Ordering</a></h3>
+            </div>
+            <div class="summary-date">Tue 09 October 2018</div>
+            <div class="main"><p>The ordering rules of Foolscap</p></div>
+        </div>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/procedural-villages.html">Procedural Villages</a></h3>
+            </div>
+            <div class="summary-date">Tue 09 October 2018</div>
+            <div class="main"><p>Show procedurally generated villages.</p></div>
+        </div>
+    </div>
+</div>            </div>
           </div>
 
           <div id="left">
@@ -1046,6 +282,45 @@ document.addEventListener('DOMContentLoaded', function() {
 
       <div id="right">
         <div id="rightbody">
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Archive</div>
+                </div>
+                <div class="side">
+                  <div class="sidebody category-parent">
+                    <a href="https://s3bw.github.io/writes/archives.html">
+                      <span>All posts (57)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Categories</div>
+                </div>
+                <div class="side">
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
+                    </div>
+                </div>
+              </div>
 
               <div class="sidewrapper">
                 <div class="sidetitlebody">
@@ -1340,31 +615,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
               </div>
 
-              <div class="sidewrapper">
-                <div class="sidetitlebody">
-                  <div class="sidetitle">Categories</div>
-                </div>
-                <div class="side">
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
-                    </div>
-                </div>
-              </div>
 
             <!--
               <div class="sidewrapper">

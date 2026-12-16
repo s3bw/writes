@@ -14,7 +14,7 @@
 <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        <title>s3bw</title>
+        <title>s3bw - #design</title>
         <link rel="icon" type="image/png" href="https://s3bw.github.io/writes/theme/images/favicon.png" />
         <meta property='og:title' content="s3bw"/>
                 <meta property='og:image' content='https://s3bw.github.io/writes/theme/images/sebastien-at-laptop.jpeg'/>
@@ -49,877 +49,61 @@
 
           <div id="content">
             <div id="blog">
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Thu 10 December 2026</h2>
+<div class="fullbody">
+    <div class="datebody">
+        <h2 class="date">#design</h2>
+    </div>
+    <div class="blogbody">
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/formal-modelling.html">Formal Modelling</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Formal Modelling</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>In 2015 Amazon stated that s3 was handling 1.1 million
-requests per second.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> This service is a key
+            <div class="summary-date">Thu 10 December 2026</div>
+            <div class="main"><p>What is formal modelling and how does it apply to the software we build.
+In 2015 Amazon stated that s3 was handling 1.1 million
+requests per second. This service is a key
 component to many businesses around the world and requires a
 high degree of safeguards and certainty. One way software
 engineers do this is through automating error checking of
-the system's design before implementation.</p>
-<p>Today AI models play a large role in the implementation
-of software, and much of the focus is shifting towards the
-verification of the agent's work. Formal methods
-have become a popular way to scrutinise the system during
-it's design in order to assert various system properties.</p>
-<h3>SAT/SMT Solvers</h3>
-<p>If you've only heard about software engineering through the
-interview hazing you'd believe that they are largely
-crafting algorithms from scratch, however we've had access
-to SAT/SMT solvers for a long time, these solvers rely on how we
-define the problem and automate the <em>solving</em> part.</p>
-<p>I've gone into more detail about these solvers in my post
-about planning a <a href="./seating-charts.html">seating chart at my wedding</a>
-using a solver called <a href="https://github.com/z3prover/z3">z3</a>.</p>
-<p>These solvers have a variety of applications, they are also
-popular for automated error checking and verification. We
-can use them to ensure our system upholds specific
-properties, such as concurrency safety, from the system's
-specification alone.</p>
-<h3>Hardware Verification</h3>
-<p>In August 2026 Jane street released a reverse engineering
-puzzle where contestants had to figure out how a chip works
-given the 3D model of the fabrication. In the end you had to
-figure out that it expected a 121 input sequence and would
-trigger the success out port to be true. A participant was
-able to find the solution by defining the circuit in an SMT
-specification and used z3 to determine the correct 121 bit input
-sequence.</p>
-<p><img alt="Search" src="static/2026-12-10/jane-street-chip.png" /></p>
-<blockquote>
-<p>Such tools are frequently used in hardware verification as
-well, by using the SAT solver to prove whether there exists
-a set of inputs for which a chip will have an undesirable
-output behavior.</p>
-<ul>
-<li><a href="https://blog.janestreet.com/asic-puzzle-results/">asic-puzzle-results</a></li>
-</ul>
-</blockquote>
-<h3>Modelling the problem space</h3>
-<p>A common specification for modelling system behaviour is
-TLA+. This captures a high level representation of
-the sequences and state changes in a new or existing system. We
-can then apply a model checker to determine if there is a
-sequence of events that could lead to undesirable behaviour.</p>
-<p>This is also useful in maintaining the required system properties
-as the system grows and changes are introduced.</p>
-<p>There are a few tools that use the specification and can assert
-various system properties.</p>
-<p><a href="https://docs.tlapl.us/using:tlc:start">TLC</a>:</p>
-<ul>
-<li><strong>Invariants:</strong> Is the system ever in a bad state?</li>
-<li><strong>Deadlocks:</strong> Can the system get stuck with nothing able to happen?</li>
-</ul>
-<p><a href="https://apalache-mc.org/">Apalache</a>:</p>
-<ul>
-<li><strong>Bounded</strong> <strong>invariant</strong> <strong>violations:</strong> Is there a bug within k step?</li>
-<li><strong>Inductive</strong> <strong>invariants:</strong> Is it true forever, proof by induction.</li>
-</ul>
-<h4>TLC</h4>
-<p>In practice we would define what a bad state looks like
-in the system's declaration. For example, we are stating
-below that x being equal to 7 is considered a bad state (an
-invariant).</p>
-<p>The example below shows x instantiated as 0. In each step we
-add 2 while x is less than 6.</p>
-<div class="highlight"><pre><span></span><code><span class="o">----</span> <span class="n">MOUDLE</span> <span class="n">Counter</span> <span class="o">----</span>
-<span class="n">EXTENDS</span> <span class="n">Integers</span>
-
-<span class="n">VARIABLE</span> <span class="n">x</span>
-
-<span class="n">Init</span> <span class="o">==</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">Next</span> <span class="o">==</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">6</span> <span class="o">/</span><span class="err">\</span> <span class="n">x</span><span class="err">&#39;</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>   <span class="err">\</span><span class="o">*</span> <span class="n">guard</span><span class="p">:</span> <span class="n">only</span> <span class="n">step</span> <span class="n">while</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">6</span>
-
-<span class="n">Inv</span> <span class="o">==</span> <span class="n">x</span> <span class="o">#</span> <span class="mi">7</span>                  <span class="err">\</span><span class="o">*</span> <span class="n">checked</span> <span class="n">on</span> <span class="n">every</span> <span class="n">state</span> <span class="n">TLC</span> <span class="n">visits</span>
-</code></pre></div>
-
-<p>When we run this spec through TLC it flags a deadlock
-and shows the steps we should take to replicate the deadlock.
-We can use this output to inform us of new test cases
-or if we need to consider another design if we had no intention
-of hitting deadlocks.</p>
-<div class="highlight"><pre><span></span><code>Finished<span class="w"> </span>computing<span class="w"> </span>initial<span class="w"> </span>states:<span class="w"> </span><span class="m">1</span><span class="w"> </span>distict<span class="w"> </span>state<span class="w"> </span>generated<span class="w"> </span>at<span class="w"> </span><span class="m">2026</span>-11-29<span class="w"> </span><span class="m">13</span>:40:15.
-Error:<span class="w"> </span>Deadlock<span class="w"> </span>reached.
-Error:<span class="w"> </span>The<span class="w"> </span>behavior<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>this<span class="w"> </span>point<span class="w"> </span>is:
-State<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>&lt;Initial<span class="w"> </span>predicate&gt;
-<span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
-
-State<span class="w"> </span><span class="m">2</span>:<span class="w"> </span>&lt;Next<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">9</span><span class="w"> </span>to<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">27</span><span class="w"> </span>of<span class="w"> </span>module<span class="w"> </span>Counter&gt;
-<span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>
-
-State<span class="w"> </span><span class="m">3</span>:<span class="w"> </span>&lt;Next<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">9</span><span class="w"> </span>to<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">27</span><span class="w"> </span>of<span class="w"> </span>module<span class="w"> </span>Counter&gt;
-<span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span>
-
-State<span class="w"> </span><span class="m">4</span>:<span class="w"> </span>&lt;Next<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">9</span><span class="w"> </span>to<span class="w"> </span>line<span class="w"> </span><span class="m">7</span>,<span class="w"> </span>col<span class="w"> </span><span class="m">27</span><span class="w"> </span>of<span class="w"> </span>module<span class="w"> </span>Counter&gt;
-<span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6</span>
-</code></pre></div>
-
-<h4>Apalache</h4>
-<p>TLC is good at capturing bounded state space but can struggle in cases
-where it needs to assign variables from an infinite set of values. This
-is where we can use Apalache.</p>
-<p>Below we define the change of x as any number greater than
-0 (<code>d</code>). Apalache will convert the TLA+ specification to
-SMTLIB2 and use z3 to determine values of d that cause the
-undesirable state (the undesired state in this case: x being equal to 1000003).</p>
-<div class="highlight"><pre><span></span><code><span class="o">----</span><span class="w"> </span><span class="nx">MODULE</span><span class="w"> </span><span class="nx">Jump</span><span class="w"> </span><span class="o">----</span>
-<span class="nx">EXTENDS</span><span class="w"> </span><span class="nx">Integers</span>
-
-<span class="nx">VARIABLE</span>
-<span class="w">    </span><span class="err">\</span><span class="o">*</span><span class="w"> </span><span class="err">@</span><span class="k">type</span><span class="p">:</span><span class="w"> </span><span class="nx">Int</span><span class="p">;</span>
-<span class="w">    </span><span class="nx">x</span>
-
-<span class="nx">Init</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
-<span class="nx">Next</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="err">\</span><span class="nx">E</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="err">\</span><span class="k">in</span><span class="w"> </span><span class="nx">Int</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="p">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="err">\</span><span class="w"> </span><span class="nx">x</span><span class="err">&#39;</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">d</span><span class="w">  </span><span class="err">\</span><span class="o">*</span><span class="w"> </span><span class="nx">add</span><span class="w"> </span><span class="nx">ANY</span><span class="w"> </span><span class="nx">positive</span><span class="w"> </span><span class="nx">amount</span>
-
-<span class="nx">Inv</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="mi">1000003</span>
-</code></pre></div>
-
-<p>Running this specification through TLC we hit a
-non-enumerable quantifier bounds error:</p>
-<div class="highlight"><pre><span></span><code><span class="n">TLC</span><span class="w"> </span><span class="n">encountered</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">non</span><span class="o">-</span><span class="n">enumerable</span><span class="w"> </span><span class="n">quantifier</span><span class="w"> </span><span class="n">bound</span>
-<span class="n">Int</span><span class="o">.</span>
-<span class="n">line</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="n">Jump</span>
-</code></pre></div>
-
-<p>However when passing it through Apalache it identifies an
-invariant violation. (0 being the 1st invariant defined in
-our specification).</p>
-<div class="highlight"><pre><span></span><code><span class="n">State</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="n">invariant</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="n">violated</span>
-<span class="n">Found</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">error</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
-</code></pre></div>
-
-<p>When we inspect the Apalache run violation (see code block
-below) we see that
-x == 1000003 in step 1 of the sequence indicating that
-it’s possible to hit the violation for some value of d in a
-single step.</p>
-<div class="highlight"><pre><span></span><code><span class="o">----</span><span class="w"> </span><span class="n">MODULE</span><span class="w"> </span><span class="n">counterexample</span><span class="w"> </span><span class="o">----</span>
-
-<span class="n">EXTENDS</span><span class="w"> </span><span class="n">Counter</span>
-
-<span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">Constant</span><span class="w"> </span><span class="n">initialization</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
-<span class="n">ConstInit</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TRUE</span>
-
-<span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">Initial</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="p">[</span><span class="n">_transition</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
-<span class="n">State0</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-
-<span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">State1</span><span class="w"> </span><span class="p">[</span><span class="n">_transition</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
-<span class="n">State1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000003</span>
-
-<span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">following</span><span class="w"> </span><span class="n">formula</span><span class="w"> </span><span class="n">holds</span><span class="w"> </span><span class="bp">true</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">violates</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">invariant</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
-<span class="n">InvariantViolation</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000003</span>
-</code></pre></div>
-
-<h4>Software Design</h4>
-<p>These mock examples aim to portray the idea where we
-can capture behaviour and expectations of an existing
-or an evolving system at a high level. Real life examples
-are more complex as shown when modelling the jane street
-semiconductor.</p>
-<p>As coding agents start generating more code, companies
-have decided to rely more on formal modelling to verify
-the software written by the agent.</p>
-<p>A key limitation of these solvers is they can find flaws
-in your design but not your code. So a bug in
-implementation won’t be caught by a solver, however they
-can catch subtle violations introduced by changes to
-your system’s design. This is used to inform how a system
-should evolve and are increasingly useful as the software
-grows as they can capture interactions between parts of
-the system that might not have been considered by the
-engineer or the agent.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Gives You</th>
-<th>Can't give you</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Existing Tests</td>
-<td>Confidence that the usual path works</td>
-<td>Any view of timings nobody has thought of</td>
-</tr>
-<tr>
-<td>Formal Model</td>
-<td>Every ordering of the steps you wrote down checks</td>
-<td>Proof that the real code behaves like the high level model</td>
-</tr>
-<tr>
-<td>The replay on the real code</td>
-<td>Proof that the bug is real or that the model of the system was wrong.</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>Further Reading:</p>
-<ul>
-<li><a href="https://brooker.co.za/blog/2025/12/16/natural-language.html">Brooker on natural language</a></li>
-<li><a href="https://lamport.azurewebsites.net/video/videos.html">Lamport Lectures</a></li>
-</ul>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p><a href="https://cacm.acm.org/research/how-amazon-web-services-uses-formal-methods/#R4">How aws uses formal methods</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-            </div>
+the system's design before implementation.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/design.html">#design</a><a href="https://s3bw.github.io/writes/tag/software.html">#software</a><a href="https://s3bw.github.io/writes/tag/system.html">#system</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Tue 28 April 2026</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/software-design-playbook.html">Software Design Playbook</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Software Design Playbook</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>A PR should never be rejected for architectural decisions.
+            <div class="summary-date">Tue 28 April 2026</div>
+            <div class="main"><p>A PR should never be rejected for architectural decisions.
 When code is written the overall system should have already
-been planned and agreed upon.</p>
-<p>There are two common types of software documents, the
-architectural decision record [ADR] and the software design
-document [SDD]. Companies can combine both or do with only an SDD.
-There's no one size fit all and not all software needs much
-thought.</p>
-<p>Planning software is <a href="./software-is-planning.html">a recurring theme</a>
-on my blog and this article attempts to provide the
-structure to how I plan and design.</p>
-<h3>ADRs</h3>
-<p>Architectural Decision Records are typically how decisions
-are expressed given the context and knowledge at the time.
-<a href="https://martinfowler.com/bliki/ArchitectureDecisionRecord.html">Martin Fowler will</a>
-cover the topic of ADRs better than I.</p>
-<h3>SDDs</h3>
-<p>A Software Design Document is the specification detailing
-the system and the system's intent before it is built in
-order to encourage feedback and catch plot holes early in
-the development cycle of software.</p>
-<p>Other than allowing us to get feedback before commitment
-they are a useful practice for the following reasons:</p>
-<ol>
-<li>
-<p>Discovering knowledge gaps. The practice of planning the
-   system allows us to make an initial pass at realising an
-   idea. The practice can bring to light areas we hadn't
-   noticed and reveal that our logic doesn't make sense
-   on paper.</p>
-</li>
-<li>
-<p>Reflection. We learn over the course of a project
-   and having a document that captures our assumptions at the
-   start provides us with a meaningful document that we may
-   reflect on and identify why we were initially wrong.</p>
-</li>
-<li>
-<p>Prosperity. Systems are often forgotten, having a
-   document that outlines the project's initial stated aims
-   can provide an answer in the future when we ask "why did
-   we do this?" Or someone new to the company asks "why did
-   you build it like this?".</p>
-</li>
-<li>
-<p>Getting buy in. It is tough to convince others of an
-   idea in your head. As soon as it's on paper and
-   there's clear logic to your conviction there will be more
-   willingness of others to support. Projects that stand up
-   well to criticism are also more likely to be convincing
-   and picked up.</p>
-</li>
-</ol>
-<h3>Template</h3>
-<p>These documents depend on the problem they aim to address
-and typically include the following sections:</p>
-<h4>Context</h4>
-<p>Tell the audience the problem
-you aim to solve and why it is important to solve it.
-Generally I define the state of the system at the current
-point in time and expose the gaps it has.</p>
-<p>E.g. users
-are wanting double the portion of donuts, we only have 1 donut
-machine,
-if we buy another donut machine we will be able to serve
-twice as many donuts and multiply our profit by a factor of
-2.</p>
-<h4>Scope</h4>
-<p>Make the limitations clear upfront. Tell the reader what the
-solution is not aiming to solve. The perfect software
-doesn't exist and if we tried to build it we would run out
-of time and runway. Setting boundaries allow us to focus on
-the core problem we aim to solve.</p>
-<p>E.g. The donut machine will not address the users asking for
-apple juice.</p>
-<h4>Proposal</h4>
-<p>Start at a high level and break it down into its components
-in the subsequent sections. When communicating systems we
-must understand that individuals consume information
-differently, some are more visual than others. Knowing this
-we can enrich the document by providing more than a single
-representation of the point we are trying to make.</p>
-<table>
-<thead>
-<tr>
-<th>Representation</th>
-<th>Good For</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Diagram</td>
-<td>flows and relationships</td>
-</tr>
-<tr>
-<td>List</td>
-<td>overviews and sequences</td>
-</tr>
-<tr>
-<td>Prose</td>
-<td>nuance</td>
-</tr>
-<tr>
-<td>Table</td>
-<td>comparisons</td>
-</tr>
-</tbody>
-</table>
-<p>Even if a decision is minor the trade-offs should be tabulated.
-The choice can be obvious but the practice of
-assessing an alternative can reveal better solutions,
-and avoid falling into a Cargo Cult trap.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h4>Rejected Options</h4>
-<p>Avoid designing once, by including the rejected
-options we make this practice clear. Our first idea will not
-always be our best idea<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>.
-Understanding the weaknesses of our rejected options
-can also provide answers to the curious reader.</p>
-<p>If we need to improve the
-system in the future; remembering why we rejected the other
-options may allow us to avoid them when we need to pivot.
-Unless something has changed, we might have a better
-understanding of options in the future and they'll become
-opportunities.</p>
-<h3>Optional Sections</h3>
-<p>These sections don't apply to all software designs, you
-might use all of them on a large document. Smaller changes
-to a system disregard them.</p>
-<h4>Cost</h4>
-<p>Money and time.</p>
-<p>Provide cost and time estimates, these can give other departments
-a head start when considering pricing or capacity.
-Start with estimates or source price pages, something is
-better than nothing when it comes to informing the
-stakeholder of a go/no-go project.</p>
-<p>Cost is not only found in raw compute. There's also the
-ongoing cost of upkeep; ensuring the system is up-to-date. Some systems
-require a member from support staff or an analyst for
-input on a regular basis, these are flagged as operational cost.</p>
-<h4>Risk</h4>
-<p>Address what can go wrong and cover how likely it is to
-happen. On large projects, some risks might not have a
-mitigation but we can address how to measure it and minimise
-it's impact by catching it as early as possible.</p>
-<p>Determining the project's risk comes from experience.
-They range from technical risks like an overview of
-technical short cuts and their cons, to softer
-risks such as the introduction of friction affecting
-product adoption or the consequence of design affecting
-popular perception.</p>
-<!-- - Rationale -->
-
-<h4>Goals</h4>
-<p>Every system should have a goals otherwise it's literally
-pointless,
-without a clear purpose the systems is debt before it gets
-off the ground. This also helps to alleviate scope creep as
-clearly defined goals allows us to cut any work that does
-not achieve the original stated purpose of the system.</p>
-<h4>Milestones</h4>
-<p>Through my experience I have found high level milestones can
-be useful, however if they are inflexible or significantly detailed
-they hold a project back.</p>
-<p>The benefit of high level
-milestones is that it indicates a larger vision for the
-project and the potential long term impact it may have. We
-tend to learn over the course of the project so these should
-be flexible as we are bound to discover things up until the
-release of the first milestone that will impact our initial
-plan.</p>
-<p>Getting feedback from the first users of your system can
-throw your roadmap and milestones in the bin.</p>
-<h3>Deep Dives</h3>
-<p>As a company scales the systems become more complex,
-complexity can also be introduced by regulation and some
-consideration needs to be made before bringing on 3rd party
-providers. To deal with this I have a shortlist to
-assess risks when designing software.</p>
-<p><strong>Certifications</strong> may be required if you are operating in
-specific industries such as healthcare. It's best to know
-upfront that you're integrating with a HIPAA compliant party
-than after the integration has completed. Finding out too
-late can be a huge waste of time.</p>
-<p><strong>Regionally locked data</strong> might be a requirement,
-GDPR, for example, requires explicit consent from an individual
-if their data is going to be transferred across regional
-boundaries. If you are integrating with a 3rd party you may
-need to confirm what regions they are able to operate in.</p>
-<p><strong>Authentication and permissions</strong> are commonly needed if we
-have to limit access to specific users or to subsets of
-users. Determining how permissions are granted
-and how users authenticate can impact the design of our
-systems.</p>
-<p><strong>Localisation</strong> is required by most medium size software
-businesses as they'll operate in more than a single language
-or more than a single currency. Serving multiple geographies
-require these considerations.</p>
-<p><strong>Security audits and assessments</strong> can be required before
-being able to use a provider's service. We should ensure the
-software we use is trustworthy if we are likely to send
-sensitive data.</p>
-<p>These topics may be brought up under our section on risk,
-or during the discussion of trade-offs between solutions.</p>
-<h3>FAQ</h3>
-<p>There are questions that are asked more frequently than
-others, it's always helpful to include them. Even the
-off hand questions that were brought up in passing.
-Good questions can be more interesting than the answer.</p>
-<h3>Feedback</h3>
-<p>Feedback is often an opinion and can come from someone with
-lesser context but more experience. Figure out the quickest
-way to test an opinion. Don't get caught up on addressing
-everything but ensure you de-risk concerns by having a plan
-if their concern becomes a reality or making it easy to roll
-back or having circuit breakers or feature flags.</p>
-<p>As an example a conversation around "this might not scale"
-could be countered with "this might not get a lot of traffic",
-systems don't need to be implemented with scale in mind, but
-they should have an answer that can address scaling if it
-becomes a concern unless you have some concrete evidence
-that it won't be a concern; such as; we don't think this
-will be used often by users but if it does we have a way to
-limit it's usage and have isolated it from the rest of the
-system so that if it starts getting attention it
-won't affect the performance of the whole system.</p>
-<p>Do we always need an SDD?</p>
-<p>One thing that has held true in software is that the earlier
-something is found in the process of developing software the
-easier it is to correct course. Software design documents
-are a way to map out the unknowns and identify blind spots
-in ideas. Not all ideas are complete, sometimes ideas come
-without a solution, we don't want to find ourselves a month
-into development to realise we don't know how the solution
-is actually meant to look.</p>
-<p>Not all changes require deep thought or detailed
-specification. There should be room to explore and learn by
-hacking something together, but the exploration needs the
-bigger picture and the goal. Without purpose we are wasting
-time.</p>
-<p>This article is longer than many of the design documents
-I've written.</p>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p>In the Richard Feynman sense of the phrase we
-fail to look at alternatives in pursuit of a preferred
-conclusion.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-<li id="fn:2">
-<p>This is also brought up by Ousterhout in 'A Philosophy
-of Software Design'&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-            </div>
+been planned and agreed upon.
+A checklist for constructing software design documents.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/design.html">#design</a><a href="https://s3bw.github.io/writes/tag/planning.html">#planning</a><a href="https://s3bw.github.io/writes/tag/software.html">#software</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 19 May 2025</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/scaling-teams-with-cap-theorem.html">Scaling teams with CAP theorem</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Scaling teams with CAP theorem</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>There's no hack to how you hold meetings, it all hinges on
-your organisation structure.</p>
-<p>If you've had enough time writing software you would have
+            <div class="summary-date">Mon 19 May 2025</div>
+            <div class="main"><p>If you've had enough time writing software you would have
 run into the smug lead developer that looks back on
 projects with the benefit of hind-sight and explains Conway's
-Law.</p>
-<blockquote>
-<p>Organizations which design systems are constrained to
-produce designs which are copies of the communication
-structures of these organizations.</p>
-<p>Mr Conway 1967</p>
-</blockquote>
-<p>This motivated me to look at the structure of an
-organisation as a system with it's own trade-offs and
-limitations. If we think about design and
-compartmentalisation in software shouldn't we also be
-applying this to how we structure the teams with-in an
-organisation.</p>
-<p>Time to bring out the neoclassical economist in
-me and start using maths as a metaphor in-order-to explain
-how learning CAP theorem will allow you to scale software
-teams. Most of the motivation has come from my observations
-while working at scaling startups where I've seen teams go
-from being one person to a department and in some cases a
-team staying as one person while the organisation grows
-around them.</p>
-<h3>The Theorem</h3>
-<p>Generally CAP theorem is brought up in interviews
-when discussing trade-offs within a distributed
-system. The idea simplifies a system into three attributes,
-of which you're constrained to pick only 2. After making
-your selection there's a follow up discussion of the pros
-and cons.</p>
-<p>We generalise that databases operate somewhere on these
-lines and understanding these trade-offs can help you decide
-the best solution to fit the system you're designing.</p>
-<h3>Partition tolerance</h3>
-<p>The first attribute is partition tolerance, which is
-typically a given, since you're trying to scale a system
-beyond a single computer or server or database and
-segmentation across multiple machines is needed. This is
-one of the choices that is made for you.
-Now it's up to you to decide between Consistency and
-Availability.</p>
-<h3>Consistency</h3>
-<p>Consistency boils down to all systems <em>"agree"</em> or <em>"see the
-same data"</em> even in the presence of concurrent updates. Among
-databases this involves using distributed transactions or a
-consensus algorithm to ensure a level of consistency.</p>
-<p>Without consistency the system will not be able to agree on
-the appropriate order of each update. If you're
-updating the profile image of a user, other users seeing an
-older profile image temporarily doesn't matter but if you're
-updating a bank balance you'd best be sure the system agrees
-on the order of each transaction, otherwise you might have
-parts of your systems computing different balances.</p>
-<h3>Availability</h3>
-<p>If a client is waiting to see the bank balance because it's
-in the process of being updated this wait time is a
-detriment to availability. In the example of fetching an old
-profile image this makes very little difference to the service
-you're providing so you can forgo consistency in favour of
-availability.</p>
-<p>Essentially availability gives the client access to some
-version of the data at all times, without wait. Ensuring
-every request to the system results in some positive
-response is a prioritisation of availability.</p>
-<h3>Modern CAP Theorem</h3>
-<p>In more contemporary software engineering and in practical
-terms there's more things we can talk about related to CAP.
-One can dig further into each attribute and get a slightly
-more technical discussion around <em>eventual consistency</em>.
-There's also some that argue against a discussion of CAP
-since databases have come far enough that they can deal with
-both availability and consistency in a manner that's good
-enough for most systems.</p>
-<p>I'm not here to get into these weeds, I'd like to offer a
-different application of CAP and apply it to teams.</p>
-<h3>Organisational CAP</h3>
-<p>Applying system thinking to teams isn't new, there's an entire
-book called Team Topologies<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> that defines
-team structural archetypes and how you can use these in an
-organisation to structure optimal output.</p>
-<p>The theory I go into below is more around how a team should
-consider scaling as workload increases and is required to become
-distributed, in a sense, instead of relying on a single person
-to handle operations.</p>
-<p>As with CAP, I use the same three attributes but we'll
-provide new definitions for them since they're being applied
-to the context of a team, remember we will need to pick only
-2 out of the 3.</p>
-<h3>Partition Tolerance</h3>
-<p>As in software this is a given. If we are scaling an
-organisation we can't rely on a single person or a single
-team to become a bottleneck to our production. There's a
-chance this person will become overloaded with work and will
-no longer be able to operate at max capacity. Much like a
-database under significant load.</p>
-<p>We can also consider this as The number of teams you can
-support and still produce output.</p>
-<h3>Availability</h3>
-<p>Much like a system being able to take requests and respond
-without waiting on prior work being completed, which is
-something you'd very much enjoy if this were work being
-given to a team.  Alternatively you can consider it as the
-number of things that can be worked on at one time, if
-you've got spare capacity then you have someone waiting to
-pick up new work as or when it comes in. This team would be
-considered highly available.</p>
-<p>In short this is when they can work (or how much work they
-can achieve).</p>
-<h3>Consistency</h3>
-<p>Consistency in a system is consensus between machines.
-Consistency in an organisation is an agreement on how things
-should be done, or why something should be done. In a one
-person team, one person makes this decision, in a small
-business it doesn't take much for everyone to get up to
-speed and chip in on how something should proceed. However
-things start to get tricky at scale. The more people/parts
-and teams you introduce into the organisation the harder it
-is to find agreement on direction or decisions.</p>
-<p>This is why we have meetings, and when we scale it is
-sometimes important to make sure that there's consensus at
-large, across multiple teams instead of just individuals.</p>
-<p>Everyone needs to have the same context, the same why.
-Unfortunately as you scale an organisation you also need to
-figure out how to propagate context. You can throw money at
-the problem by hiring a specialist for each team, however
-not all companies can afford to do this and so a
-specialist's time needs to be divided between teams in
-order for them to provide their insight.</p>
-<p>We can consider this specialist as a much larger machine,
-the best SSD drives on the market and maxed out memory
-limitations. In reality this could be someone with a ton of
-experience, knows what needs to get done and how to do it.
-We don't have this luxury in cutting edge tech with a lot of
-unknowns and usually you won't find someone that can cover
-many topics deeply which is why there's value in a diverse
-skill set within a team. In most cases we rule out the
-specialist per team.</p>
-<h3>The application of CAP</h3>
-<p>As with a software system we are limited to picking between
-Consistency and Availability, since we want to scale the
-organisation by bringing in more teams so we can ship
-more product out the door.</p>
-<p>Choosing between availability and consistency within a
-team is the same as choosing between workload and context.
-We can increase the context of the team by improving
-communication and introducing more meetings but this comes
-at a cost of availability which will reduce the amount of
-work they're able to output.</p>
-<p>The opposite is also true, you can increase the amount of
-workload they can get through but you sacrifice context.
-Which mean you're getting through a lot of work but the
-work lacks context, so we'd find ourselves doing
-more repeated work across teams and work that is misaligned or
-doesn't meet the requirement because the teams haven't a
-clue on why they're doing it.</p>
-<p>I've seen both extremes, work grinding to a halt as you
-spend more time in meetings than you have time for work and busy
-work being done for no purpose at all but to look busy.</p>
-<p>I understand there's a sentiment at large about not liking
-meetings, however meetings should serve a purpose. In order
-to deliver the best work possible you need context of the
-bigger picture, context of where the solution fits in,
-context of who the end user is and context of what everyone
-else is doing and lastly consensus with how work should be
-done.</p>
-<h3>Scaling an Organisation</h3>
-<p>Typically as a company scales you begin to notice that
-existing solutions or people become bottlenecks. If a single
-team owns or executes a solution they can become inundated
-with requests from other teams. This typically happens when
-context of executing a task is isolated to that one team and
-they've got no capacity to share context. Either that or the
-capability of solving the solution exists only within that
-team. What can happen, and what I've seen, is other teams
-get fed up with waiting for their request to be fulfilled
-and they decide to solve the problem on their own, leading
-to a second system which solves the same work.</p>
-<p><em>Team Topologies</em> defines four fundamental team types,
-however I think it can be simplified to just two. They
-mention Steam-Aligned teams, these are responsible for
-delivery and are generally high business context teams and
-Platform teams which act as an enabling service for the
-stream aligned teams.</p>
-<p>I believe you can have more than one platform team. These
-should be teams responsible for enabling how work gets done.
-To some extent all engineers that build internal tooling are
-actually defining how work gets done, they do their best job
-when they enable other teams to get things done faster,
-independently and without the need to grab context from this
-team or engineers.</p>
-<p>The best way I believe we can solve the Availability vs
-Consistency balance within teams is by shifting the purpose
-of the team from one that just does the work, to being
-responsible for defining how that work should be done.</p>
-<p>With proper instructions or with a self service system you
-enable other teams that are closer to the problem and thus
-have the most context to address the business requirements.</p>
-<p>If a single team is a bottleneck to other teams this might
-be an indication that they need to shift from doing the work
-to enabling the other teams to getting that work done.</p>
-<p>I believe this thinking requires having teams with clear
-purpose and clear context domains, when the domain starts
-getting blurred it's tricker to scale teams as no one person
-can hold the entire context of a large organisation, you need
-to define those context boundaries and define what the
-purpose of each team should be.</p>
-<h3>The Specialist</h3>
-<blockquote>
-<p>Expertises scales better</p>
-<p>Software Engineering at Google</p>
-</blockquote>
-<p>Instead of requiring a specialist per team we can have a team
-of specialists that focus on how our stream aligned teams
-serve themselves. This avoids having business focused
-product teams communicating their needs and their
-context to a team that is focused on serving an internal
-problem. If these specialists had to listen to all product
-teams they would quickly burn-out from all the meetings
-they're attending. This is why we'd need to draw the context
-boundaries around the specialists and have them focus on a self
-service system that's highly available to enable the product
-teams.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h3>Further Reading</h3>
-<ul>
-<li><a href="https://d1wqtxts1xzle7.cloudfront.net/45478461/Brewers_Conjecture_Feasibility.pdf?1462800469=&amp;response-content-disposition=inline%3B+filename%3DBrewers_Conjecture_and_the_Feasibility_o.pdf&amp;Expires=1600706653&amp;Signature=fH93sySR0CDCI2JPsHRyG44-w6fNfUF0pOco18hM5zbYm1AtuzsG7fzFZwXTjJKkrAoElKh53uWi03ip2mS~0hzrew2MLufiBCOtzTfXyxuWJOmyaz-rcikND1fsukIKRS3VucnXewHweBISBqq1Ps-etUtbGJDBQe-xOfU24TguSO-Q218fgPek8UHkOY8LtlzCmGROaZF7jWK58m4j10Uky~QaLlqcvAg4qRy0HT8CBEbXE80XUdf8Ffjz1vnGdV-0mRKsJyAkjP0XGkxqg7BD2EU4UGFq8zKHz9Zdx71xLWdpcsnhDl16uaOxF0DpYtYSsVLDFKuTBbhL19tteA__&amp;Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA">Brewers Conjecture and the Feasibility</a></li>
-<li><a href="https://mwhittaker.github.io/blog/an_illustrated_proof_of_the_cap_theorem">A summary of the proof of CAP</a></li>
-</ul>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p>Which I've read.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-<li id="fn:2">
-<p>I think businesses get team balance wrong all the time, most
-of the time this is caused by the assumption that the
-organic formation of the company will be most efficient but
-it takes a level of bravery to call out a larger structural
-issue in an org. It also take some buy in from the rest of
-the company&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-            </div>
+Law.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/design.html">#design</a><a href="https://s3bw.github.io/writes/tag/organisation.html">#organisation</a><a href="https://s3bw.github.io/writes/tag/software.html">#software</a><a href="https://s3bw.github.io/writes/tag/theory.html">#theory</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Thu 11 October 2018</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/iterator-design-pattern.html">Iterator Design Pattern</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Iterator Design Pattern</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>Before I started reading <a href="https://en.wikipedia.org/wiki/Design_Patterns">the gang of
-4</a>
-["Go4"],
-I was convinced I would not need an
-<a href="https://en.wikipedia.org/wiki/Iterator_pattern">iterator</a>.
-After all, in python, they are already implemented:</p>
-<div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">]</span>
-
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">x</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-</code></pre></div>
-
-<p>In the frame of <em>python lists</em> as aggregate objects, the
-intent of an iterator is satisfied.</p>
-<blockquote>
-<p>Provide a way to access the elements of an
-aggregate object sequentially without exposing
-its underlying representations.</p>
-</blockquote>
-<h3>Displaying notes</h3>
-<p>Here I explain, how the iterator became my favourite design
-pattern.</p>
-<p>I have written about <a href="https://s3bw.github.io/writes/foolscap-list-ordering.html">representation
-of lists before</a>,
-and I don't think this will be my last time. When
-implementing the drop-downs in
-<a href="https://github.com/foxyblue/foolscap">foolscap</a>
-to allow a user to see sections contained in their note,
-I ran into an issue of complexity where I had blocks
-of conditionals dictating what should be displayed
-to a user. I wanted the user to have an indication
-that a note contains sections, and for them to be
-able to toggle a drop-down to see each section.
-Similar to:</p>
-<div class="highlight"><pre><span></span><code><span class="w"> </span><span class="o">(</span>+<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>circleci<span class="w">  </span><span class="p">|</span>
-<span class="w">     </span><span class="p">|</span><span class="w"> </span>docker<span class="w">    </span><span class="p">|</span>
-</code></pre></div>
-
-<p>Where my <code>"circleci"</code> note would contain sections
-and the <code>"docker"</code> note does not. Then expanding:</p>
-<div class="highlight"><pre><span></span><code><span class="w"> </span>&lt;-&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>circleci<span class="w">  </span><span class="p">|</span>
-<span class="w">  </span>└─<span class="w"> </span><span class="p">|</span><span class="w"> </span>-workflow<span class="w"> </span><span class="p">|</span>
-<span class="w">     </span><span class="p">|</span><span class="w"> </span>docker<span class="w">    </span><span class="p">|</span>
-</code></pre></div>
-
-<p>This is where I realised the abstraction power of an
-iterator, And I could hide the collapsed sections
-behind an <code>"if"</code> conditional in an iterator.</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Menu</span><span class="p">:</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">visible</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Yield the next appropriate item for display.&quot;&quot;&quot;</span>
-        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
-            <span class="k">yield</span> <span class="n">item</span><span class="o">.</span><span class="n">title</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s1">&#39;expand&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">item</span><span class="o">.</span><span class="n">expand</span><span class="p">:</span>
-                <span class="k">for</span> <span class="n">sub_item</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">sub_items</span><span class="p">:</span>
-                    <span class="k">yield</span> <span class="n">sub_item</span><span class="o">.</span><span class="n">title</span>
-</code></pre></div>
-
-<p>Supporting further traversal policies in my <code>Menu</code>
-class is straightforward, and
-drawing becomes absurdly simplified:</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="n">menu</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Draw all viewable menu items.&quot;&quot;&quot;</span>
-    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">menu</span><span class="o">.</span><span class="n">visible</span><span class="p">():</span>
-        <span class="n">draw_item</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-</code></pre></div>
-
-<p>After this I thought of a more complex <strong>aggregate</strong>
-structure that I could traverse, <a href="https://github.com/foxyblue/DesignPatterns/blob/master/design_patterns/behavioral/tree_iterator.py">like a tree depth
-first</a>.</p>
-<p>Realising the abstraction strength of the
-iterator, one finds its definition of intent far
-more compelling.</p>
-<blockquote>
-<p>Provide a way to access the elements of an
-aggregate object sequentially without exposing
-its underlying representations.</p>
-</blockquote>
-                </div>
-            </div>
+            <div class="summary-date">Thu 11 October 2018</div>
+            <div class="main"><p>Talk about my favourite design pattern</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/code.html">#code</a><a href="https://s3bw.github.io/writes/tag/design.html">#design</a><a href="https://s3bw.github.io/writes/tag/patterns.html">#patterns</a>            </div>
         </div>
-
-
-            </div>
+    </div>
+</div>            </div>
           </div>
 
           <div id="left">
@@ -1019,6 +203,45 @@ its underlying representations.</p>
 
       <div id="right">
         <div id="rightbody">
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Archive</div>
+                </div>
+                <div class="side">
+                  <div class="sidebody category-parent">
+                    <a href="https://s3bw.github.io/writes/archives.html">
+                      <span>All posts (57)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Categories</div>
+                </div>
+                <div class="side">
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
+                    </div>
+                </div>
+              </div>
 
               <div class="sidewrapper">
                 <div class="sidetitlebody">
@@ -1313,31 +536,6 @@ its underlying representations.</p>
                 </div>
               </div>
 
-              <div class="sidewrapper">
-                <div class="sidetitlebody">
-                  <div class="sidetitle">Categories</div>
-                </div>
-                <div class="side">
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
-                    </div>
-                </div>
-              </div>
 
             <!--
               <div class="sidewrapper">

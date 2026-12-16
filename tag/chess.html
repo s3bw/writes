@@ -14,7 +14,7 @@
 <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        <title>s3bw</title>
+        <title>s3bw - #chess</title>
         <link rel="icon" type="image/png" href="https://s3bw.github.io/writes/theme/images/favicon.png" />
         <meta property='og:title' content="s3bw"/>
                 <meta property='og:image' content='https://s3bw.github.io/writes/theme/images/sebastien-at-laptop.jpeg'/>
@@ -49,402 +49,38 @@
 
           <div id="content">
             <div id="blog">
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 19 January 2026</h2>
+<div class="fullbody">
+    <div class="datebody">
+        <h2 class="date">#chess</h2>
+    </div>
+    <div class="blogbody">
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/chess-programming-moving.html">Chess Programming - Moving</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Chess Programming - Moving</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>Attempts to create an automatic chess calculator
+            <div class="summary-date">Mon 19 January 2026</div>
+            <div class="main"><p>Attempts to create an automatic chess calculator
 date back to 1913. Chess engine software has had many
-optimisations and many minds involved in its evolution.</p>
-<p>Last year I wrote on how chess programs track the
+optimisations and many minds involved in its evolution.
+Last year I wrote on how chess programs track the
 position of every piece. This article is a slice of the
 chess engine research I compiled when constructing my own
 chess AI and covers how a chess engine resolves where a
-piece can move on the board.</p>
-<p>You can<a href="https://s3bw.github.io/seafish/">play against that chess engine here.</a></p>
-<h3>Bit Operations</h3>
-<p>So far we've covered how to use a 64 bit integer to track the
-positions of each piece and we've covered how to use bit
-operations to determine their type and colour.</p>
-<p>Now the goal is to compute a 64 bit int that
-represents the potential positions that a piece can either
-move-to or attack. This number is called the "moveboard".</p>
-<p>If we have a moveboard for a particular piece we can <code>&amp;</code> the
-positions of the opposing pieces in order to get attacking
-positions and we can subtract the positions of all pieces in
-order to avoid moving a piece to an occupied position.</p>
-<p>If we simplify this to a single position on the board.
-Given that we are able to move to this position, i.e. the
-moveboard is <code>1</code>, and if we consider it occupied by the
-opposition, i.e. having a variable called "theirs"
-being <code>1.</code></p>
-<p>Computing the attacks is determined by doing the following:</p>
-<div class="highlight"><pre><span></span><code>&gt;&gt;&gt; moveboard &amp; theirs
-1
-</code></pre></div>
-
-<p>This tells us the position is a valid attack. If the
-opposition does not occupy that position (<code>theirs == 0</code>).
-Computing for attacks would result in <code>0</code>. There's nothing
-to attack.</p>
-<p>To compute valid moves, if theirs is <code>0</code> and ours is <code>1</code>, we
-do the following:</p>
-<div class="highlight"><pre><span></span><code>&gt;&gt;&gt; moveboard &amp; ~(theirs | ours)
-0
-</code></pre></div>
-
-<p>This indicates that we can't move to this position. If the
-result was 1 then it would be empty and it would be a valid
-position for our piece to move. If we use 64 bit integer
-instead of a single bit, as shown in the example, the
-processor can determine the valid moves and attacks across
-the entire board in a single operation.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h3>Pawns</h3>
-<p>There's an edge case with pawns however, they do not use a
-<code>moveboard</code> to determine the valid moves and attacks as
-the positions a pawn may attack are different to where it
-may move. Despite this they are still relatively simple.</p>
-<p>Given a pawn in the middle of the board we only need to
-shift it up to determine its set of moves and after
-subtracting occupied positions we can determine if the
-pawn can move ahead or not.</p>
-<div class="highlight"><pre><span></span><code><span class="gh">#</span> Shifting up
-pawn_position &gt;&gt; 8
-</code></pre></div>
-
-<p><img alt="Pawn Move" src="static/2026-01-19/moving-pawn.gif" /></p>
-<p>To determine if that pawn can attack we shift the pawn
-twice, "up and left" as well as "up and right". We then
-check to see if the opposition occupies these positions,
-this will determine valid attacks for the pawn.</p>
-<div class="highlight"><pre><span></span><code><span class="gh">#</span> Shifting &quot;up &amp; left&quot; as well as &quot;up &amp; right&quot;
-pawn_position &gt;&gt; 7 &amp;&amp; pawn_position &gt;&gt; 9
-</code></pre></div>
-
-<p><img alt="Pawn Attack" src="static/2026-01-19/attacking-pawn.gif" /></p>
-<h3>Knights</h3>
-<p>Things get more interesting when we compute valid moves
-and attacks for a knight, but how does a knight move?</p>
-<iframe src="https://www.youtube.com/embed/wfDCLEAU9hE?si=1DhNyzUjDv5RdI1_&amp;start=14" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<p>The knight is interesting because it's the only piece that
-is unrestricted by the position of other pieces. I.e. it can jump
-over pieces to get to where it wants to go. A knight in the
-centre of the board can move to the following locations:</p>
-<p><img alt="Knights Move" src="static/2026-01-19/knights-move.gif" /></p>
-<p>If we had a
-knight sitting on the <code>i</code>th index represented by the "<code>bitboard</code>"
-variable we can compute the moveboard for the knight by doing the
-following shifts:</p>
-<div class="highlight"><pre><span></span><code>(
-    ((bitboard &amp; NOT_H_FILE) &gt;&gt; 15)
-    | ((bitboard &amp; NOT_A_FILE) &gt;&gt; 17)
-    | ((bitboard &amp; NOT_GH_FILE) &gt;&gt; 6)
-    | ((bitboard &amp; NOT_AB_FILE) &gt;&gt; 10)
-    | ((bitboard &amp; NOT_H_FILE) &lt;&lt; 17)
-    | ((bitboard &amp; NOT_A_FILE) &lt;&lt; 15)
-    | ((bitboard &amp; NOT_GH_FILE) &lt;&lt; 10)
-    | ((bitboard &amp; NOT_AB_FILE) &lt;&lt; 6)
-)
-</code></pre></div>
-
-<p>There are four knights on a chess board, so this calculation
-would need to be done 4 times for every new board state.
-Since the performance of a chess engine is largely
-determined by how far into the future it can look, reducing
-the number of calculations on each board state can
-enable the engine to perform a deeper search.</p>
-<p>To avoid these computations, we can simply pre-compute
-the moveboard for every square on the chess board before
-the game begins. We can then provide the engine with a
-lookup table, mapping all positions to their moveboard.
-Avoiding the overhead of computing them during the game.</p>
-<h3>Sliding</h3>
-<p>We also do this for the sliding pieces on a chess
-board. The rooks,
-bishops and queens move in a way that are considered
-as sliding.</p>
-<p>Again we pre-compute all these positions and store
-the result in a map, however this isn't the final moveboard
-for sliding pieces.</p>
-<p><img alt="Sliding Moves" src="static/2026-01-19/sliding-moves.gif" /></p>
-<p>Pieces closer to a sliding piece block its path and unlike
-the knight sliding pieces can't jump over these
-obstructions. So the resulting bitmask can't be used to
-determine the valid moves and attacks on its own.</p>
-<p>The bitmask is used to identify the potential blockers
-along a sliding piece's direction of movement. Indicated in
-orange below:</p>
-<p><img alt="Rook Attack" src="static/2026-01-19/rook-attacks.gif" /></p>
-<p>Once we have identified the potential blockers we use this
-value to map to the final moveboard. This allows us
-to look up any moveboard using all combinations of potential
-blockers during the game and avoids having to shift the
-piece's position along its sliding axis for every new board
-state.</p>
-<p><img alt="Sliding Hash" src="static/2026-01-19/sliding-hash.gif" /></p>
-<p>As explained we can use a moveboard to compute the
-attacking positions (<code>moveboard &amp; theirs</code>). As well as the
-valid positions for moving (<code>moveboard &amp; ~(theirs|ours)</code>).</p>
-<p>In summary the following steps are needed to find the
-attacking positions and moving positions for a rook:</p>
-<ol>
-<li>Given the rook's position lookup the bitmask of an
-   unobstructed rook. <code>(index -&gt; bitmask)</code></li>
-<li>Use the unobstructed bitmask to find potential
-   blockers given all the pieces on the board. <code>(bitmask &amp;
-   (theirs|ours))</code></li>
-<li>Using the locations of all the blockers lookup the final
-   moveboard for the rook. <code>(blockers -&gt; moveboard)</code>.</li>
-</ol>
-<p>Computing potential blockers can be simplified as there
-are positions on the board that would never block a sliding
-piece. Such as positions on the edge of the board.</p>
-<p>Given a rook in
-any of the positions indicated in red we can ignore
-positions in black as having "potential blockers".</p>
-<p><img alt="Sliding Edges" src="static/2026-01-19/sliding-edges.gif" /></p>
-<p>This reduces the overall number of potential blocker
-combinations we need to consider, improving the engine's
-start-up time and memory footprint.</p>
-<p>We do the same for bishops, except these potential blockers
-are computed diagonally and finally we compute the moveboard
-for the queens by combining the outcomes of the rook and the
-bishop.</p>
-<h3>Playing Chess</h3>
-<p>Now that we are able to compute the set of possible moves
-and attacks for each piece on the chessboard. Picking a
-piece at random and picking one of the positions from it's
-set of move and set of attacks will allow a computer to play
-against us.</p>
-<p>This chess engine would still make illegal moves. To play a
-<em>legal</em> game of chess we would need to consider if the king
-is in check or if moving a piece might result in your own
-king being in check.</p>
-<p>Finally; in-order-to implement all legal chess moves
-we would need to extend our move sets to include pushing the pawn
-twice when it is on its starting position, en passant and the
-ability to castle your king.</p>
-<p>It might be more interesting, however, to dive into how a
-chess engine evaluates the board state so that it can make
-an informed decision when it moves a chess piece.</p>
-<!-- We can probably end it here?
-### Betweens
-
-There's one final hash map to pre-compute, and this one
-requires a little deeper knowledge of chess.
-
-In chess we have pieces that are considered _pinned_ when
-moving that piece will result in the king being under
-threat. You can imagine this if your pawn is sitting
-between your king and their rook. If you move your pawn out
-of the way this would leave their rook attacking your king,
-thus this is not a valid move.
-
-In order to discover that a piece is pinned we pre-compute
-the mask of all tiles between any two tiles on the board. We
-can then retrieve a bitboard representing the space between
-the rook and the king and determine if exactly a single
-piece is situated on this bitboard we say that it is pinned.
-
--->
-
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p>Assuming you have a 64 bit processor.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-            </div>
+piece can move on the board.</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/chess.html">#chess</a><a href="https://s3bw.github.io/writes/tag/software.html">#software</a>            </div>
         </div>
-
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 17 March 2025</h2>
+        <div class="summary">
+            <div class="titlebody">
+                <h3 class="title"><a href="https://s3bw.github.io/writes/chess-programming-bitboards.html">Chess Programming - Bitboards</a></h3>
             </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Chess Programming - Bitboards</font>
-                    </h3>
-                </div>
-                <div class="main">
-                    <p>While exploring an <a href="https://github.com/kitao/pyxel">interesting game
-engine</a> which
-compiles python code to WASM; I thought, there's no better
-way to have fun than to write a chess engine. This was the
-start of a one month long project which led me to create
-my own chess AI.</p>
-<p>Chess programming is a topic that has been written about
-extensively, it has been a proving ground for some of
-the first AI researchers and even today it is still used as
-a benchmark for techniques in <a href="https://github.com/google-deepmind/searchless_chess">applied research.
-</a></p>
-<p>This article is the first part in a series of three in which
-I attempt to distill some insight into the application of
-algorithms in software, namely chess programming. In the
-hopes that it may inspire how you approach solving similar
-problems in the future.</p>
-<h3>Bit Operations</h3>
-<p>If you've ever done some leetcoding or any other live
-algorithm style interview prep in software engineering you
-might have come across the odd question on bit operations
-and wondered if you'll ever need to actually do these in
-your day to day job. I'm not here to answer that, but I am
-here to show you how it applies to chess programming.</p>
-<p>Firstly what are bit operations:</p>
-<blockquote>
-<p>a bitwise operation operates on a bit string, a bit array
-or a binary numeral at the level of its individual bits.
-It is a fast and simple action, basic to the higher-level
-arithmetic operations and directly supported by the processor.</p>
-<p><a href="https://en.wikipedia.org/wiki/Bitwise_operation">Wikipedia</a></p>
-</blockquote>
-<p>Essentially bitwise operations are physical operations that
-are embedded into the processor, they consist of your logical
-AND, OR, XOR and bit shifts. The mathematical operations that
-you're familiar with (such as Add, Subtract etc.) are all
-built upon bitwise operations.</p>
-<p>Here's an example of a <code>NOT</code> operation:</p>
-<div class="highlight"><pre><span></span><code>NOT 0111  (decimal 7)
-  = 1000  (decimal 8)
-</code></pre></div>
-
-<p>And an example of an <code>AND</code> operation:</p>
-<div class="highlight"><pre><span></span><code>    1010 (decimal 5)
-AND 1100 (decimal 12)
-  = 1000 (decimal 8)
-</code></pre></div>
-
-<p>We can see these operations supported in python:</p>
-<div class="highlight"><pre><span></span><code>&gt;&gt;&gt; 0b1100 &amp; 0b1010
-8
-&gt;&gt;&gt; bin(0b1100 &amp; 0b1010)
-&#39;0b1000&#39;
-</code></pre></div>
-
-<p>There's two ways we can shift bits. (Left and right) Here's
-an example in python:</p>
-<div class="highlight"><pre><span></span><code>&gt;&gt;&gt; # Left
-&gt;&gt;&gt; bin(0b0010 &lt;&lt; 1)
-&#39;0b100&#39;
-
-&gt;&gt;&gt; # Right
-&gt;&gt;&gt; bin(0b0010 &gt;&gt; 1)
-&#39;0b1&#39;
-</code></pre></div>
-
-<p>Explaining how the processor does addition is out of scope
-of this blog post, but put together some of these bit
-operators and you've got yourself a function that can do
-addition.</p>
-<h3>Bitboards</h3>
-<p>Back to the chess:</p>
-<p>We are doing all of this essentially to get as close to the
-processor as possible, since we want the most performance
-out of a computer as we can by avoiding any unnecessary
-operations.</p>
-<p>In chess programming we will use a single number to keep
-track of all the positions of pieces on the board. This is
-what we call a <em>"bitboard"</em>. We will have a few bitboards
-to maintain the game's state. The first one will be 'board'
-which tracks <strong>all</strong> the pieces. At the start of the game
-this number will be: <code>0xFFFF00000000FFFF</code>. Which is
-hexadecimal for <code>18446462598732906495</code>. If we print the
-binary form of this number and format it over 8 rows we get
-the following:</p>
-<div class="highlight"><pre><span></span><code> Bitboard:
-
-8  1 1 1 1 1 1 1 1
-7  1 1 1 1 1 1 1 1
-6  0 0 0 0 0 0 0 0
-5  0 0 0 0 0 0 0 0
-4  0 0 0 0 0 0 0 0
-3  0 0 0 0 0 0 0 0
-2  1 1 1 1 1 1 1 1
-1  1 1 1 1 1 1 1 1
-   a b c d e f g h
-</code></pre></div>
-
-<p>There are a few other bitboards to track during a game of
-chess. There will be 2 boards for each colour (white and
-black). And there will be a bitboard for each type (6).
-Which gives us a total of 9 bitboards, or 9 numbers to cover
-the entire game state of chess. Here's two more examples of
-bitboards, one for pawns and one for white pieces:</p>
-<div class="highlight"><pre><span></span><code>&gt;&gt;&gt; pawns = 0x00FF00000000FF00
-&gt;&gt;&gt; white = 0x000000000000FFFF
-</code></pre></div>
-
-<p>Now we can uses these three numbers to give us the answer
-to some questions for example; Where are all the white pawns?</p>
-<div class="highlight"><pre><span></span><code>&gt;&gt;&gt; board &amp; pawns &amp; white
-65280
-
- Bitboard (65280):
-
-8  0 0 0 0 0 0 0 0
-7  0 0 0 0 0 0 0 0
-6  0 0 0 0 0 0 0 0
-5  0 0 0 0 0 0 0 0
-4  0 0 0 0 0 0 0 0
-3  0 0 0 0 0 0 0 0
-2  1 1 1 1 1 1 1 1
-1  0 0 0 0 0 0 0 0
-   a b c d e f g h
-</code></pre></div>
-
-<p>During a game of chess you'll use these to calculate which
-pieces are under attack. (e.g. given:
-<code>knightsmove &amp; theirpieces</code> the result will be <code>0</code> if
-there's no piece under threat). We can also use these
-bitboards workout where the valid moves are with
-<code>moves &amp; ~board</code>. (Moves and not board).</p>
-<p>A chess AI that's looking 4 moves ahead will have ~5mil
-positions to consider, so having these operations done on a
-low level can help boost the performance of the software.
-The more you squeeze out of performance the more accurate
-your chess AI will be, because this improves it's ability to
-look into the future.</p>
-<h3>Beyond Chess</h3>
-<p>In summary learning about how bitboards are applied to chess
-programming has allowed me to understand how bit operations can
-be applied practically in software. Before I dived into
-learning how chess is programmed I had only imagined keeping
-track of the board state using several objects and an array,
-however I now see there's more than one way to crack an egg;
-the board state egg.</p>
-<p>I hope the article helps to providing insight into practical
-applications of bit operators and leaves them to be
-considered as valuable for solving technical problems or at
-least reminds software engineers that we have them in our
-toolbelt.</p>
-<h3>Further Reading</h3>
-<ul>
-<li><a href="https://github.com/official-stockfish/Stockfish">Stockfish</a></li>
-<li><a href="https://www.chessprogramming.org/Main_Page">Chess Programming</a></li>
-</ul>
-                </div>
-            </div>
+            <div class="summary-date">Mon 17 March 2025</div>
+            <div class="main"><p>An explanation of bitboard in chess programming</p></div>
+            <div class="summary-tags">
+<a href="https://s3bw.github.io/writes/tag/chess.html">#chess</a>            </div>
         </div>
-
-
-            </div>
+    </div>
+</div>            </div>
           </div>
 
           <div id="left">
@@ -544,6 +180,45 @@ toolbelt.</p>
 
       <div id="right">
         <div id="rightbody">
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Archive</div>
+                </div>
+                <div class="side">
+                  <div class="sidebody category-parent">
+                    <a href="https://s3bw.github.io/writes/archives.html">
+                      <span>All posts (57)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sidewrapper">
+                <div class="sidetitlebody">
+                  <div class="sidetitle">Categories</div>
+                </div>
+                <div class="side">
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
+                    </div>
+                    <div class="sidebody category-parent">
+                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
+                    </div>
+                </div>
+              </div>
 
               <div class="sidewrapper">
                 <div class="sidetitlebody">
@@ -838,31 +513,6 @@ toolbelt.</p>
                 </div>
               </div>
 
-              <div class="sidewrapper">
-                <div class="sidetitlebody">
-                  <div class="sidetitle">Categories</div>
-                </div>
-                <div class="side">
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/ai.html">ai</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/algorithms.html">algorithms</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/career.html">career</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/engineering.html">engineering</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/leadership.html">leadership</a>
-                    </div>
-                    <div class="sidebody category-parent">
-                        <a href="https://s3bw.github.io/writes/category/life.html">life</a>
-                    </div>
-                </div>
-              </div>
 
             <!--
               <div class="sidewrapper">
