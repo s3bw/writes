@@ -1,5 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/all.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-15T11:59:00+00:00</updated><entry><title>Buying a train</title><link href="https://s3bw.github.io/writes/buying-a-train.html" rel="alternate"/><published>2026-12-15T11:59:00+00:00</published><updated>2026-12-15T11:59:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-15:/writes/buying-a-train.html</id><summary type="html">&lt;p&gt;What exists in the world of model trains?
+<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/all.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-16T11:45:00+00:00</updated><entry><title>Leading Fitness</title><link href="https://s3bw.github.io/writes/leading-fitness.html" rel="alternate"/><published>2026-12-16T11:45:00+00:00</published><updated>2026-12-16T11:45:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-16:/writes/leading-fitness.html</id><summary type="html">&lt;p&gt;Fitness functions for teams&lt;/p&gt;</summary><content type="html">&lt;p&gt;The people that lead successful teams seem to develop their
+own heuristics for good leadership. These leadership philosophies
+grow and take shape over the course of a career.&lt;/p&gt;
+&lt;p&gt;They generally aim to identify the core
+characteristics of successful teams as well as provide a way
+to determine how we may improve a team's outcomes.&lt;/p&gt;
+&lt;p&gt;In software we use architectural fitness functions to assert
+the properties of our system. We also use them to measure
+the system's alignment to our goals. In the same way we use
+these fitness functions we can develop ways to assert and
+measure our team's alignment with the goals of an
+organisation.&lt;/p&gt;
+&lt;p&gt;I call these leadership fitness functions.&lt;/p&gt;
+&lt;h3&gt;Fitness functions in software&lt;/h3&gt;
+&lt;p&gt;The book &lt;a href="https://www.goodreads.com/en/book/show/35755822-building-evolutionary-architectures"&gt;Building Evolutionary
+Architectures&lt;/a&gt;
+defines architectural fitness functions as:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;An architectural fitness function provides an objective
+integrity assessment of some architectural
+characteristic(s).&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;For example we may wish to protect the characteristic of our
+system being low latency, therefore we have an objective
+check: p95 is under 200ms.&lt;/p&gt;
+&lt;p&gt;We can apply this check in a number of areas; we can gate
+deployments by measuring the latency of synthetic traffic in
+a staging environment before promoting the change to
+production. We can also continuously monitor the latency in
+production traffic and be alerted when we see an increase.&lt;/p&gt;
+&lt;h3&gt;Fitness functions in leadership&lt;/h3&gt;
+&lt;p&gt;When it comes to people it can be harder to make objective
+measurements for a team's characteristics.&lt;/p&gt;
+&lt;p&gt;I once asked a pub owner how they determine if they are doing
+a good job with leading their staff and how they determine
+if things are going well or not. To which they responded
+saying that they tend to rely on the Maslow's Hierarchy of
+Needs. The idea is that once people are satisfied at one
+level in the hierarchy they tend to move to the next level
+of the hierarchy.&lt;/p&gt;
+&lt;p&gt;So if the staff are forming strong bonds
+and relationships with each other they would infer that the
+staff are satisfied in areas of physiological needs (survival
+basics like food and shelter) and safety needs (health,
+financial stability and job security). When the atmosphere
+isn't producing a sense of belonging it is time to step in
+and investigate any underlying frustrations.&lt;/p&gt;
+&lt;p&gt;Are staff forming bonds? Is used as the observable proxy when
+it comes to understanding the health of their team.&lt;/p&gt;
+&lt;h3&gt;Team characteristics&lt;/h3&gt;
+&lt;p&gt;There are two characteristics determining success that I
+place importance on which feed into my leadership
+philosophy and I use similar fitness functions in order
+to ensure they are being fulfilled. They are:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Context&lt;/li&gt;
+&lt;li&gt;Purpose&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;We all need a sense of context, where we fit into the larger
+system and where we stand in relation to our goals.&lt;/p&gt;
+&lt;p&gt;We all need a sense of purpose, without it we don't know how
+our contributions make a difference and we won't
+understand the role we play in the team.&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;In order to determine the fitness of my teams I ask myself
+questions at the beginning of each week that are related to
+these core characteristics. It is my job to make sure I
+know the answers to these questions, when I don't know the
+answer there's a chance that someone in my team doesn't know
+either.&lt;/p&gt;
+&lt;p&gt;Questions such as; Do I know what we are working on? Do I
+know what everyone in the team is working on?
+How does the organisation feel about our team? Who affects
+the work being planned for our team? What work should we be
+doing? Is there anyone that isn't in the room that should
+be?&lt;/p&gt;
+&lt;p&gt;Not knowing the answers to these questions can identify when
+context or purpose is missing. Once I know the answers I
+will routinely remind the team weekly in stand up to raise
+awareness and their sense of purpose, this allows them to
+rely on me for context gathering, they'll know everything
+they need to know - leaving them focused and
+motivated on getting the work done.&lt;sup id="fnref:2"&gt;&lt;a class="footnote-ref" href="#fn:2"&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;To measure how the team is doing the act of discovering
+these answers as well as asking my team members in one to
+ones allows me to determine if our work is having an impact
+across the organisation as well as helps me identify if
+there are any blind spots of context among the team.&lt;/p&gt;
+&lt;h3&gt;Conclusion&lt;/h3&gt;
+&lt;p&gt;Without first establishing and building a philosophy of how
+to lead and operate a team it can be hard to know where to
+begin. Once we have some leadership heuristics we can begin
+to make assertions about the team's fitness and create
+structures that feeds the most important information
+directly into the team.&lt;/p&gt;
+&lt;p&gt;By working to gather answers about the context and purpose
+for my team I identify when context hasn't reached them and
+ensure we are all on the same page.&lt;/p&gt;
+&lt;div class="footnote"&gt;
+&lt;hr /&gt;
+&lt;ol&gt;
+&lt;li id="fn:1"&gt;
+&lt;p&gt;There is a third point that is developed within the
+team or is required to be passed to new members which is
+typically the &lt;em&gt;how&lt;/em&gt; as in, &lt;em&gt;how are we going to achieve
+our goal&lt;/em&gt;.&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:2"&gt;
+&lt;p&gt;A team's lead shouldn't be the point where information
+is collected and distributed but they should setup
+structures that allows the information to be
+distributed effectively. It's often a weakness of people that are in
+meetings all the time to forget that other members of
+the team could be hearing something for the first time.
+You develop a better understanding if you're in the
+first discussion about something and hand offs are a big
+hill to climb so why would you structure a middle layer
+of initial discussions with constant hand offs. You also
+get overwhelmed as soon as that work is fanned out.
+There's
+a bit more nuance here than I can fit into a paragraph.&amp;#160;&lt;a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</content><category term="leading"/><category term="teams"/><category term="software"/><category term="collaboration"/></entry><entry><title>Buying a train</title><link href="https://s3bw.github.io/writes/buying-a-train.html" rel="alternate"/><published>2026-12-15T11:59:00+00:00</published><updated>2026-12-15T11:59:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-15:/writes/buying-a-train.html</id><summary type="html">&lt;p&gt;What exists in the world of model trains?
 There are a few things I've brought back as souvenirs from
 Japan, one that I am most excited about is my model
 train. There were several hours spent looking at shelves of
