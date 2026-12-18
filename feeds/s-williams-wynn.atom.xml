@@ -1,5 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw - S Williams-Wynn</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/s-williams-wynn.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-16T11:45:00+00:00</updated><entry><title>Leading Fitness</title><link href="https://s3bw.github.io/writes/leading-fitness.html" rel="alternate"/><published>2026-12-16T11:45:00+00:00</published><updated>2026-12-16T11:45:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-16:/writes/leading-fitness.html</id><summary type="html">&lt;p&gt;Fitness functions for teams
+<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw - S Williams-Wynn</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/s-williams-wynn.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-18T17:45:00+00:00</updated><entry><title>When things go wrong</title><link href="https://s3bw.github.io/writes/when-things-go-wrong.html" rel="alternate"/><published>2026-12-18T17:45:00+00:00</published><updated>2026-12-18T17:45:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-18:/writes/when-things-go-wrong.html</id><summary type="html">&lt;p&gt;Perseverance, NASA's Mars rover, cost around $2.4 billion to
+build and launch. This would be an expensive failure if any
+of the critical components were to break. To get around
+this, NASA would duplicate components and have backups.&lt;/p&gt;</summary><content type="html">&lt;p&gt;Perseverance, NASA's Mars rover, cost around $2.4 billion to
+build and launch. This would be an expensive failure if any
+of the critical components were to break. To get around
+this, NASA would duplicate components and have backups.&lt;/p&gt;
+&lt;p&gt;It is impossible to predict every situation and
+create components that never fail. Instead, we should
+think about what to do when they do.&lt;/p&gt;
+&lt;p&gt;Great engineers think about redundancies, escape hatches and
+operational fallbacks. Real life is more complicated than we
+expect and we can't pretend that we will create a perfect
+system. Plan for failure.&lt;/p&gt;
+&lt;p&gt;When we haven't planned for failure the oversight can be
+frustrating to users. To remind myself I've composed a few
+examples of things going wrong and if a way out
+existed.&lt;/p&gt;
+&lt;h3&gt;Streamer&lt;/h3&gt;
+&lt;p&gt;A Twitch streamer was discussing on a podcast their
+expensive bicycle they'd bought for cycle streams. The
+fancy thing about this bicycle was its smart integration
+with a mobile app so the user could control things like the
+bike lights through the app.&lt;/p&gt;
+&lt;p&gt;The frustration hit when their mobile
+battery ran out and there was no way to turn the lights on
+without the app.&lt;/p&gt;
+&lt;p&gt;Riding a bicycle at night, having lights is quite a critical
+safety feature. Having a button for the lights might have
+been seen as compromising the expensive appearance, but
+without the button it's compromised the user's safety.&lt;/p&gt;
+&lt;h3&gt;Tesla&lt;/h3&gt;
+&lt;p&gt;Tesla came under fire in 2025 when several articles were written
+about their "Dangerous Doors".&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;They highlighted that when a Tesla was involved in an
+accident the manual override of their electronic doors was
+often hard to find or didn't exist as is the case with their
+rear doors.&lt;sup id="fnref:2"&gt;&lt;a class="footnote-ref" href="#fn:2"&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;It's easy to imagine the situations when everything works as
+expected and sometimes we have to compromise the aesthetics
+if we want better design.&lt;/p&gt;
+&lt;h3&gt;Rental Car&lt;/h3&gt;
+&lt;p&gt;We received keys for a rental car while we were exploring
+Northumberland in 2024. These were standard keys that had
+two buttons for locking and unlocking the car.&lt;/p&gt;
+&lt;p&gt;Unfortunately, when we used them for the first time, an
+hour's drive from the rental company, the keys had run out of
+battery and we couldn't unlock the car. This is a pretty
+stupid situation to find oneself in.&lt;/p&gt;
+&lt;p&gt;Luckily we found that there was a built-in physical key
+embedded inside the fob, which we could use to manually lock
+and unlock the car. Redundancy at its finest.&lt;/p&gt;
+&lt;h3&gt;Rental Car Company&lt;/h3&gt;
+&lt;p&gt;Before we picked up this car we ran into frustration with
+the rental car company when we were failing their address
+check, essentially a "sorry the computer says no"
+moment.&lt;sup id="fnref:3"&gt;&lt;a class="footnote-ref" href="#fn:3"&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;We had offered to provide bank statements or a utility bill
+but they were stuck within their system and had no way to
+work around it.&lt;sup id="fnref:4"&gt;&lt;a class="footnote-ref" href="#fn:4"&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;h3&gt;Software&lt;/h3&gt;
+&lt;p&gt;If you're building software, plan for your software to fail.
+Doing so can improve your time to market. You might be
+attempting to automate 100% of the cases but that last 20%
+is harder than you expect.&lt;/p&gt;
+&lt;p&gt;Settling those final
+cases manually with a support team can get your system to
+market. Enabling a support team to handle cases can also
+provide you with a line of defence against those unforeseen
+situations.&lt;/p&gt;
+&lt;h3&gt;Conclusion&lt;/h3&gt;
+&lt;p&gt;Trying to ensure that a single point of failure never fails
+can keep you busy for a long time. Instead, we should have a
+plan for when things go wrong.&lt;/p&gt;
+&lt;p&gt;When things start to fail, you'll be relieved when you find
+out that there's a plan B.&lt;/p&gt;
+&lt;div class="footnote"&gt;
+&lt;hr /&gt;
+&lt;ol&gt;
+&lt;li id="fn:1"&gt;
+&lt;p&gt;&lt;a href="https://www.bloomberg.com/features/2025-tesla-dangerous-doors/"&gt;Tesla's Dangerous
+Doors&lt;/a&gt;&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:2"&gt;
+&lt;p&gt;&lt;a href="https://www.caranddriver.com/news/a69838848/tesla-doors-dont-open-report-of-deaths/"&gt;Tesla doors don't
+open&lt;/a&gt;&amp;#160;&lt;a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:3"&gt;
+&lt;p&gt;The company was founded in 1912. How did they let
+people rent cars before having a computer say no?&amp;#160;&lt;a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:4"&gt;
+&lt;p&gt;We had recently changed our address. Their system had
+the old address.&amp;#160;&lt;a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</content><category term="Engineering"/><category term="engineering"/><category term="software"/><category term="programming"/></entry><entry><title>Leading Fitness</title><link href="https://s3bw.github.io/writes/leading-fitness.html" rel="alternate"/><published>2026-12-16T11:45:00+00:00</published><updated>2026-12-16T11:45:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-16:/writes/leading-fitness.html</id><summary type="html">&lt;p&gt;Fitness functions for teams
 The people that lead successful teams seem to develop their
 own heuristics for good leadership. These leadership philosophies
 grow and take shape over the course of a career.&lt;/p&gt;</summary><content type="html">&lt;p&gt;The people that lead successful teams seem to develop their
