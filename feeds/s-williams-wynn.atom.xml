@@ -1,5 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw - S Williams-Wynn</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/s-williams-wynn.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-18T17:45:00+00:00</updated><entry><title>When things go wrong</title><link href="https://s3bw.github.io/writes/when-things-go-wrong.html" rel="alternate"/><published>2026-12-18T17:45:00+00:00</published><updated>2026-12-18T17:45:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-18:/writes/when-things-go-wrong.html</id><summary type="html">&lt;p&gt;Perseverance, NASA's Mars rover, cost around $2.4 billion to
+<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw - S Williams-Wynn</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/s-williams-wynn.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-19T12:29:00+00:00</updated><entry><title>Designing a Railway</title><link href="https://s3bw.github.io/writes/designing-a-railway.html" rel="alternate"/><published>2026-12-19T12:29:00+00:00</published><updated>2026-12-19T12:29:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-19:/writes/designing-a-railway.html</id><summary type="html">&lt;p&gt;If you ever play Factorio you might set up and operate a
+railway. Railway operators face the same set of issues we
+face in multithreaded applications. Deadlocks, thread
+starvation and race conditions. We can use formal
+modelling to explore the state space of a rail system and
+ensure we don't face these issues on our railway.&lt;/p&gt;</summary><content type="html">&lt;p&gt;If you ever play Factorio you might set up and operate a
+railway. Railway operators face the same set of issues we
+face in multithreaded applications. Deadlocks, thread
+starvation and race conditions. We can use formal
+modelling to explore the state space of a rail system and
+ensure we don't face these issues on our railway.&lt;/p&gt;
+&lt;p&gt;These problems were solved ~150 years ago. Back when a
+race condition meant two trains colliding on the track.
+Between 1870 and 1900, the number of rail collisions per
+million journeys dropped 80% in Britain. One of the reasons
+travel by train became safer was the required adoption of
+the block system of signalling on passenger railways.&lt;/p&gt;
+&lt;p&gt;Factorio uses similar mechanisms to avoid rail collisions and
+gridlock.&lt;/p&gt;
+&lt;p&gt;In the early days of rail, track layouts were determined
+largely by the landscape. It is less expensive to avoid
+tunnelling, digging and building through obstacles.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Fort William" src="static/2026-12-19/fortwilliam.png" /&gt;&lt;/p&gt;
+&lt;p&gt;And, even when a tunnel or bridge was required, building a single
+track meant fewer resources and less engineering overhead.&lt;/p&gt;
+&lt;h3&gt;Software&lt;/h3&gt;
+&lt;p&gt;In concurrent software, code that accesses a shared
+resource is called a critical section. To avoid race conditions,
+we must avoid more than one thread operating in this section
+at a time.&lt;/p&gt;
+&lt;p&gt;Single-track railways work the same way. The track is the
+shared resource and the trains are the threads: if two are
+allowed to operate at the same time they risk colliding.&lt;/p&gt;
+&lt;p&gt;Real trains take a long time to stop and often they won't
+stop within the distance that the driver can see. Trains
+need to know ahead of time if there's anything on the track
+ahead of them.&lt;/p&gt;
+&lt;h3&gt;Block System of Signalling&lt;/h3&gt;
+&lt;p&gt;In order to ensure mutual exclusion of important track,
+we divide the track into a series of blocks. The size of
+each block is determined by the time it takes for a train to
+come to a halt.&lt;/p&gt;
+&lt;p&gt;The game Factorio illustrates their block signalling system
+with the image below. There you can see eleven blocks in
+separate colours.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Factorio blocks image" src="static/2026-12-19/railblocks.png" /&gt;&lt;/p&gt;
+&lt;p&gt;Block signals don't solve everything. We can still run into
+situations where the system gets gridlocked.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Deadlock Gif" src="static/2026-12-19/gridlock.gif" /&gt;&lt;/p&gt;
+&lt;p&gt;Factorio addresses these issues using chain signals. Chain signals
+ensure that trains can only enter a series of blocks if it
+can also exit. In the real world route locking is part of a larger
+of the railways interlocking system.&lt;/p&gt;
+&lt;p&gt;Trains also face &lt;em&gt;starvation&lt;/em&gt; where the train might be
+waiting for a turn that never comes when two other trains
+are passing the shared track between themselves.
+In multithreaded applications, this occurs when a single
+thread is waiting on a resource that is being won by other
+threads due to priority or policy effectively making our
+thread wait forever.&lt;/p&gt;
+&lt;p&gt;Chain signals help but they don't rule out this class of
+problem. Poorly placed signals can still lead to deadlocks
+and starvation.&lt;/p&gt;
+&lt;h3&gt;Placing Signals&lt;/h3&gt;
+&lt;p&gt;If we want to build a fairly complicated rail system we
+would need to ensure we divide the track into suitable
+blocks and chain critical sections.&lt;/p&gt;
+&lt;p&gt;This led me to write a train simulator that automatically
+places signals and checks for deadlocks and starved trains.
+I am now debugging my Factorio rail system before
+implementing it in the game.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Train coordination" src="static/2026-12-19/train-coordination-v2.gif" /&gt;&lt;/p&gt;
+&lt;p&gt;Below you can see the schematic of the same rail system.
+You may notice the shared track between, east and
+west, locks several sections (in yellow) at the same time
+and other trains avoid entering the section while it is
+locked.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Train coordination schematic" src="static/2026-12-19/train-schematic.gif" /&gt;&lt;/p&gt;
+&lt;h3&gt;Formal Verification&lt;/h3&gt;
+&lt;p&gt;The TLA+ specification, (see
+&lt;a href="formal-modelling.html"&gt;formal modelling&lt;/a&gt;) is useful for
+checking invariants in state sequences. After constructing
+the layout and placing the signals we can export a TLA+ spec
+and verify our design using TLC to explore the entire state
+space of our rail system.&lt;/p&gt;
+&lt;p&gt;The following properties are checked by the TLA+ spec: trains can't
+share a single block, there are no gridlocks and waiting
+trains eventually move.&lt;/p&gt;
+&lt;p&gt;When we run our specification through TLC and find no
+sequence that lead to these issues we can be certain that
+our layout will not face these problems.&lt;/p&gt;
+&lt;p&gt;This would seem like a lot of effort for Factorio, but I can
+also apply what I've learnt to automating a model train
+layout, at least it can be a little more exciting than operating
+a single train circling on a fixed oval.&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;div class="footnote"&gt;
+&lt;hr /&gt;
+&lt;ol&gt;
+&lt;li id="fn:1"&gt;
+&lt;p&gt;I have also written a tool that helps planning a rail
+layout using the Kato track pieces here. &lt;a href="https://s3bw.github.io/unitrack-planner/"&gt;Unitrack
+Planner&lt;/a&gt;&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</content><category term="Engineering"/><category term="trains"/><category term="software"/><category term="engineering"/></entry><entry><title>When things go wrong</title><link href="https://s3bw.github.io/writes/when-things-go-wrong.html" rel="alternate"/><published>2026-12-18T17:45:00+00:00</published><updated>2026-12-18T17:45:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-18:/writes/when-things-go-wrong.html</id><summary type="html">&lt;p&gt;Perseverance, NASA's Mars rover, cost around $2.4 billion to
 build and launch. This would be an expensive failure if any
 of the critical components were to break. To get around
 this, NASA would duplicate components and have backups.&lt;/p&gt;</summary><content type="html">&lt;p&gt;Perseverance, NASA's Mars rover, cost around $2.4 billion to
