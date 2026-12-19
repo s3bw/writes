@@ -50,7 +50,7 @@ situations where the system gets gridlocked.&lt;/p&gt;
 &lt;p&gt;Factorio addresses these issues using chain signals. Chain signals
 ensure that trains can only enter a series of blocks if it
 can also exit. In the real world route locking is part of a larger
-of the railways interlocking system.&lt;/p&gt;
+interlocking system.&lt;/p&gt;
 &lt;p&gt;Trains also face &lt;em&gt;starvation&lt;/em&gt; where the train might be
 waiting for a turn that never comes when two other trains
 are passing the shared track between themselves.
