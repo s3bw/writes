@@ -34,8 +34,7 @@ shared resource and the trains are the threads: if two are
 allowed to operate at the same time they risk colliding.&lt;/p&gt;
 &lt;p&gt;Real trains take a long time to stop and often they won't
 stop within the distance that the driver can see. Trains
-need to know ahead of time if there's anything on the track
-ahead of them.&lt;/p&gt;
+need to know ahead of time if there's anything on the track.&lt;/p&gt;
 &lt;h3&gt;Block System of Signalling&lt;/h3&gt;
 &lt;p&gt;In order to ensure mutual exclusion of important track,
 we divide the track into a series of blocks. The size of
