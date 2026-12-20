@@ -1,5 +1,220 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/all.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-19T12:29:00+00:00</updated><entry><title>Designing a Railway</title><link href="https://s3bw.github.io/writes/designing-a-railway.html" rel="alternate"/><published>2026-12-19T12:29:00+00:00</published><updated>2026-12-19T12:29:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-19:/writes/designing-a-railway.html</id><summary type="html">&lt;p&gt;If you ever play Factorio you might set up and operate a
+<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/all.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-20T10:11:00+00:00</updated><entry><title>Benchmarking Software</title><link href="https://s3bw.github.io/writes/benchmarking-software.html" rel="alternate"/><published>2026-12-20T10:11:00+00:00</published><updated>2026-12-20T10:11:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-20:/writes/benchmarking-software.html</id><summary type="html">&lt;p&gt;In every position and role over the course of my career I've
+had to evaluate the performance of a classification model.
+With the adoption of frontier models there's a stronger
+emphasis on evaluating performance using benchmarks.&lt;/p&gt;</summary><content type="html">&lt;p&gt;In every position and role over the course of my career I've
+had to evaluate the performance of a classification model.
+With the adoption of frontier models there's a stronger
+emphasis on evaluating performance using benchmarks.&lt;/p&gt;
+&lt;p&gt;This post covers how one evaluates the performance of
+algorithmic strategies or machine learning models and why
+this still has a role to play among large language models.&lt;/p&gt;
+&lt;h3&gt;A Dichotomy&lt;/h3&gt;
+&lt;p&gt;I have read software being
+separated into a dichotomy of &lt;em&gt;deterministic&lt;/em&gt; software and
+&lt;em&gt;probabilistic&lt;/em&gt; software in order to distinguish traditional
+codified logic vs the decision determined by an LLM.&lt;/p&gt;
+&lt;p&gt;We apply
+unit tests to deterministic software because it's predictable
+while we need benchmarks for an LLM because unit
+tests do not suffice. This dichotomy fails to acknowledge
+that while the behaviour of software might be deterministic
+it is often applied to real world situations where the input
+is not predictable and thus may also require benchmarking.&lt;/p&gt;
+&lt;p&gt;I am not satisfied with this binary representation of
+software as it does not capture the existence of a class
+of problem that requires both.&lt;/p&gt;
+&lt;p&gt;If we are forced to decide on one over the other we will fail
+to provide a solution in the face of a problem that
+requires them to co-exist.&lt;/p&gt;
+&lt;h3&gt;Evals&lt;/h3&gt;
+&lt;p&gt;The Anthropic course &lt;a href="https://academy.claude.com/courses/introduction-to-evals"&gt;Introduction to
+Evals&lt;/a&gt;
+highlights cost as an important dimension to consider when
+evaluating the output of models. We can continue to climb
+the ladder of stronger frontier models but this often comes
+with increased costs.&lt;/p&gt;
+&lt;p&gt;Looking at the
+&lt;a href="https://platform.claude.com/docs/en/about-claude/pricing"&gt;price&lt;/a&gt;
+of Sonnet vs Opus, Opus is twice the cost of sonnet. If we
+measure their performance on a task and they both score 100%
+then choosing Opus wouldn't be sensible, as Sonnet meets our
+expectation while costing us less.&lt;/p&gt;
+&lt;p&gt;If we solve these tasks programmatically scoring
+100% on our benchmark we can avoid invoking an LLM. We would
+need to identify the cost per million invocations in
+order for it to be measurable. Effectively zero.&lt;/p&gt;
+&lt;h3&gt;Unknown Inputs&lt;/h3&gt;
+&lt;p&gt;Solving record linkage is a class of problem that involves
+both algorithms and models. The software we use to solve
+these might be &lt;em&gt;deterministic&lt;/em&gt; as a known input can lead to
+a predictable output, but we must recognise the role &lt;em&gt;known input&lt;/em&gt;
+plays in deterministic behaviour.&lt;/p&gt;
+&lt;p&gt;We have no way to predict
+the input to software that operates on large and messy
+datasets and thus require approximating the software's behaviour
+reducing its performance down to a measurable metric.&lt;/p&gt;
+&lt;h3&gt;String Comparison&lt;/h3&gt;
+&lt;p&gt;The record linkage problem appears in &lt;a href="https://chairnerd.seatgeek.com/fuzzywuzzy-fuzzy-string-matching-in-python/"&gt;Seatgeek's
+example&lt;/a&gt;.
+They do event ticket price aggregation across the internet.
+They scrape sites for events which are formatted and
+written in various ways; therefore they require
+sophisticated matching to determine a single event record
+for the many existing event references. For example:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;Cirque du Soleil Zarkana New York
+Cirque du Soleil-Zarkana
+Cirque du Soleil: Zarkanna
+Cirque Du Soleil - Zarkana Tickets 8/31/11 (New York)
+Cirque Du Soleil - ZARKANA (Matinee) (New York)
+Cirque du Soleil - New York
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This gave rise to a popular string comparison library
+&lt;a href="https://github.com/seatgeek/fuzzywuzzy"&gt;fuzzywuzzy&lt;/a&gt;.
+Which in many cases spread the naive &lt;code&gt;fuzz.ratio&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;How do we determine if the fuzz.ratio is doing
+a good job?&lt;/p&gt;
+&lt;h3&gt;Building An Algorithm&lt;/h3&gt;
+&lt;p&gt;The first step is to get real examples and classify them
+so we can have a performance baseline. To do this I have
+manually compiled a dataset of matches using 1k-2k
+observations. We could call this the human benchmark.&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;This fuzz ratio doesn't give us a binary classification,
+match or no match, it gives us a similarity score between 0
+and 1. It is up to the developer to decide the score that
+would be considered acceptable.&lt;/p&gt;
+&lt;p&gt;Compiling the golden dataset helps us determine the cut off
+score for our model. An event can have two outcomes, they
+either match a record or they don't. We then create a
+confusion matrix that classifies the result of the model
+into one of four buckets.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;False Positive&lt;/td&gt;
+&lt;td&gt;A match exists but we found the wrong one&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;True Positive&lt;/td&gt;
+&lt;td&gt;A match exists and we found it&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;False Negative&lt;/td&gt;
+&lt;td&gt;A match exists but we failed to match it&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;True Negative&lt;/td&gt;
+&lt;td&gt;A match doesn't exist and we didn't find a match&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;As an example the confusion matrix might end up looking like
+this:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;Predicted Match&lt;/th&gt;
+&lt;th&gt;Predicted Non-match&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Actual match&lt;/td&gt;
+&lt;td&gt;333 (TP)&lt;/td&gt;
+&lt;td&gt;67 (FN)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Actual non-match&lt;/td&gt;
+&lt;td&gt;38 (FP)&lt;/td&gt;
+&lt;td&gt;1562 (TN)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;We can further understand these results using Precision and
+Recall which are calculated as follows:&lt;/p&gt;
+&lt;p&gt;Precision = &lt;code&gt;TP / (TP + FP)&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Recall = &lt;code&gt;TP / (TP + FN)&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;We can play around with the threshold for the similarity score
+and see how it affects these metrics. Increasing the
+threshold will increase our precision, but at the same time
+it will mean fewer matches. The trade off is more matches vs
+more mistakes. A model that performs well will have high
+recall and high precision.&lt;sup id="fnref:2"&gt;&lt;a class="footnote-ref" href="#fn:2"&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Precision vs
+Recall" src="static/2026-12-xx/precision-vs-recall.png" /&gt;&lt;/p&gt;
+&lt;p&gt;Our tolerance for errors depends on the application.
+If we are dealing in areas of healthcare and a mistake isn't
+acceptable we might wish to set our precision at 100%.
+However, if we are identifying suitable sales targets
+we might be happy to trade 1% in precision to have
+3% more targets.&lt;/p&gt;
+&lt;p&gt;For models that require 100% precision we can compare
+recall. If one is 72% and the other is 63% we know that the
+first model can accurately classify 72 percent of the
+dataset without error and the second model can only do that
+up to 63 percent of the dataset.&lt;/p&gt;
+&lt;p&gt;As LLMs have become more popular many of these tasks have
+been delegated to them. If we instead only provided the
+cases that don't meet our confidence threshold we would cut
+the cost it requires to resolve these cases.&lt;/p&gt;
+&lt;h3&gt;FuzzyWuzzy&lt;/h3&gt;
+&lt;p&gt;The fuzz.ratio seems to be more popular than
+the blog post that accompanies the library. While attempts
+at using fuzz.ratio alone might not retrieve the best
+results, I have been far more successful with their token
+set ratio.&lt;/p&gt;
+&lt;p&gt;Token set ratio will tokenise both strings and group the
+tokens into tokens that intersect and remaining tokens. They
+then sort and score the intersecting tokens. This would give
+a 90% similarity score to the following strings:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;t0 = &amp;quot;mariners vs angels&amp;quot;
+t1 = &amp;quot;los angeles angels of anaheim at seattle mariners&amp;quot;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Having intuition about the data you are working on helps to
+find the appropriate strategy. This example also highlights
+how important the preprocessing and tokenisation step can be
+for the performance of your model.&lt;/p&gt;
+&lt;p&gt;In my case, a first pass through the token set ratio
+identified, with high confidence, a match that I had missed
+in the golden dataset. Maybe I have created super intelligence
+before Anthropic did,&lt;sup id="fnref:3"&gt;&lt;a class="footnote-ref" href="#fn:3"&gt;3&lt;/a&gt;&lt;/sup&gt; or I'm a flawed individual.&lt;sup id="fnref:4"&gt;&lt;a class="footnote-ref" href="#fn:4"&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;Either way, this managed 100% precision with a 73% recall
+without needing to burn tokens.&lt;sup id="fnref:5"&gt;&lt;a class="footnote-ref" href="#fn:5"&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;div class="footnote"&gt;
+&lt;hr /&gt;
+&lt;ol&gt;
+&lt;li id="fn:1"&gt;
+&lt;p&gt;You would need a representative set of humans for a
+human benchmark otherwise what we have is a Sebastien
+benchmark.&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:2"&gt;
+&lt;p&gt;There's more that goes into this, such as separating
+train and test data.&amp;#160;&lt;a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:3"&gt;
+&lt;p&gt;I should go through my old side projects, perhaps I
+have also accidentally created AGI.&amp;#160;&lt;a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:4"&gt;
+&lt;p&gt;I wanted to get into AI benchmarks but this post got a
+bit lengthy.&amp;#160;&lt;a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:5"&gt;
+&lt;p&gt;I'm not going to write about drift and sampling in
+this blog post but this footnote acknowledges it.&amp;#160;&lt;a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</content><category term="Algorithms"/><category term="engineering"/><category term="software"/><category term="ai"/></entry><entry><title>Designing a Railway</title><link href="https://s3bw.github.io/writes/designing-a-railway.html" rel="alternate"/><published>2026-12-19T12:29:00+00:00</published><updated>2026-12-19T12:29:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-19:/writes/designing-a-railway.html</id><summary type="html">&lt;p&gt;If you ever play Factorio you might set up and operate a
 railway. Railway operators face the same set of issues we
 face in multithreaded applications. Deadlocks, thread
 starvation and race conditions. We can use formal

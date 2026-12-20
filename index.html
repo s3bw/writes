@@ -54,6 +54,266 @@
 
         <div class="fullbody">
             <div class="datebody">
+                <h2 class="date">Sun 20 December 2026</h2>
+            </div>
+            <div class="blogbodytop"></div>
+            <div class="blogbody">
+                <div class="titlebody">
+                    <h3 class="title">
+                        <font style="vertical-align: inherit;">Benchmarking Software</font>
+                    </h3>
+                </div>
+
+<div class="series-container">
+    <p class="series-title">The "Benchmark" series:</p>
+    <ol class="series-list">
+            <ol class="active">
+                1: (here) Benchmarking Software
+            </ol>
+    </ol>
+</div>
+
+                <div class="main">
+                    <p>In every position and role over the course of my career I've
+had to evaluate the performance of a classification model.
+With the adoption of frontier models there's a stronger
+emphasis on evaluating performance using benchmarks.</p>
+<p>This post covers how one evaluates the performance of
+algorithmic strategies or machine learning models and why
+this still has a role to play among large language models.</p>
+<h3>A Dichotomy</h3>
+<p>I have read software being
+separated into a dichotomy of <em>deterministic</em> software and
+<em>probabilistic</em> software in order to distinguish traditional
+codified logic vs the decision determined by an LLM.</p>
+<p>We apply
+unit tests to deterministic software because it's predictable
+while we need benchmarks for an LLM because unit
+tests do not suffice. This dichotomy fails to acknowledge
+that while the behaviour of software might be deterministic
+it is often applied to real world situations where the input
+is not predictable and thus may also require benchmarking.</p>
+<p>I am not satisfied with this binary representation of
+software as it does not capture the existence of a class
+of problem that requires both.</p>
+<p>If we are forced to decide on one over the other we will fail
+to provide a solution in the face of a problem that
+requires them to co-exist.</p>
+<h3>Evals</h3>
+<p>The Anthropic course <a href="https://academy.claude.com/courses/introduction-to-evals">Introduction to
+Evals</a>
+highlights cost as an important dimension to consider when
+evaluating the output of models. We can continue to climb
+the ladder of stronger frontier models but this often comes
+with increased costs.</p>
+<p>Looking at the
+<a href="https://platform.claude.com/docs/en/about-claude/pricing">price</a>
+of Sonnet vs Opus, Opus is twice the cost of sonnet. If we
+measure their performance on a task and they both score 100%
+then choosing Opus wouldn't be sensible, as Sonnet meets our
+expectation while costing us less.</p>
+<p>If we solve these tasks programmatically scoring
+100% on our benchmark we can avoid invoking an LLM. We would
+need to identify the cost per million invocations in
+order for it to be measurable. Effectively zero.</p>
+<h3>Unknown Inputs</h3>
+<p>Solving record linkage is a class of problem that involves
+both algorithms and models. The software we use to solve
+these might be <em>deterministic</em> as a known input can lead to
+a predictable output, but we must recognise the role <em>known input</em>
+plays in deterministic behaviour.</p>
+<p>We have no way to predict
+the input to software that operates on large and messy
+datasets and thus require approximating the software's behaviour
+reducing its performance down to a measurable metric.</p>
+<h3>String Comparison</h3>
+<p>The record linkage problem appears in <a href="https://chairnerd.seatgeek.com/fuzzywuzzy-fuzzy-string-matching-in-python/">Seatgeek's
+example</a>.
+They do event ticket price aggregation across the internet.
+They scrape sites for events which are formatted and
+written in various ways; therefore they require
+sophisticated matching to determine a single event record
+for the many existing event references. For example:</p>
+<div class="highlight"><pre><span></span><code>Cirque du Soleil Zarkana New York
+Cirque du Soleil-Zarkana
+Cirque du Soleil: Zarkanna
+Cirque Du Soleil - Zarkana Tickets 8/31/11 (New York)
+Cirque Du Soleil - ZARKANA (Matinee) (New York)
+Cirque du Soleil - New York
+</code></pre></div>
+
+<p>This gave rise to a popular string comparison library
+<a href="https://github.com/seatgeek/fuzzywuzzy">fuzzywuzzy</a>.
+Which in many cases spread the naive <code>fuzz.ratio</code>.</p>
+<p>How do we determine if the fuzz.ratio is doing
+a good job?</p>
+<h3>Building An Algorithm</h3>
+<p>The first step is to get real examples and classify them
+so we can have a performance baseline. To do this I have
+manually compiled a dataset of matches using 1k-2k
+observations. We could call this the human benchmark.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>This fuzz ratio doesn't give us a binary classification,
+match or no match, it gives us a similarity score between 0
+and 1. It is up to the developer to decide the score that
+would be considered acceptable.</p>
+<p>Compiling the golden dataset helps us determine the cut off
+score for our model. An event can have two outcomes, they
+either match a record or they don't. We then create a
+confusion matrix that classifies the result of the model
+into one of four buckets.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>False Positive</td>
+<td>A match exists but we found the wrong one</td>
+</tr>
+<tr>
+<td>True Positive</td>
+<td>A match exists and we found it</td>
+</tr>
+<tr>
+<td>False Negative</td>
+<td>A match exists but we failed to match it</td>
+</tr>
+<tr>
+<td>True Negative</td>
+<td>A match doesn't exist and we didn't find a match</td>
+</tr>
+</tbody>
+</table>
+<p>As an example the confusion matrix might end up looking like
+this:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Predicted Match</th>
+<th>Predicted Non-match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actual match</td>
+<td>333 (TP)</td>
+<td>67 (FN)</td>
+</tr>
+<tr>
+<td>Actual non-match</td>
+<td>38 (FP)</td>
+<td>1562 (TN)</td>
+</tr>
+</tbody>
+</table>
+<p>We can further understand these results using Precision and
+Recall which are calculated as follows:</p>
+<p>Precision = <code>TP / (TP + FP)</code></p>
+<p>Recall = <code>TP / (TP + FN)</code></p>
+<p>We can play around with the threshold for the similarity score
+and see how it affects these metrics. Increasing the
+threshold will increase our precision, but at the same time
+it will mean fewer matches. The trade off is more matches vs
+more mistakes. A model that performs well will have high
+recall and high precision.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p><img alt="Precision vs
+Recall" src="static/2026-12-xx/precision-vs-recall.png" /></p>
+<p>Our tolerance for errors depends on the application.
+If we are dealing in areas of healthcare and a mistake isn't
+acceptable we might wish to set our precision at 100%.
+However, if we are identifying suitable sales targets
+we might be happy to trade 1% in precision to have
+3% more targets.</p>
+<p>For models that require 100% precision we can compare
+recall. If one is 72% and the other is 63% we know that the
+first model can accurately classify 72 percent of the
+dataset without error and the second model can only do that
+up to 63 percent of the dataset.</p>
+<p>As LLMs have become more popular many of these tasks have
+been delegated to them. If we instead only provided the
+cases that don't meet our confidence threshold we would cut
+the cost it requires to resolve these cases.</p>
+<h3>FuzzyWuzzy</h3>
+<p>The fuzz.ratio seems to be more popular than
+the blog post that accompanies the library. While attempts
+at using fuzz.ratio alone might not retrieve the best
+results, I have been far more successful with their token
+set ratio.</p>
+<p>Token set ratio will tokenise both strings and group the
+tokens into tokens that intersect and remaining tokens. They
+then sort and score the intersecting tokens. This would give
+a 90% similarity score to the following strings:</p>
+<div class="highlight"><pre><span></span><code>t0 = &quot;mariners vs angels&quot;
+t1 = &quot;los angeles angels of anaheim at seattle mariners&quot;
+</code></pre></div>
+
+<p>Having intuition about the data you are working on helps to
+find the appropriate strategy. This example also highlights
+how important the preprocessing and tokenisation step can be
+for the performance of your model.</p>
+<p>In my case, a first pass through the token set ratio
+identified, with high confidence, a match that I had missed
+in the golden dataset. Maybe I have created super intelligence
+before Anthropic did,<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> or I'm a flawed individual.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>Either way, this managed 100% precision with a 73% recall
+without needing to burn tokens.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>You would need a representative set of humans for a
+human benchmark otherwise what we have is a Sebastien
+benchmark.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>There's more that goes into this, such as separating
+train and test data.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>I should go through my old side projects, perhaps I
+have also accidentally created AGI.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>I wanted to get into AI benchmarks but this post got a
+bit lengthy.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>I'm not going to write about drift and sampling in
+this blog post but this footnote acknowledges it.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+                </div>
+                <div class="posted">
+                    <font style="vertical-align: inherit;">S Williams-Wynn at 10:11 | </font>
+                    <a href="benchmarking-software.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
+                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
+                    <a href="#" class="subscribe-link show-subscribe-form">
+                        Subscribe
+                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
+                        </svg></font>
+                    </a>
+                    <div class="article-subscribe-form inline-subscribe-form">
+                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
+                            <input type="text" id="subscribeName" placeholder="Name" required>
+                            <input type="email" id="subscribeEmail" placeholder="Email" required>
+                            <button type="submit" class="mailinglist">
+                                submit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="fullbody">
+            <div class="datebody">
                 <h2 class="date">Sat 19 December 2026</h2>
             </div>
             <div class="blogbodytop"></div>
@@ -631,149 +891,6 @@ carriage and an unpowered carriage.&#160;<a class="footnote-backref" href="#fnre
             </div>
         </div>
 
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Mon 14 December 2026</h2>
-            </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Creative Constraints</font>
-                    </h3>
-                </div>
-
-
-                <div class="main">
-                    <p>We don't do our best work when the scope is the widest and
-the amount of time is unlimited but rather when constraints
-are placed on us or our team.</p>
-<p>Parkinson's Law describes that work tends to expand until it
-fills the available time for it to be completed. In the same
-way I've seen projects with no hard deadline or hard stop
-continue indefinitely. If we aren't setting constraints or
-limits on teams, the busy work will never come to an
-end.</p>
-<h3>Artists</h3>
-<p>Artists will self impose their constraints. Finding a new
-creative way to constrain their work can often lead to newer
-forms of art. Achieving something under a unique set of
-pressure is more impressive than an achievement when
-unrestrained. Not having constraints more likely leads to no
-achievement as commonly faced by writers when they are
-presented with a blank page, an unbound limit for their
-creation.</p>
-<p>The Haiku is a good example of an attempt to provoke
-feelings or thoughts of something profound in a bite size
-chunk. How can we capture the essence of an idea with three
-lines and a syllabic restriction.</p>
-<p>Pixel artist are frequently under a high number of
-constraints as the medium requires creating art using a
-collection of squares on a 32 by 32 canvas and often a
-limited number of colours.</p>
-<p>The exercise of placing yourself under constraints helps
-to understand the fundamental characteristics,
-of the item or work we are creating, that we can't take away.
-Similar to the saying:</p>
-<blockquote>
-<p>A book is not finished when nothing more can be added, a
-book is finished when nothing more can be taken away.</p>
-</blockquote>
-<p>When we are under limited time and budget we start to think
-about what are the most important parts of the system that
-are fundamental to it achieving it's intent.</p>
-<p>Picasso has his drawing of the bull which I use to remind
-myself what good abstraction is. If you were to draw a bull,
-what elements of the drawing may be taken away from the
-figure yet still allows the drawing to be called a bull.</p>
-<p><img alt="Abstraction" src="static/2026-12-14/bull.jpg" /></p>
-<h3>Software</h3>
-<p>In software we are often under time constraints, so we must
-identify the fundamental parts of the system that are needed
-in order for us to achieve our goal and what parts can we
-remove that won't harm us from reaching this aim. Everything
-might be necessary, but not everything can be necessary in
-the next two weeks.</p>
-<p>Equally if you can reduce the amount of code or the amount
-one has to design in order to get the job done you have
-increased the quality of the software.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<p>Unfortunately software quality doesn't correlate to business
-value. The business value of software is only determined
-over time, which we can then use to decide which parts of
-the system need to have higher quality.</p>
-<p>Some of the most amazing innovations in software came in the
-1970-1990 just by the mere limitations of the hardware and
-the creative shortcuts that had to happen in order to get
-the most of out the machine. We are rarely required to
-consider hardware limitations when we build our software
-today.</p>
-<p>Hack-a-thons and Game Jams are good examples of processes
-that provide a constrained environment to encourage
-innovation and creativity. Not only are these environments
-meant to teach us what can be achieved within a creative
-boundary but they also help expose how much something might
-be holding us back in normal feature development when we
-decide to skip them for the sake of presenting something at
-the end of the hack-a-thon deadline.</p>
-<blockquote>
-<p>Constraints are the soul of creativity to all engineers</p>
-<p><a href="https://youtu.be/IsoTRExywcM?si=c5u97N5TmuObMFOv&amp;t=773">Neil deGrasse
-Tyson</a></p>
-</blockquote>
-<h3>Design</h3>
-<p>When we think of abstraction sometimes we picture forcing
-things into a lower layer and ignoring it, but abstracting
-is about keeping the fundamental elements that make a design
-cohesive until there's no element you may remove.</p>
-<p>We go through a constant cycle of products as we adopt
-things that appear simple at first until they slowly grow as
-features get added until we've lost the essence of
-simplicity and a shiny new tool comes along with a limited
-subset of features that appears to be the modern option.</p>
-<p>When you join a company with 12 employees it's very easy to
-learn the names of everyone at the business. As the company
-grows you are introduced to more colleagues slowly over
-time. The 100th person to arrive is introduced to far more
-people on a single day than you ever were. If we are
-introducing features and introducing scope we should also
-consider the experience of someone new to a product.</p>
-<p>Does everything here make sense or does it get in the way of
-them achieving their goal, has the product lost sight of
-it's essence?</p>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p>Assuming less code is easier to maintain, but either
-way reducing time to discovery is fundamentally valuable.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 14:04 | </font>
-                    <a href="creative-constraints.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     <div class="pagination">
             <a href="https://s3bw.github.io/writes/index2.html" class="next-page">⬅ Older</a>
     </div>
@@ -903,7 +1020,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="side">
                   <div class="sidebody category-parent">
                     <a href="https://s3bw.github.io/writes/archives.html">
-                      <span>All posts (59)</span>
+                      <span>All posts (60)</span>
                     </a>
                   </div>
                 </div>
@@ -940,6 +1057,11 @@ document.addEventListener('DOMContentLoaded', function() {
                   <div class="sidetitle">Previous</div>
                 </div>
                 <div class="side">
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/benchmarking-software.html">
+                        <span>Benchmarking Software</span>
+                      </a>
+                    </div>
                     <div class="sidebody category-parent">
                       <a href="https://s3bw.github.io/writes/designing-a-railway.html">
                         <span>Designing a Railway</span>

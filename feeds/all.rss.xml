@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>s3bw</title><link>https://s3bw.github.io/writes/</link><description/><atom:link href="https://s3bw.github.io/writes/feeds/all.rss.xml" rel="self"/><lastBuildDate>Sat, 19 Dec 2026 12:29:00 +0000</lastBuildDate><item><title>Designing a Railway</title><link>https://s3bw.github.io/writes/designing-a-railway.html</link><description>&lt;p&gt;If you ever play Factorio you might set up and operate a
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>s3bw</title><link>https://s3bw.github.io/writes/</link><description/><atom:link href="https://s3bw.github.io/writes/feeds/all.rss.xml" rel="self"/><lastBuildDate>Sun, 20 Dec 2026 10:11:00 +0000</lastBuildDate><item><title>Benchmarking Software</title><link>https://s3bw.github.io/writes/benchmarking-software.html</link><description>&lt;p&gt;In every position and role over the course of my career I've
+had to evaluate the performance of a classification model.
+With the adoption of frontier models there's a stronger
+emphasis on evaluating performance using benchmarks.&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">S Williams-Wynn</dc:creator><pubDate>Sun, 20 Dec 2026 10:11:00 +0000</pubDate><guid>tag:s3bw.github.io,2026-12-20:/writes/benchmarking-software.html</guid><category>Algorithms</category><category>engineering</category><category>software</category><category>ai</category></item><item><title>Designing a Railway</title><link>https://s3bw.github.io/writes/designing-a-railway.html</link><description>&lt;p&gt;If you ever play Factorio you might set up and operate a
 railway. Railway operators face the same set of issues we
 face in multithreaded applications. Deadlocks, thread
 starvation and race conditions. We can use formal
