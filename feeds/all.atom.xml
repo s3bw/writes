@@ -149,7 +149,7 @@ it will mean fewer matches. The trade off is more matches vs
 more mistakes. A model that performs well will have high
 recall and high precision.&lt;sup id="fnref:2"&gt;&lt;a class="footnote-ref" href="#fn:2"&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
 &lt;p&gt;&lt;img alt="Precision vs
-Recall" src="static/2026-12-xx/precision-vs-recall.png" /&gt;&lt;/p&gt;
+Recall" src="static/2026-12-20/precision-vs-recall.png" /&gt;&lt;/p&gt;
 &lt;p&gt;Our tolerance for errors depends on the application.
 If we are dealing in areas of healthcare and a mistake isn't
 acceptable we might wish to set our precision at 100%.
