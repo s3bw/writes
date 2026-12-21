@@ -54,6 +54,11 @@ plays in deterministic behaviour.&lt;/p&gt;
 the input to software that operates on large and messy
 datasets and thus require approximating the software's behaviour
 reducing its performance down to a measurable metric.&lt;/p&gt;
+&lt;p&gt;Software on its own can require benchmarking.
+My own &lt;a href="https://puzzle-break.com/"&gt;puzzle website&lt;/a&gt; contains
+a corpus of puzzles with known solutions in order to
+determine the performance of the solver. This helps to
+identify logical deductions that could be missing.&lt;/p&gt;
 &lt;h3&gt;String Comparison&lt;/h3&gt;
 &lt;p&gt;The record linkage problem appears in &lt;a href="https://chairnerd.seatgeek.com/fuzzywuzzy-fuzzy-string-matching-in-python/"&gt;Seatgeek's
 example&lt;/a&gt;.
