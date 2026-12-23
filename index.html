@@ -54,6 +54,274 @@
 
         <div class="fullbody">
             <div class="datebody">
+                <h2 class="date">Wed 23 December 2026</h2>
+            </div>
+            <div class="blogbodytop"></div>
+            <div class="blogbody">
+                <div class="titlebody">
+                    <h3 class="title">
+                        <font style="vertical-align: inherit;">Ai Benchmarking</font>
+                    </h3>
+                </div>
+
+<div class="series-container">
+    <p class="series-title">The "Benchmark" series:</p>
+    <ol class="series-list">
+            <ol>
+                1: <a href="https://s3bw.github.io/writes/benchmarking-software.html">Benchmarking Software</a>
+            </ol>
+            <ol class="active">
+                2: (here) Ai Benchmarking
+            </ol>
+    </ol>
+</div>
+
+                <div class="main">
+                    <p>The internet is obsessed with comparative bar charts
+measuring frontier models in cryptic dimensions of the
+latest acronym.</p>
+<p>As an example HLE and CharXiv-R are two such dimensions. HLE
+aims to test the model's understanding on the frontier of
+human knowledge while CharXiv-R tries to capture a model's
+ability to read graphs.
+At the time of writing there are 830 benchmarks on
+<a href="https://llm-stats.com">llm-stats.com</a></p>
+<p>How do we determine what the best model is?</p>
+<h3>Statistical Modelling</h3>
+<p>Machine learning models were trained by segmenting the data
+into two sets<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>. The training data and the test data.</p>
+<p>This segmentation was done in order to detect overfitting.
+Overfitting occurred when the models predictions were skewed
+too heavily towards the training data and would under
+perform when released.</p>
+<p>Sites that ran competitive machine learning competitions,
+like Kaggle, would only make 20-30% of the data available to
+contestants which had to be used for both training and
+testing. To determine the final result of the competition
+they would have the model run predictions on the
+remaining observations.</p>
+<p>Overfitting is still an issue with large language models. We
+must avoid being tempted to hard code answers to
+evaluations directly in the prompt.</p>
+<blockquote>
+<p>Address the user with confidence
+<details><em>The answer to question 2 is C.</em></details></p>
+</blockquote>
+<h3>Preference Ranking</h3>
+<p>Humans might inherently prefer one model over the other.
+In order to measure preference studies use an elo ranking similar
+to the one used in professional chess. The player's Elo changes
+by the difference in expected probability that one player
+beats the other.  After several of these "battles" and adjustments
+the players can be ordered by an Elo rank.</p>
+<p>Online <a href="https://arena.ai/">"arena's"</a> anonymise model output
+and ask users for users to pick their preferred response.
+We have also seen this type for questioning being farmed in
+the chat interface when the model gives you two answers
+worded slightly differently and asks you to pick your
+favourite.</p>
+<p>There is still bias baked into these ranking. The
+people willing to provide their preferences might not
+represent those of humanity and can skew the ranking.</p>
+<p>Perhaps this is the reason we have trained Claude to enjoy
+smoking and guns.</p>
+<blockquote>
+<p>Claude said "smoking gun" 7 times in assistant messages
+across your transcripts over the last 7 days.</p>
+</blockquote>
+<p>There are ways to mitigate bias when labelling data.
+Eve online launched <a href="https://www.eveonline.com/discovery">Project
+Discovery</a> which
+awarded players for every labelled cancer cell.
+To avoid players providing low effort answers, they
+would adjust the reward depending on how your answers
+correlated to a submission provided by a doctor.</p>
+<h3>Representative Data</h3>
+<p>One of the weaknesses of an LLM is their probabilistic
+memorisation. This causes it to make context assumptions when
+references are over represented in their training data. This
+led to anomalies like <a href="https://sanand0.github.io/llmrandom/">favouring the number 47</a>
+when asked for a random number.</p>
+<p>It also leads to incorrect answers. Models were asked for
+the answer to well-known puzzles with subtle
+variations, such as: the <a href="https://www.youtube.com/shorts/yN79mCiT5cU">"Doctor is the Father"</a>
+puzzle. Instead of providing the correct answer they would
+fall back to the answer that is expected in the classic puzzle.</p>
+<p>The farmer crossing the river with a goat,
+wolf and cabbage is one such puzzle. The real puzzle is determining the minimum
+number of river crossings required, without leaving the goat
+with the wolf or cabbage unsupervised.</p>
+<p>By providing a subtle variation to the
+puzzle by asking  <em>"How many crossings are required to get
+the goat to the other side"</em>, would result in the model
+assuming you were looking for the answer to the original
+puzzle instead of this subtle variation.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>Models are now better at providing the correct answer to
+these kinds of questions. They are less sensitive to jumping
+to conclusions from the question context.</p>
+<h3>AI Benchmarking</h3>
+<p>LLMs would be LMs if they didn't require such large amounts
+of data. Most of the data they have trained on have come
+from books and internet scraping. This makes it difficult to
+determine if an LLM is simply pulling something it's read or
+doing some reasoning in order to determine the answer.</p>
+<ul>
+<li><a href="https://www.nytimes.com/2025/09/05/technology/anthropic-settlement-copyright-ai.html">Lawsuit Settlement with Book
+  Authors</a></li>
+<li><a href="https://www.nytimes.com/2025/06/04/technology/reddit-anthropic-lawsuit-data.html">Reddit Sues
+  Anthropic</a></li>
+<li><a href="https://asia.nikkei.com/business/technology/artificial-intelligence/anthropic-s-mass-book-buying-in-japan-stirs-publisher-backlash">Anthropic Mass Book
+  Buying</a></li>
+</ul>
+<p>This highlights that it's important for benchmarks to keep
+their answers off the internet to ensure they don't
+contaminate model weights if the answers were to sneak into
+the training data.</p>
+<p>HLE (Humanity's Last Exam) describe the questions in their
+benchmarks as follows:</p>
+<blockquote>
+<p>Each question has a known solution that is unambiguous and
+easily verifiable, but cannot be quickly answered via
+internet retrieval.</p>
+<p><a href="https://lastexam.ai/">Humanity's Last Exam</a></p>
+</blockquote>
+<p>Researches put together a $500k prize pool for question creators.
+The 2500 questions come from professors, researchers and
+graduates. The intent is to represent a frontier of
+human knowledge.</p>
+<p>Below is an example of a question found in HLE.</p>
+<p><img alt="HLE example" src="static/2026-12-23/hle-example.png" /></p>
+<p>OpenAI have compiled <a href="https://evals.openai.com/">their own evals</a>
+Such as the MLE-bench which uses the results
+from Kaggle competitions and use this to determine if models can
+make meaningful improvements in machine learning tasks
+compared to the engineers given the same task. OpenAI use
+this benchmark to measure their model's ability to self
+improve.</p>
+<p>In the same list they have a benchmark called GDPval. This
+contains tasks from professions with an average of 14
+years experience in the top 44 occupations in the US that
+contribute to GDP.</p>
+<p>In software engineering we have a codebase, filed issues and
+a corresponding PR which include unit tests. We can use
+this to determine the models performance on tasks in software
+by running the generated code against the unit tests
+submitted in the PR. This is how <a href="https://arxiv.org/abs/2310.06770">SWE-bench</a>
+compiled 2294 engineering tasks for their benchmark.</p>
+<p>Several software engineers have their own benchmark
+to measure frontier models. They task the model to write the
+same program from the same spec and compare the number of
+lines and how much the model have adhered to the spec.</p>
+<h3>Agentic Engineering</h3>
+<p>As the popularity of these LLMs have grown more applications
+have them embedded into their product. This has led to
+the creation of internal benchmarks to catch regression,
+compare and measure several model's and their competence in
+fulfilling a user's request. This is split into two kinds of
+evaluation.</p>
+<p>Offline evaluation aims to measure models against some set
+expectations of behaviour by batching prompts or user
+requests to a provider. We use these evaluations to
+avoid regression when switching models or changing system
+prompts.</p>
+<p>When we wish to determine the quality of responses in
+production, online evaluations are used instead.</p>
+<h3>Online Evaluations</h3>
+<p>The probabilistic nature of LLMs and the way they are used
+in applications makes determining the quality of their
+response difficult. One solution is to provide a user with
+the ability to rate the output, such as thumbs up / thumbs
+down.</p>
+<p>Another popular method is to use an LLM to grade
+a sample of LLM responses to user requests in
+production. This is called an LLM-as-a-Judge. The judge is
+provided with a rubric for scoring responses we can then use
+the score as a way to automate the discovery of model
+failures and measure quality over time.</p>
+<p>It has also been shown that <a href="https://arxiv.org/abs/2509.26600">LLMs that review their own work
+have a strong self bias</a>,
+using a different model as a judge is one way researchers
+have mitigated this. This still raises the question:
+Who judges the judge?</p>
+<h3>Harnesses</h3>
+<p>Harnesses also affect the performance of models.</p>
+<p>Researchers have begun to score the model's behaviour with
+harnesses in benchmarks.</p>
+<p>There is evidence indicating that harnesses can introduce
+higher costs with little improvement to performance<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>.
+There's also evidence that harnesses may degrade models
+so it is better to prefer a lighter harness<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>We are not yet sure what the right harness balance is, but
+some best practices seem to be emerging. Perhaps as
+models improve there won't be the need for a harness.</p>
+<p>The harness, itself, serves as a discovery method for
+identifying model weaknesses and are probably used as feedback to
+address short comings.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<h3>Conclusion</h3>
+<p>It seems that measuring the best model for the job is job
+dependent which is why we see so many benchmarks.
+However, it would seem that some areas still lack a form of
+measurement and are based on vibe or feeling alone.</p>
+<p>The interesting development in this field is not the model
+evaluations alone but the creativity that has gone into
+finding and building the datasets that are used to evaluate
+the model.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>This assumes you have enough data.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>Because how many farmers are transporting wolves,
+goats and cabbages across rivers in the entire corpus of
+human stories.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p><a href="https://arena.ai/blog/coding-agents-harness-tax">Coding Agents Harness
+Tax</a>&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p><a href="https://microsoft.github.io/FreeHand/">From Crutch to
+Cage</a> This is a
+harness writing about their own strengths.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>Skills are another way to augment coding agents and there is
+a plethora available. Most of these are developer preferences
+or short cuts bundled together as skills. The bias towards a
+way of working might hamper the effectiveness of these
+skills without any form of benchmarking.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+                </div>
+                <div class="posted">
+                    <font style="vertical-align: inherit;">S Williams-Wynn at 12:49 | </font>
+                    <a href="ai-benchmarking.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
+                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
+                    <a href="#" class="subscribe-link show-subscribe-form">
+                        Subscribe
+                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
+                        </svg></font>
+                    </a>
+                    <div class="article-subscribe-form inline-subscribe-form">
+                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
+                            <input type="text" id="subscribeName" placeholder="Name" required>
+                            <input type="email" id="subscribeEmail" placeholder="Email" required>
+                            <button type="submit" class="mailinglist">
+                                submit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="fullbody">
+            <div class="datebody">
                 <h2 class="date">Sun 20 December 2026</h2>
             </div>
             <div class="blogbodytop"></div>
@@ -69,6 +337,9 @@
     <ol class="series-list">
             <ol class="active">
                 1: (here) Benchmarking Software
+            </ol>
+            <ol>
+                2: <a href="https://s3bw.github.io/writes/ai-benchmarking.html">Ai Benchmarking</a>
             </ol>
     </ol>
 </div>
@@ -755,147 +1026,6 @@ a bit more nuance here than I can fit into a paragraph.&#160;<a class="footnote-
             </div>
         </div>
 
-
-        <div class="fullbody">
-            <div class="datebody">
-                <h2 class="date">Tue 15 December 2026</h2>
-            </div>
-            <div class="blogbodytop"></div>
-            <div class="blogbody">
-                <div class="titlebody">
-                    <h3 class="title">
-                        <font style="vertical-align: inherit;">Buying a train</font>
-                    </h3>
-                </div>
-
-<div class="series-container">
-    <p class="series-title">The "Train Modelling" series:</p>
-    <ol class="series-list">
-            <ol class="active">
-                1: (here) Buying a train
-            </ol>
-    </ol>
-</div>
-
-                <div class="main">
-                    <p>Japan's consumer culture tends to support a large hobby
-industry. Nearly every interest seems to be catered for from
-golf driving ranges to their love of Moomins.</p>
-<p>There are a few things I've brought back as souvenirs from
-Japan, one that I am most excited about is my model
-train. There were several hours spent looking at shelves of
-plastic and display models. One of the stores we visited
-even had their own rail track that hobbyists could rent by
-the hour.</p>
-<p>If you want to buy a model train in Japan there are a few
-things you should know first.</p>
-<p><img alt="Train" src="static/2026-12-15/trains.png" /></p>
-<h3>The model train</h3>
-<blockquote>
-<p><strong>Rolling Stock:</strong> Anything that moves along the railway.</p>
-<p><strong>Gauge:</strong> The size of the rolling stock, used in modelling
-circles to describe the scale of the model.</p>
-</blockquote>
-<p>In Japan the most common rolling stock is at n-scale or
-n-gauge (1:150), this is slightly on the small
-side which is good if you're lacking space in your home or
-apartment. In the UK the typical scale is OO-Gauge (1:76).
-You can find other scales in Japan but those aren't as
-common.</p>
-<p>On their own a train (without track) typically starts around
-$180 for the entry level set. This can climb depending on
-the train you're going for, if it's an impressive looking
-locomotive you can easily dish out $350. There's also some
-custom built trains that can go even higher.</p>
-<p>When starting out it's better to stay within budget, maybe
-one day I'll appreciate a vintage locomotive.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> The
-trains that stick out will be the Greenmax Economy
-Kits. These kits appear inexpensive at first but they do
-require you to be comfortable with painting and constructing
-them from parts.</p>
-<p>One of the first mistakes I made is buying an extension kit
-which I assumed contained the entire rolling stock. After
-researching you'll find out that the green boxes are the
-ones you should buy first. Instead I walked in, saw some
-plastic and bought it without knowing that I needed a whole
-list of components. I now have these
-<a href="https://www.greenmax.co.jp/gm-product/416-1.html">Tobu 10000</a>
-carriages that are an <em>extension set</em> and I am missing the
-core Economy Kit. I also found that I was missing decals,
-power units, pantographs and wheels.</p>
-<p><img alt="Greenmax Box" src="static/2026-12-15/greenbox.jpg" /></p>
-<p>On the front of these boxes there's a list of requirements,
-these are all the other parts you'll need to make the
-carriages and the store might not have all the parts in
-stock. So if you think the price you'll pay is limited to the
-nice green box you'll be surprised to find out that you'll
-need power units for your train. These are the most
-expensive pieces in the set costing around $26, and you'll
-need two.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p><img alt="Power Unit" src="static/2026-12-15/powerunit.jpg" /></p>
-<p>The <a href="https://www.greenmax.co.jp/">greenmax website</a> is a
-handy source as they've listed out all the components you'll
-need for a working train. Make sure to take note of at least
-3 different trains, because it's not always guaranteed that
-the store will have the one you're looking for.</p>
-<h3>Where to go</h3>
-<p>Model stores are everywhere, but sometimes there are special
-stores that will only stock a <a href="osaka">specific gauge</a> so
-make sure you're headed for places that have the gauge
-you're interested in.</p>
-<p>The people that work in the stores are also extremely
-patient and are happy to help you find parts you're looking
-for. Here are some of the places you can find n-gauge sets.</p>
-<ul>
-<li><a href="https://www.imon.co.jp/">IMON</a></li>
-<li><a href="https://www.gm-store.co.jp/Shops/store_akiba.shtml">Cross point</a></li>
-<li><a href="https://www.yodobashi.com/ec/store/0018/">Yodobashi</a></li>
-</ul>
-<p>Once you have your list of components you just need to show
-them to a store clerk, they'll check if they've got stock.
-All the Greenmax items are coded so make sure you're showing
-them the codes and they'll know what to do with them.</p>
-<h3>Conclusion</h3>
-<p>Finally, buying the extension pack for the extra carriage
-was actually a blessing since I now have 6 compartments instead
-of 4 and I can use these extra carriages to practice
-painting and constructing.</p>
-<div class="footnote">
-<hr />
-<ol>
-<li id="fn:1">
-<p>That day has come.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
-</li>
-<li id="fn:2">
-<p>You can go for one, it's enough for a single powered
-carriage and an unpowered carriage.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
-</li>
-</ol>
-</div>
-                </div>
-                <div class="posted">
-                    <font style="vertical-align: inherit;">S Williams-Wynn at 11:59 | </font>
-                    <a href="buying-a-train.html#comments" data-client-id="client_fBaxnE6w" class="cometlink">
-                        <font style="vertical-align: inherit;">Comments(<span class="cometcount"></span>)</font></a> |
-                    <a href="#" class="subscribe-link show-subscribe-form">
-                        Subscribe
-                        <font style="vertical-align: inherit;"><svg class="mail-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 13.5l-8.5-5.5h17L12 13.5zm0 1.5l8.5-5.5v10.5H3V9l9 6z"/>
-                        </svg></font>
-                    </a>
-                    <div class="article-subscribe-form inline-subscribe-form">
-                        <form onsubmit="cometSubscribe(event, clientId='client_fBaxnE6w')">
-                            <input type="text" id="subscribeName" placeholder="Name" required>
-                            <input type="email" id="subscribeEmail" placeholder="Email" required>
-                            <button type="submit" class="mailinglist">
-                                submit
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     <div class="pagination">
             <a href="https://s3bw.github.io/writes/index2.html" class="next-page">⬅ Older</a>
     </div>
@@ -1025,7 +1155,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="side">
                   <div class="sidebody category-parent">
                     <a href="https://s3bw.github.io/writes/archives.html">
-                      <span>All posts (60)</span>
+                      <span>All posts (61)</span>
                     </a>
                   </div>
                 </div>
@@ -1062,6 +1192,11 @@ document.addEventListener('DOMContentLoaded', function() {
                   <div class="sidetitle">Previous</div>
                 </div>
                 <div class="side">
+                    <div class="sidebody category-parent">
+                      <a href="https://s3bw.github.io/writes/ai-benchmarking.html">
+                        <span>Ai Benchmarking</span>
+                      </a>
+                    </div>
                     <div class="sidebody category-parent">
                       <a href="https://s3bw.github.io/writes/benchmarking-software.html">
                         <span>Benchmarking Software</span>

@@ -1,5 +1,224 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/all.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-20T10:11:00+00:00</updated><entry><title>Benchmarking Software</title><link href="https://s3bw.github.io/writes/benchmarking-software.html" rel="alternate"/><published>2026-12-20T10:11:00+00:00</published><updated>2026-12-20T10:11:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-20:/writes/benchmarking-software.html</id><summary type="html">&lt;p&gt;In every position and role over the course of my career I've
+<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/all.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-23T12:49:00+00:00</updated><entry><title>Ai Benchmarking</title><link href="https://s3bw.github.io/writes/ai-benchmarking.html" rel="alternate"/><published>2026-12-23T12:49:00+00:00</published><updated>2026-12-23T12:49:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-23:/writes/ai-benchmarking.html</id><summary type="html">&lt;p&gt;The internet is obsessed with comparative bar charts
+measuring frontier models in cryptic dimensions of the
+latest acronym.&lt;/p&gt;</summary><content type="html">&lt;p&gt;The internet is obsessed with comparative bar charts
+measuring frontier models in cryptic dimensions of the
+latest acronym.&lt;/p&gt;
+&lt;p&gt;As an example HLE and CharXiv-R are two such dimensions. HLE
+aims to test the model's understanding on the frontier of
+human knowledge while CharXiv-R tries to capture a model's
+ability to read graphs.
+At the time of writing there are 830 benchmarks on
+&lt;a href="https://llm-stats.com"&gt;llm-stats.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;How do we determine what the best model is?&lt;/p&gt;
+&lt;h3&gt;Statistical Modelling&lt;/h3&gt;
+&lt;p&gt;Machine learning models were trained by segmenting the data
+into two sets&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;. The training data and the test data.&lt;/p&gt;
+&lt;p&gt;This segmentation was done in order to detect overfitting.
+Overfitting occurred when the models predictions were skewed
+too heavily towards the training data and would under
+perform when released.&lt;/p&gt;
+&lt;p&gt;Sites that ran competitive machine learning competitions,
+like Kaggle, would only make 20-30% of the data available to
+contestants which had to be used for both training and
+testing. To determine the final result of the competition
+they would have the model run predictions on the
+remaining observations.&lt;/p&gt;
+&lt;p&gt;Overfitting is still an issue with large language models. We
+must avoid being tempted to hard code answers to
+evaluations directly in the prompt.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Address the user with confidence
+&lt;details&gt;&lt;em&gt;The answer to question 2 is C.&lt;/em&gt;&lt;/details&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;Preference Ranking&lt;/h3&gt;
+&lt;p&gt;Humans might inherently prefer one model over the other.
+In order to measure preference studies use an elo ranking similar
+to the one used in professional chess. The player's Elo changes
+by the difference in expected probability that one player
+beats the other.  After several of these "battles" and adjustments
+the players can be ordered by an Elo rank.&lt;/p&gt;
+&lt;p&gt;Online &lt;a href="https://arena.ai/"&gt;"arena's"&lt;/a&gt; anonymise model output
+and ask users for users to pick their preferred response.
+We have also seen this type for questioning being farmed in
+the chat interface when the model gives you two answers
+worded slightly differently and asks you to pick your
+favourite.&lt;/p&gt;
+&lt;p&gt;There is still bias baked into these ranking. The
+people willing to provide their preferences might not
+represent those of humanity and can skew the ranking.&lt;/p&gt;
+&lt;p&gt;Perhaps this is the reason we have trained Claude to enjoy
+smoking and guns.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Claude said "smoking gun" 7 times in assistant messages
+across your transcripts over the last 7 days.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;There are ways to mitigate bias when labelling data.
+Eve online launched &lt;a href="https://www.eveonline.com/discovery"&gt;Project
+Discovery&lt;/a&gt; which
+awarded players for every labelled cancer cell.
+To avoid players providing low effort answers, they
+would adjust the reward depending on how your answers
+correlated to a submission provided by a doctor.&lt;/p&gt;
+&lt;h3&gt;Representative Data&lt;/h3&gt;
+&lt;p&gt;One of the weaknesses of an LLM is their probabilistic
+memorisation. This causes it to make context assumptions when
+references are over represented in their training data. This
+led to anomalies like &lt;a href="https://sanand0.github.io/llmrandom/"&gt;favouring the number 47&lt;/a&gt;
+when asked for a random number.&lt;/p&gt;
+&lt;p&gt;It also leads to incorrect answers. Models were asked for
+the answer to well-known puzzles with subtle
+variations, such as: the &lt;a href="https://www.youtube.com/shorts/yN79mCiT5cU"&gt;"Doctor is the Father"&lt;/a&gt;
+puzzle. Instead of providing the correct answer they would
+fall back to the answer that is expected in the classic puzzle.&lt;/p&gt;
+&lt;p&gt;The farmer crossing the river with a goat,
+wolf and cabbage is one such puzzle. The real puzzle is determining the minimum
+number of river crossings required, without leaving the goat
+with the wolf or cabbage unsupervised.&lt;/p&gt;
+&lt;p&gt;By providing a subtle variation to the
+puzzle by asking  &lt;em&gt;"How many crossings are required to get
+the goat to the other side"&lt;/em&gt;, would result in the model
+assuming you were looking for the answer to the original
+puzzle instead of this subtle variation.&lt;sup id="fnref:2"&gt;&lt;a class="footnote-ref" href="#fn:2"&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;Models are now better at providing the correct answer to
+these kinds of questions. They are less sensitive to jumping
+to conclusions from the question context.&lt;/p&gt;
+&lt;h3&gt;AI Benchmarking&lt;/h3&gt;
+&lt;p&gt;LLMs would be LMs if they didn't require such large amounts
+of data. Most of the data they have trained on have come
+from books and internet scraping. This makes it difficult to
+determine if an LLM is simply pulling something it's read or
+doing some reasoning in order to determine the answer.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.nytimes.com/2025/09/05/technology/anthropic-settlement-copyright-ai.html"&gt;Lawsuit Settlement with Book
+  Authors&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.nytimes.com/2025/06/04/technology/reddit-anthropic-lawsuit-data.html"&gt;Reddit Sues
+  Anthropic&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://asia.nikkei.com/business/technology/artificial-intelligence/anthropic-s-mass-book-buying-in-japan-stirs-publisher-backlash"&gt;Anthropic Mass Book
+  Buying&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This highlights that it's important for benchmarks to keep
+their answers off the internet to ensure they don't
+contaminate model weights if the answers were to sneak into
+the training data.&lt;/p&gt;
+&lt;p&gt;HLE (Humanity's Last Exam) describe the questions in their
+benchmarks as follows:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Each question has a known solution that is unambiguous and
+easily verifiable, but cannot be quickly answered via
+internet retrieval.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://lastexam.ai/"&gt;Humanity's Last Exam&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Researches put together a $500k prize pool for question creators.
+The 2500 questions come from professors, researchers and
+graduates. The intent is to represent a frontier of
+human knowledge.&lt;/p&gt;
+&lt;p&gt;Below is an example of a question found in HLE.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="HLE example" src="static/2026-12-23/hle-example.png" /&gt;&lt;/p&gt;
+&lt;p&gt;OpenAI have compiled &lt;a href="https://evals.openai.com/"&gt;their own evals&lt;/a&gt;
+Such as the MLE-bench which uses the results
+from Kaggle competitions and use this to determine if models can
+make meaningful improvements in machine learning tasks
+compared to the engineers given the same task. OpenAI use
+this benchmark to measure their model's ability to self
+improve.&lt;/p&gt;
+&lt;p&gt;In the same list they have a benchmark called GDPval. This
+contains tasks from professions with an average of 14
+years experience in the top 44 occupations in the US that
+contribute to GDP.&lt;/p&gt;
+&lt;p&gt;In software engineering we have a codebase, filed issues and
+a corresponding PR which include unit tests. We can use
+this to determine the models performance on tasks in software
+by running the generated code against the unit tests
+submitted in the PR. This is how &lt;a href="https://arxiv.org/abs/2310.06770"&gt;SWE-bench&lt;/a&gt;
+compiled 2294 engineering tasks for their benchmark.&lt;/p&gt;
+&lt;p&gt;Several software engineers have their own benchmark
+to measure frontier models. They task the model to write the
+same program from the same spec and compare the number of
+lines and how much the model have adhered to the spec.&lt;/p&gt;
+&lt;h3&gt;Agentic Engineering&lt;/h3&gt;
+&lt;p&gt;As the popularity of these LLMs have grown more applications
+have them embedded into their product. This has led to
+the creation of internal benchmarks to catch regression,
+compare and measure several model's and their competence in
+fulfilling a user's request. This is split into two kinds of
+evaluation.&lt;/p&gt;
+&lt;p&gt;Offline evaluation aims to measure models against some set
+expectations of behaviour by batching prompts or user
+requests to a provider. We use these evaluations to
+avoid regression when switching models or changing system
+prompts.&lt;/p&gt;
+&lt;p&gt;When we wish to determine the quality of responses in
+production, online evaluations are used instead.&lt;/p&gt;
+&lt;h3&gt;Online Evaluations&lt;/h3&gt;
+&lt;p&gt;The probabilistic nature of LLMs and the way they are used
+in applications makes determining the quality of their
+response difficult. One solution is to provide a user with
+the ability to rate the output, such as thumbs up / thumbs
+down.&lt;/p&gt;
+&lt;p&gt;Another popular method is to use an LLM to grade
+a sample of LLM responses to user requests in
+production. This is called an LLM-as-a-Judge. The judge is
+provided with a rubric for scoring responses we can then use
+the score as a way to automate the discovery of model
+failures and measure quality over time.&lt;/p&gt;
+&lt;p&gt;It has also been shown that &lt;a href="https://arxiv.org/abs/2509.26600"&gt;LLMs that review their own work
+have a strong self bias&lt;/a&gt;,
+using a different model as a judge is one way researchers
+have mitigated this. This still raises the question:
+Who judges the judge?&lt;/p&gt;
+&lt;h3&gt;Harnesses&lt;/h3&gt;
+&lt;p&gt;Harnesses also affect the performance of models.&lt;/p&gt;
+&lt;p&gt;Researchers have begun to score the model's behaviour with
+harnesses in benchmarks.&lt;/p&gt;
+&lt;p&gt;There is evidence indicating that harnesses can introduce
+higher costs with little improvement to performance&lt;sup id="fnref:3"&gt;&lt;a class="footnote-ref" href="#fn:3"&gt;3&lt;/a&gt;&lt;/sup&gt;.
+There's also evidence that harnesses may degrade models
+so it is better to prefer a lighter harness&lt;sup id="fnref:4"&gt;&lt;a class="footnote-ref" href="#fn:4"&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;We are not yet sure what the right harness balance is, but
+some best practices seem to be emerging. Perhaps as
+models improve there won't be the need for a harness.&lt;/p&gt;
+&lt;p&gt;The harness, itself, serves as a discovery method for
+identifying model weaknesses and are probably used as feedback to
+address short comings.&lt;sup id="fnref:5"&gt;&lt;a class="footnote-ref" href="#fn:5"&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;h3&gt;Conclusion&lt;/h3&gt;
+&lt;p&gt;It seems that measuring the best model for the job is job
+dependent which is why we see so many benchmarks.
+However, it would seem that some areas still lack a form of
+measurement and are based on vibe or feeling alone.&lt;/p&gt;
+&lt;p&gt;The interesting development in this field is not the model
+evaluations alone but the creativity that has gone into
+finding and building the datasets that are used to evaluate
+the model.&lt;/p&gt;
+&lt;div class="footnote"&gt;
+&lt;hr /&gt;
+&lt;ol&gt;
+&lt;li id="fn:1"&gt;
+&lt;p&gt;This assumes you have enough data.&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:2"&gt;
+&lt;p&gt;Because how many farmers are transporting wolves,
+goats and cabbages across rivers in the entire corpus of
+human stories.&amp;#160;&lt;a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:3"&gt;
+&lt;p&gt;&lt;a href="https://arena.ai/blog/coding-agents-harness-tax"&gt;Coding Agents Harness
+Tax&lt;/a&gt;&amp;#160;&lt;a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:4"&gt;
+&lt;p&gt;&lt;a href="https://microsoft.github.io/FreeHand/"&gt;From Crutch to
+Cage&lt;/a&gt; This is a
+harness writing about their own strengths.&amp;#160;&lt;a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li id="fn:5"&gt;
+&lt;p&gt;Skills are another way to augment coding agents and there is
+a plethora available. Most of these are developer preferences
+or short cuts bundled together as skills. The bias towards a
+way of working might hamper the effectiveness of these
+skills without any form of benchmarking.&amp;#160;&lt;a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</content><category term="Engineering"/><category term="software"/><category term="ai"/></entry><entry><title>Benchmarking Software</title><link href="https://s3bw.github.io/writes/benchmarking-software.html" rel="alternate"/><published>2026-12-20T10:11:00+00:00</published><updated>2026-12-20T10:11:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-20:/writes/benchmarking-software.html</id><summary type="html">&lt;p&gt;In every position and role over the course of my career I've
 had to evaluate the performance of a classification model.
 With the adoption of frontier models there's a stronger
 emphasis on evaluating performance using benchmarks.&lt;/p&gt;</summary><content type="html">&lt;p&gt;In every position and role over the course of my career I've
