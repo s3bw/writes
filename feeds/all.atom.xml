@@ -169,8 +169,8 @@ have mitigated this. This still raises the question:
 Who judges the judge?&lt;/p&gt;
 &lt;h3&gt;Harnesses&lt;/h3&gt;
 &lt;p&gt;Harnesses also affect the performance of models.&lt;/p&gt;
-&lt;p&gt;Researchers have begun to score the model's behaviour with
-harnesses in benchmarks.&lt;/p&gt;
+&lt;p&gt;Researchers have begun to score the (model+harnesses)'s
+behaviour as their own entry in benchmarks.&lt;/p&gt;
 &lt;p&gt;There is evidence indicating that harnesses can introduce
 higher costs with little improvement to performance&lt;sup id="fnref:3"&gt;&lt;a class="footnote-ref" href="#fn:3"&gt;3&lt;/a&gt;&lt;/sup&gt;.
 There's also evidence that harnesses may degrade models
@@ -179,8 +179,8 @@ so it is better to prefer a lighter harness&lt;sup id="fnref:4"&gt;&lt;a class="
 some best practices seem to be emerging. Perhaps as
 models improve there won't be the need for a harness.&lt;/p&gt;
 &lt;p&gt;The harness, itself, serves as a discovery method for
-identifying model weaknesses and are probably used as feedback to
-address short comings.&lt;sup id="fnref:5"&gt;&lt;a class="footnote-ref" href="#fn:5"&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+model weaknesses and probably provides useful
+feedback for finding their short comings.&lt;sup id="fnref:5"&gt;&lt;a class="footnote-ref" href="#fn:5"&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
 &lt;h3&gt;Conclusion&lt;/h3&gt;
 &lt;p&gt;It seems that measuring the best model for the job is job
 dependent which is why we see so many benchmarks.
