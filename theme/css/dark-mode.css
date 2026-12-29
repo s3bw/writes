@@ -191,6 +191,19 @@ tr:nth-child(even), tr:hover, pre {
     border-bottom-color: var(--dark-border);
 }
 
+[data-theme="dark"] .still figcaption {
+    border-bottom-color: var(--dark-border);
+}
+
+[data-theme="dark"] .still-credit,
+[data-theme="dark"] .still-credit a {
+    color: #a8a8a8;
+}
+
+[data-theme="dark"] .still-credit a:hover {
+    color: var(--dark-hover-bg);
+}
+
 [data-theme="dark"] .posted {
     color: #999;
 }
