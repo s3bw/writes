@@ -1,5 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/all.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-23T12:49:00+00:00</updated><entry><title>Ai Benchmarking</title><link href="https://s3bw.github.io/writes/ai-benchmarking.html" rel="alternate"/><published>2026-12-23T12:49:00+00:00</published><updated>2026-12-23T12:49:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-23:/writes/ai-benchmarking.html</id><summary type="html">&lt;p&gt;The internet is obsessed with comparative bar charts
+<feed xmlns="http://www.w3.org/2005/Atom"><title>s3bw</title><link href="https://s3bw.github.io/writes/" rel="alternate"/><link href="https://s3bw.github.io/writes/feeds/all.atom.xml" rel="self"/><id>https://s3bw.github.io/writes/</id><updated>2026-12-31T16:02:00+00:00</updated><entry><title>Reflexions</title><link href="https://s3bw.github.io/writes/reflexions.html" rel="alternate"/><published>2026-12-31T16:02:00+00:00</published><updated>2026-12-31T16:02:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-31:/writes/reflexions.html</id><summary type="html">&lt;p&gt;Over this time we've seen a substantial increase in the
+demand for software. However, this doesn't have to be
+reflected in an increase in demand for &lt;em&gt;your&lt;/em&gt; software.
+Software has become personal.&lt;/p&gt;</summary><content type="html">&lt;p&gt;This post hits my target of 28 posts in 2026.
+It is also the 56th post I've written in the last two year.&lt;/p&gt;
+&lt;p&gt;Over this time we've seen a substantial increase in the
+demand for software. However, this doesn't have to be
+reflected in an increase in demand for &lt;em&gt;your&lt;/em&gt; software.&lt;/p&gt;
+&lt;p&gt;Software has become personal.&lt;/p&gt;
+&lt;p&gt;Here are three things I have been reflecting on this
+December.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Solve the problem class, we shouldn't find ourselves
+   doing the same thing again.&lt;/li&gt;
+&lt;li&gt;Ask for assumptions, claude makes mistakes.&lt;/li&gt;
+&lt;li&gt;Interfaces still create friction.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;Brush Off The Dust&lt;/h3&gt;
+&lt;p&gt;A five year old project of mine had been sitting in a
+private repository which I've now released called Pernox.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://pernox.dev"&gt;pernox.dev&lt;/a&gt; was created because there
+was no satisfying solution to running simple things on a
+schedule. I had to set up a machine in the cloud or
+configure things that I felt was getting in the way of just
+having something done.&lt;/p&gt;
+&lt;p&gt;In past roles non-technical colleagues would
+have found pernox useful, but an engineer would never
+be allocated to them.&lt;/p&gt;
+&lt;p&gt;This has become a key part in a few projects. Agents
+are scheduling GitHub actions, sending mailing
+list emails and monitoring the stock market all through
+pernox. The MCP allows me to do this from my phone.&lt;/p&gt;
+&lt;p&gt;Several ideas require the same solution, so solving it once
+means you can avoid repeating yourself.
+Writing software with an LLM can tempt us to getting quick
+returns by focusing on the issue at hand, but you get
+further when you solve the problem in a way that can be
+built-on.&lt;/p&gt;
+&lt;p&gt;The software powering the comments and mailing list on my
+blog is the same one used by my wife:
+&lt;a href="https://hedvigwerner.com/p/life-imitates-art"&gt;hedvigwerner.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Hedvig Werner" src="static/2026-12-31/comment-section.png" /&gt;&lt;/p&gt;
+&lt;h3&gt;Assumptions&lt;/h3&gt;
+&lt;p&gt;Claude makes assumptions when fulfilling my requests. It
+might be annoying if it kept asking me clarifying questions
+about each thing it is assuming. Judging ambiguity is a hard
+problem.&lt;/p&gt;
+&lt;p&gt;To stop Claude making the wrong assumptions, I had a skill
+that provided tools to look up definitions in a personal
+glossary. Claude could also add to the glossary when it was
+corrected.&lt;/p&gt;
+&lt;p&gt;It never used this tool.&lt;/p&gt;
+&lt;p&gt;The predictive nature of the LLM relies on a probability
+distribution for spiting out the next token. For anything
+it writes there's already a high level of certainty
+associated. Claude never ums or ers and presents its guesses
+with a high degree of confidence.&lt;/p&gt;
+&lt;p&gt;If we want to rely on it to make most of the decisions, we
+need to peer into the assumptions it is making. I've
+found it effective to ensure the LLM has made the correct
+decision by asking it to provide the list of the assumptions
+it has made.&lt;/p&gt;
+&lt;p&gt;This is one way to spot gaps in its context or if it's
+relying too much on its own weights.&lt;/p&gt;
+&lt;p&gt;Maybe we are already believing too many of its confidently
+incorrect guesses.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Peer" src="static/2026-12-31/peer-definition.png" /&gt;&lt;/p&gt;
+&lt;p&gt;Uncommon doesn't mean invalid. Using Google for word
+definitions has turned into slop.&lt;/p&gt;
+&lt;h3&gt;Frictional Interfaces&lt;/h3&gt;
+&lt;p&gt;A little over a year ago &lt;a href="power-users.html"&gt;I wrote&lt;/a&gt;
+that there will no longer be
+a need for power users. The people who have learnt how to get
+things done through their knowledge of process and
+interfaces. This has been reflected by the adoption of MCP
+servers enabling us to simply voice our demands.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;We are shifting our interactions with the product to be
+ask and you shall receive.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Me (2025-12-15)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Everything will have an MCP. In December alone I have
+integrated an MCP into four of my projects. This includes a
+board game to enable me to benchmark how a model plans for the
+future, as well as seeing how it measures up to me.&lt;/p&gt;
+&lt;p&gt;Through creating the board game I noticed that AI models
+don't have a concept of fun, or fun within a context.
+They can estimate fun with some statistics but in the end
+developing fun seems to rely on a human's repeated play.&lt;/p&gt;
+&lt;p&gt;It's also poor at creative ideas. Ideas that make something
+feel unique. This could explain why AI generated games feel
+derivative and style is often borrowed.&lt;/p&gt;
+&lt;p&gt;Perhaps the way to distinguish oneself among the slop is
+through experience of more cultures, more art and style.&lt;/p&gt;</content><category term="Engineering"/><category term="software"/><category term="ai"/><category term="product"/></entry><entry><title>Ai Benchmarking</title><link href="https://s3bw.github.io/writes/ai-benchmarking.html" rel="alternate"/><published>2026-12-23T12:49:00+00:00</published><updated>2026-12-23T12:49:00+00:00</updated><author><name>S Williams-Wynn</name></author><id>tag:s3bw.github.io,2026-12-23:/writes/ai-benchmarking.html</id><summary type="html">&lt;p&gt;The internet is obsessed with comparative bar charts
 measuring frontier models in cryptic dimensions of the
 latest acronym.&lt;/p&gt;</summary><content type="html">&lt;p&gt;The internet is obsessed with comparative bar charts
 measuring frontier models in cryptic dimensions of the
