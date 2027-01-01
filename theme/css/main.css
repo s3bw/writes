@@ -696,7 +696,109 @@ input.sf{
     justify-content: space-between;
 }
 .pagination a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 0px 8px;
+}
+/* Stay on the right when there is no Older link beside it */
+.pagination .previous-page {
+    margin-left: auto;
+}
+
+/* Drawn rather than typed: phones swap some arrow characters for emoji */
+.triangle {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background-color: currentColor;
+}
+.triangle-left { clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+.triangle-right { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.triangle-up { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* Floating older / top / newer triangles, opposite the theme toggle.
+   Mobile only. scroll-nav.js adds .compact while scrolling down. */
+.scroll-nav {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .scroll-nav {
+        position: fixed;
+        bottom: 20px;
+        left: 12px;
+        display: flex;
+        z-index: 10000;
+        pointer-events: none;
+    }
+
+    .scroll-nav .scroll-nav-item,
+    .scroll-nav .scroll-nav-item:hover {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: none;
+        background: none;
+        animation: none;
+        color: #000;
+        cursor: pointer;
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .scroll-nav span.scroll-nav-item {
+        visibility: hidden;
+    }
+
+    .scroll-nav .triangle {
+        width: 24px;
+        height: 24px;
+        transform: translateX(0) rotate(0deg) scale(1);
+        /* Same timing as the theme toggle's spin (dark-mode.css) */
+        transition: transform var(--speed) ease;
+    }
+
+    /* Small: the outer two spin to point down, so their sides sit flush
+       against the middle one and the three read as one solid shape. They
+       overlap by half a pixel so no seam shows. */
+    .scroll-nav.compact .triangle {
+        transform: translateX(var(--fold)) rotate(var(--turn)) scale(0.5);
+    }
+    .scroll-nav-item:nth-child(1) { --fold: -6px; --turn: 270deg; }
+    .scroll-nav-item:nth-child(2) { --fold: -40.5px; --turn: 360deg; }
+    .scroll-nav-item:nth-child(3) { --fold: -75px; --turn: -270deg; }
+
+    /* Joined up they are too small to tap apart, so the whole shape is one
+       target that opens them (see scroll-nav.js) */
+    .scroll-nav.compact .scroll-nav-item {
+        pointer-events: none;
+    }
+    .scroll-nav.compact::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    [data-theme="dark"] .scroll-nav .scroll-nav-item,
+    [data-theme="dark"] .scroll-nav .scroll-nav-item:hover {
+        background: none;
+        color: #fff;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-nav .triangle {
+        transition: none;
+    }
 }
 
 .inline-subscribe-form {
