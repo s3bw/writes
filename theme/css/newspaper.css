@@ -1,0 +1,194 @@
+/* Old newspaper look. Loaded after main.css and dark-mode.css, and overrides
+   them; remove its <link> in base.html to go back to the plain theme. */
+
+@font-face {
+    font-family: 'Old Standard';
+    src: url(../font/old-standard-tt-latin-400-normal.woff2) format('woff2');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Old Standard';
+    font-style: italic;
+    src: url(../font/old-standard-tt-latin-400-italic.woff2) format('woff2');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Old Standard';
+    font-weight: 700;
+    src: url(../font/old-standard-tt-latin-700-normal.woff2) format('woff2');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Blackletter';
+    font-weight: 700;
+    src: url(../font/unifrakturcook-latin-700-normal.woff2) format('woff2');
+    font-display: swap;
+}
+
+:root {
+    --serif: 'Old Standard', Georgia, 'Times New Roman', serif;
+    --paper: #f5f0e4;
+    --ink: #1b1916;
+    --rule: #8d867a;
+    --muted: #6d675c;
+
+    --dark-bg: #1c1b19;
+    --dark-text: #d8d3c7;
+    --dark-link: #b5ada0;
+    --dark-border: #57534c;
+    --dark-hover-bg: #26241f;
+}
+[data-theme="dark"] {
+    --paper: var(--dark-bg);
+    --ink: var(--dark-text);
+    --rule: #6b665d;
+    --muted: #a39c8f;
+}
+
+html, body { background-color: var(--paper); }
+body, button, input, textarea { font-family: var(--serif); }
+body { color: var(--ink); }
+.theme-transition-overlay.to-light { background: #f5f0e4; }
+.main tr:nth-child(even), .main tr:hover { background-color: transparent; }
+
+/* Masthead */
+#banner { text-align: center; border-bottom: 0; }
+.blogtitle {
+    font-family: 'Blackletter', var(--serif);
+    font-size: 64px;
+    line-height: 1;
+    padding: 16px 0 0;
+}
+.blogtitle a, .blogtitle a:hover { padding: 0 6px; }
+.description {
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.3;
+    text-align: center;
+    word-break: normal;
+    padding: 6px 10px 10px;
+}
+.folio {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    line-height: 1.3;
+    word-break: normal;
+    padding: 4px 10px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 3px double var(--ink);
+}
+
+/* Columns */
+#content {
+    box-sizing: border-box;
+    border-left: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+}
+.sidetitle { font-size: 15px; }
+.side { font-size: 13px; }
+.sidebody button { font-family: var(--serif); }
+
+/* Headline */
+.fullbody .datebody { border: 0; }
+.fullbody .date { font-size: 32px; line-height: 1.1; word-break: normal; }
+.fullbody .titlebody { border: 0; text-align: center; margin: 4px 0 8px; }
+.fullbody .title {
+    font-size: 36px;
+    line-height: 1.08;
+    margin: 0;
+    padding: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+/* The home page holds several posts, so each one carries its own date */
+.dateline {
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: .05em;
+    text-align: center;
+    word-break: normal;
+    padding: 5px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+}
+.fullbody + .fullbody { border-top: 3px double var(--ink); padding-top: 18px; }
+
+/* Text */
+.main {
+    font-size: 15px;
+    line-height: 1.38;
+    hyphens: auto;
+}
+.main p { font-size: inherit; line-height: inherit; margin: 0 0 .85em; }
+.main li p:last-child, .main blockquote p:last-child { margin-bottom: 0; }
+.main h1, .main h2, .main h3, .main h4 {
+    font-size: 17px;
+    line-height: 1.3;
+    text-align: center;
+    word-break: normal;
+    hyphens: manual;
+    margin: 18px 0 8px;
+}
+.main h1, .main h2 { font-size: 20px; }
+.dropcap > p:first-child { display: flow-root; }
+.dropcap > p:first-child::first-letter {
+    float: left;
+    font-size: 4.1em;
+    font-weight: 700;
+    line-height: .78;
+    padding: 5px 6px 0 0;
+}
+.fullbody .summary .titlebody { text-align: left; margin: 14px 0 2px; }
+.fullbody .summary .title { font-size: 21px; line-height: 1.15; }
+.summary-date, .summary-tags { font-size: 12px; color: var(--muted); }
+.summary-date { font-style: italic; }
+.summary-tags a { color: var(--muted); }
+.posted { font-size: 12px; color: var(--muted); }
+.series-container { font-size: 14px; border-bottom-color: var(--rule); margin-bottom: 12px; }
+.series-footer { border-bottom-color: var(--rule); }
+
+/* Code, tables and quotes */
+.main pre, .main code { hyphens: none; }
+.main pre { font-size: 12px; margin: 12px 0; }
+.main p code, .main li code, .main td code { font-size: .82em; }
+.main th, .main td {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.3;
+    padding: 8px 6px;
+    border-color: var(--rule);
+    word-break: normal;
+    hyphens: manual;
+}
+.main blockquote { border-color: var(--rule); border-radius: 0; }
+
+/* Pictures */
+.still figcaption {
+    font-size: 12.5px;
+    font-style: italic;
+    line-height: 1.3;
+    border-bottom-color: var(--rule);
+}
+.still-credit, .still-credit a { color: var(--muted); }
+.main p > img { display: block; margin: 12px auto; }
+
+/* Ink on paper: pictures and the code blocks' pastels soak into the page */
+html:not([data-theme="dark"]) .still img,
+html:not([data-theme="dark"]) .main img[src$=".gif"],
+html:not([data-theme="dark"]) .main .highlight { mix-blend-mode: multiply; }
+
+[data-theme="dark"] .still img { filter: grayscale(1) sepia(.18) brightness(.8); }
+[data-theme="dark"] .still:hover img { filter: brightness(.92); }
+[data-theme="dark"] .main img { filter: brightness(.88); }
+/* Most diagrams have clear backgrounds and black ink, so at night they sit on
+   a light clipping instead of vanishing into the page */
+[data-theme="dark"] .main img[src$=".gif"] { background: #e6dfcf; filter: brightness(.92); }
+
+@media screen and (max-width: 768px) {
+    #content { border: 0; }
+    .blogtitle { font-size: 64px; padding: 16px 0 0; }
+    .main { font-size: 17px; line-height: 1.45; }
+    .summary .main { font-size: 16px; }
+}
