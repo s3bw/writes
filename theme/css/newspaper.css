@@ -192,3 +192,18 @@ html:not([data-theme="dark"]) .main .highlight { mix-blend-mode: multiply; }
     .main { font-size: 17px; line-height: 1.45; }
     .summary .main { font-size: 16px; }
 }
+
+/* Comments are drawn by comet, so match its plain elements */
+#comments { font-size: 14px; line-height: 1.38; word-break: break-word; padding: 0 15px 20px; }
+#comments input, #comments textarea, #comments button {
+    box-sizing: border-box;
+    max-width: 100%;
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 0;
+}
+#comments input, #comments textarea { padding: 6px 8px; }
+#comments ::placeholder { color: var(--muted); }
